@@ -827,6 +827,448 @@ export namespace proto {
         type $Shape = proto.ADVSignedKeyIndexList.$Properties;
     }
 
+    /** AIAgentsChatDestination enum. */
+    enum AIAgentsChatDestination {
+
+        /** OPEN value */
+        OPEN = 0,
+
+        /** TEE value */
+        TEE = 1
+    }
+
+    /**
+     * Properties of a AIAgentsChatRequest.
+     * @deprecated Use proto.AIAgentsChatRequest.$Properties instead.
+     */
+    interface IAIAgentsChatRequest extends proto.AIAgentsChatRequest.$Properties {
+    }
+
+    /** Represents a AIAgentsChatRequest. */
+    class AIAgentsChatRequest {
+
+        /**
+         * Constructs a new AIAgentsChatRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AIAgentsChatRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AIAgentsChatRequest message. */
+        message?: (string|null);
+
+        /** AIAgentsChatRequest conversationContext. */
+        conversationContext?: (proto.PSIConversationContext.$Properties|null);
+
+        /** AIAgentsChatRequest toolResponse. */
+        toolResponse?: (proto.PSIToolQueryData.$Properties|null);
+
+        /** AIAgentsChatRequest psiChatRequestMetadata. */
+        psiChatRequestMetadata?: (Uint8Array|null);
+
+        /** AIAgentsChatRequest previousTurnDestination. */
+        previousTurnDestination?: (proto.AIAgentsChatDestination|null);
+
+        /** AIAgentsChatRequest enableSuggestedPrompts. */
+        enableSuggestedPrompts?: (boolean|null);
+
+        /** AIAgentsChatRequest configOverrides. */
+        configOverrides?: (proto.AIConfigOverrides.$Properties|null);
+
+        /**
+         * Creates a new AIAgentsChatRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AIAgentsChatRequest instance
+         */
+        static create(properties: proto.AIAgentsChatRequest.$Shape): proto.AIAgentsChatRequest & proto.AIAgentsChatRequest.$Shape;
+        static create(properties?: proto.AIAgentsChatRequest.$Properties): proto.AIAgentsChatRequest;
+
+        /**
+         * Encodes the specified AIAgentsChatRequest message. Does not implicitly {@link proto.AIAgentsChatRequest.verify|verify} messages.
+         * @param message AIAgentsChatRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AIAgentsChatRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AIAgentsChatRequest message, length delimited. Does not implicitly {@link proto.AIAgentsChatRequest.verify|verify} messages.
+         * @param message AIAgentsChatRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AIAgentsChatRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a AIAgentsChatRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AIAgentsChatRequest & proto.AIAgentsChatRequest.$Shape} AIAgentsChatRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AIAgentsChatRequest & proto.AIAgentsChatRequest.$Shape;
+
+        /**
+         * Decodes a AIAgentsChatRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AIAgentsChatRequest & proto.AIAgentsChatRequest.$Shape} AIAgentsChatRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AIAgentsChatRequest & proto.AIAgentsChatRequest.$Shape;
+
+        /**
+         * Verifies a AIAgentsChatRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a AIAgentsChatRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AIAgentsChatRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.AIAgentsChatRequest;
+
+        /**
+         * Creates a plain object from a AIAgentsChatRequest message. Also converts values to other types if specified.
+         * @param message AIAgentsChatRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AIAgentsChatRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AIAgentsChatRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AIAgentsChatRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AIAgentsChatRequest {
+
+        /** Properties of a AIAgentsChatRequest. */
+        interface $Properties {
+
+            /** AIAgentsChatRequest message */
+            message?: (string|null);
+
+            /** AIAgentsChatRequest conversationContext */
+            conversationContext?: (proto.PSIConversationContext.$Properties|null);
+
+            /** AIAgentsChatRequest toolResponse */
+            toolResponse?: (proto.PSIToolQueryData.$Properties|null);
+
+            /** AIAgentsChatRequest psiChatRequestMetadata */
+            psiChatRequestMetadata?: (Uint8Array|null);
+
+            /** AIAgentsChatRequest previousTurnDestination */
+            previousTurnDestination?: (proto.AIAgentsChatDestination|null);
+
+            /** AIAgentsChatRequest enableSuggestedPrompts */
+            enableSuggestedPrompts?: (boolean|null);
+
+            /** AIAgentsChatRequest configOverrides */
+            configOverrides?: (proto.AIConfigOverrides.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a AIAgentsChatRequest. */
+        type $Shape = {
+          message?: string|null;
+          conversationContext?: proto.PSIConversationContext.$Shape|null;
+          toolResponse?: proto.PSIToolQueryData.$Shape|null;
+          psiChatRequestMetadata?: Uint8Array|null;
+          previousTurnDestination?: proto.AIAgentsChatDestination|null;
+          enableSuggestedPrompts?: boolean|null;
+          configOverrides?: proto.AIConfigOverrides.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a AIAgentsChatResponse.
+     * @deprecated Use proto.AIAgentsChatResponse.$Properties instead.
+     */
+    interface IAIAgentsChatResponse extends proto.AIAgentsChatResponse.$Properties {
+    }
+
+    /** Represents a AIAgentsChatResponse. */
+    class AIAgentsChatResponse {
+
+        /**
+         * Constructs a new AIAgentsChatResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AIAgentsChatResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AIAgentsChatResponse response. */
+        response?: (string|null);
+
+        /** AIAgentsChatResponse psiMetadata. */
+        psiMetadata?: (proto.PSIMetadata.$Properties|null);
+
+        /** AIAgentsChatResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /** AIAgentsChatResponse psiChatResponseMetadata. */
+        psiChatResponseMetadata?: (Uint8Array|null);
+
+        /** AIAgentsChatResponse unifiedResponse. */
+        unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+        /**
+         * Creates a new AIAgentsChatResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AIAgentsChatResponse instance
+         */
+        static create(properties: proto.AIAgentsChatResponse.$Shape): proto.AIAgentsChatResponse & proto.AIAgentsChatResponse.$Shape;
+        static create(properties?: proto.AIAgentsChatResponse.$Properties): proto.AIAgentsChatResponse;
+
+        /**
+         * Encodes the specified AIAgentsChatResponse message. Does not implicitly {@link proto.AIAgentsChatResponse.verify|verify} messages.
+         * @param message AIAgentsChatResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AIAgentsChatResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AIAgentsChatResponse message, length delimited. Does not implicitly {@link proto.AIAgentsChatResponse.verify|verify} messages.
+         * @param message AIAgentsChatResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AIAgentsChatResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a AIAgentsChatResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AIAgentsChatResponse & proto.AIAgentsChatResponse.$Shape} AIAgentsChatResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AIAgentsChatResponse & proto.AIAgentsChatResponse.$Shape;
+
+        /**
+         * Decodes a AIAgentsChatResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AIAgentsChatResponse & proto.AIAgentsChatResponse.$Shape} AIAgentsChatResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AIAgentsChatResponse & proto.AIAgentsChatResponse.$Shape;
+
+        /**
+         * Verifies a AIAgentsChatResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a AIAgentsChatResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AIAgentsChatResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.AIAgentsChatResponse;
+
+        /**
+         * Creates a plain object from a AIAgentsChatResponse message. Also converts values to other types if specified.
+         * @param message AIAgentsChatResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AIAgentsChatResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AIAgentsChatResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AIAgentsChatResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AIAgentsChatResponse {
+
+        /** Properties of a AIAgentsChatResponse. */
+        interface $Properties {
+
+            /** AIAgentsChatResponse response */
+            response?: (string|null);
+
+            /** AIAgentsChatResponse psiMetadata */
+            psiMetadata?: (proto.PSIMetadata.$Properties|null);
+
+            /** AIAgentsChatResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** AIAgentsChatResponse psiChatResponseMetadata */
+            psiChatResponseMetadata?: (Uint8Array|null);
+
+            /** AIAgentsChatResponse unifiedResponse */
+            unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a AIAgentsChatResponse. */
+        type $Shape = proto.AIAgentsChatResponse.$Properties;
+    }
+
+    /**
+     * Properties of a AIConfigOverrides.
+     * @deprecated Use proto.AIConfigOverrides.$Properties instead.
+     */
+    interface IAIConfigOverrides extends proto.AIConfigOverrides.$Properties {
+    }
+
+    /** Represents a AIConfigOverrides. */
+    class AIConfigOverrides {
+
+        /**
+         * Constructs a new AIConfigOverrides.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AIConfigOverrides.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AIConfigOverrides useCase. */
+        useCase?: (string|null);
+
+        /** AIConfigOverrides callQp. */
+        callQp?: (boolean|null);
+
+        /** AIConfigOverrides enableWebSearch. */
+        enableWebSearch?: (boolean|null);
+
+        /**
+         * Creates a new AIConfigOverrides instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AIConfigOverrides instance
+         */
+        static create(properties: proto.AIConfigOverrides.$Shape): proto.AIConfigOverrides & proto.AIConfigOverrides.$Shape;
+        static create(properties?: proto.AIConfigOverrides.$Properties): proto.AIConfigOverrides;
+
+        /**
+         * Encodes the specified AIConfigOverrides message. Does not implicitly {@link proto.AIConfigOverrides.verify|verify} messages.
+         * @param message AIConfigOverrides message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AIConfigOverrides.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AIConfigOverrides message, length delimited. Does not implicitly {@link proto.AIConfigOverrides.verify|verify} messages.
+         * @param message AIConfigOverrides message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AIConfigOverrides.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a AIConfigOverrides message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AIConfigOverrides & proto.AIConfigOverrides.$Shape} AIConfigOverrides
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AIConfigOverrides & proto.AIConfigOverrides.$Shape;
+
+        /**
+         * Decodes a AIConfigOverrides message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AIConfigOverrides & proto.AIConfigOverrides.$Shape} AIConfigOverrides
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AIConfigOverrides & proto.AIConfigOverrides.$Shape;
+
+        /**
+         * Verifies a AIConfigOverrides message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a AIConfigOverrides message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AIConfigOverrides
+         */
+        static fromObject(object: { [k: string]: any }): proto.AIConfigOverrides;
+
+        /**
+         * Creates a plain object from a AIConfigOverrides message. Also converts values to other types if specified.
+         * @param message AIConfigOverrides
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AIConfigOverrides, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AIConfigOverrides to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AIConfigOverrides
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AIConfigOverrides {
+
+        /** Properties of a AIConfigOverrides. */
+        interface $Properties {
+
+            /** AIConfigOverrides useCase */
+            useCase?: (string|null);
+
+            /** AIConfigOverrides callQp */
+            callQp?: (boolean|null);
+
+            /** AIConfigOverrides enableWebSearch */
+            enableWebSearch?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a AIConfigOverrides. */
+        type $Shape = proto.AIConfigOverrides.$Properties;
+    }
+
     /**
      * Properties of a AIHomeState.
      * @deprecated Use proto.AIHomeState.$Properties instead.
@@ -1514,6 +1956,141 @@ export namespace proto {
           bizAiMetadataSync?: proto.BizAIMetadataSync.$Shape|null;
           $unknowns?: Uint8Array[];
         };
+    }
+
+    /**
+     * Properties of a AIPersonaMetadata.
+     * @deprecated Use proto.AIPersonaMetadata.$Properties instead.
+     */
+    interface IAIPersonaMetadata extends proto.AIPersonaMetadata.$Properties {
+    }
+
+    /** Represents a AIPersonaMetadata. */
+    class AIPersonaMetadata {
+
+        /**
+         * Constructs a new AIPersonaMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AIPersonaMetadata.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AIPersonaMetadata botFbid. */
+        botFbid?: (string|null);
+
+        /** AIPersonaMetadata personaId. */
+        personaId?: (string|null);
+
+        /** AIPersonaMetadata displayName. */
+        displayName?: (string|null);
+
+        /** AIPersonaMetadata descriptionText. */
+        descriptionText?: (string|null);
+
+        /**
+         * Creates a new AIPersonaMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AIPersonaMetadata instance
+         */
+        static create(properties: proto.AIPersonaMetadata.$Shape): proto.AIPersonaMetadata & proto.AIPersonaMetadata.$Shape;
+        static create(properties?: proto.AIPersonaMetadata.$Properties): proto.AIPersonaMetadata;
+
+        /**
+         * Encodes the specified AIPersonaMetadata message. Does not implicitly {@link proto.AIPersonaMetadata.verify|verify} messages.
+         * @param message AIPersonaMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AIPersonaMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AIPersonaMetadata message, length delimited. Does not implicitly {@link proto.AIPersonaMetadata.verify|verify} messages.
+         * @param message AIPersonaMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AIPersonaMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a AIPersonaMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AIPersonaMetadata & proto.AIPersonaMetadata.$Shape} AIPersonaMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AIPersonaMetadata & proto.AIPersonaMetadata.$Shape;
+
+        /**
+         * Decodes a AIPersonaMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AIPersonaMetadata & proto.AIPersonaMetadata.$Shape} AIPersonaMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AIPersonaMetadata & proto.AIPersonaMetadata.$Shape;
+
+        /**
+         * Verifies a AIPersonaMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a AIPersonaMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AIPersonaMetadata
+         */
+        static fromObject(object: { [k: string]: any }): proto.AIPersonaMetadata;
+
+        /**
+         * Creates a plain object from a AIPersonaMetadata message. Also converts values to other types if specified.
+         * @param message AIPersonaMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AIPersonaMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AIPersonaMetadata to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AIPersonaMetadata
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AIPersonaMetadata {
+
+        /** Properties of a AIPersonaMetadata. */
+        interface $Properties {
+
+            /** AIPersonaMetadata botFbid */
+            botFbid?: (string|null);
+
+            /** AIPersonaMetadata personaId */
+            personaId?: (string|null);
+
+            /** AIPersonaMetadata displayName */
+            displayName?: (string|null);
+
+            /** AIPersonaMetadata descriptionText */
+            descriptionText?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a AIPersonaMetadata. */
+        type $Shape = proto.AIPersonaMetadata.$Properties;
     }
 
     /**
@@ -4689,6 +5266,295 @@ export namespace proto {
     }
 
     /**
+     * Properties of a AISuggestedPromptsRequest.
+     * @deprecated Use proto.AISuggestedPromptsRequest.$Properties instead.
+     */
+    interface IAISuggestedPromptsRequest extends proto.AISuggestedPromptsRequest.$Properties {
+    }
+
+    /** Represents a AISuggestedPromptsRequest. */
+    class AISuggestedPromptsRequest {
+
+        /**
+         * Constructs a new AISuggestedPromptsRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AISuggestedPromptsRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AISuggestedPromptsRequest conversations. */
+        conversations: proto.ConversationContext.$Properties[];
+
+        /** AISuggestedPromptsRequest configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /** AISuggestedPromptsRequest quotedMessageId. */
+        quotedMessageId?: (string|null);
+
+        /** AISuggestedPromptsRequest conversationHistory. */
+        conversationHistory?: (proto.ConversationContext.$Properties|null);
+
+        /** AISuggestedPromptsRequest additionalContext. */
+        additionalContext?: (proto.TeeChatContext.$Properties|null);
+
+        /** AISuggestedPromptsRequest senderName. */
+        senderName?: (string|null);
+
+        /**
+         * Creates a new AISuggestedPromptsRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AISuggestedPromptsRequest instance
+         */
+        static create(properties: proto.AISuggestedPromptsRequest.$Shape): proto.AISuggestedPromptsRequest & proto.AISuggestedPromptsRequest.$Shape;
+        static create(properties?: proto.AISuggestedPromptsRequest.$Properties): proto.AISuggestedPromptsRequest;
+
+        /**
+         * Encodes the specified AISuggestedPromptsRequest message. Does not implicitly {@link proto.AISuggestedPromptsRequest.verify|verify} messages.
+         * @param message AISuggestedPromptsRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AISuggestedPromptsRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AISuggestedPromptsRequest message, length delimited. Does not implicitly {@link proto.AISuggestedPromptsRequest.verify|verify} messages.
+         * @param message AISuggestedPromptsRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AISuggestedPromptsRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a AISuggestedPromptsRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AISuggestedPromptsRequest & proto.AISuggestedPromptsRequest.$Shape} AISuggestedPromptsRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AISuggestedPromptsRequest & proto.AISuggestedPromptsRequest.$Shape;
+
+        /**
+         * Decodes a AISuggestedPromptsRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AISuggestedPromptsRequest & proto.AISuggestedPromptsRequest.$Shape} AISuggestedPromptsRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AISuggestedPromptsRequest & proto.AISuggestedPromptsRequest.$Shape;
+
+        /**
+         * Verifies a AISuggestedPromptsRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a AISuggestedPromptsRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AISuggestedPromptsRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.AISuggestedPromptsRequest;
+
+        /**
+         * Creates a plain object from a AISuggestedPromptsRequest message. Also converts values to other types if specified.
+         * @param message AISuggestedPromptsRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AISuggestedPromptsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AISuggestedPromptsRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AISuggestedPromptsRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AISuggestedPromptsRequest {
+
+        /** Properties of a AISuggestedPromptsRequest. */
+        interface $Properties {
+
+            /** AISuggestedPromptsRequest conversations */
+            conversations?: (proto.ConversationContext.$Properties[]|null);
+
+            /** AISuggestedPromptsRequest configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** AISuggestedPromptsRequest quotedMessageId */
+            quotedMessageId?: (string|null);
+
+            /** AISuggestedPromptsRequest conversationHistory */
+            conversationHistory?: (proto.ConversationContext.$Properties|null);
+
+            /** AISuggestedPromptsRequest additionalContext */
+            additionalContext?: (proto.TeeChatContext.$Properties|null);
+
+            /** AISuggestedPromptsRequest senderName */
+            senderName?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a AISuggestedPromptsRequest. */
+        type $Shape = {
+          conversations?: proto.ConversationContext.$Shape[]|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          quotedMessageId?: string|null;
+          conversationHistory?: proto.ConversationContext.$Shape|null;
+          additionalContext?: proto.TeeChatContext.$Shape|null;
+          senderName?: string|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a AISuggestedPromptsResponse.
+     * @deprecated Use proto.AISuggestedPromptsResponse.$Properties instead.
+     */
+    interface IAISuggestedPromptsResponse extends proto.AISuggestedPromptsResponse.$Properties {
+    }
+
+    /** Represents a AISuggestedPromptsResponse. */
+    class AISuggestedPromptsResponse {
+
+        /**
+         * Constructs a new AISuggestedPromptsResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AISuggestedPromptsResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AISuggestedPromptsResponse suggestedPrompts. */
+        suggestedPrompts: proto.SuggestedPrompt.$Properties[];
+
+        /** AISuggestedPromptsResponse additionalResponse. */
+        additionalResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+        /** AISuggestedPromptsResponse configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /**
+         * Creates a new AISuggestedPromptsResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AISuggestedPromptsResponse instance
+         */
+        static create(properties: proto.AISuggestedPromptsResponse.$Shape): proto.AISuggestedPromptsResponse & proto.AISuggestedPromptsResponse.$Shape;
+        static create(properties?: proto.AISuggestedPromptsResponse.$Properties): proto.AISuggestedPromptsResponse;
+
+        /**
+         * Encodes the specified AISuggestedPromptsResponse message. Does not implicitly {@link proto.AISuggestedPromptsResponse.verify|verify} messages.
+         * @param message AISuggestedPromptsResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AISuggestedPromptsResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AISuggestedPromptsResponse message, length delimited. Does not implicitly {@link proto.AISuggestedPromptsResponse.verify|verify} messages.
+         * @param message AISuggestedPromptsResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AISuggestedPromptsResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a AISuggestedPromptsResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AISuggestedPromptsResponse & proto.AISuggestedPromptsResponse.$Shape} AISuggestedPromptsResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AISuggestedPromptsResponse & proto.AISuggestedPromptsResponse.$Shape;
+
+        /**
+         * Decodes a AISuggestedPromptsResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AISuggestedPromptsResponse & proto.AISuggestedPromptsResponse.$Shape} AISuggestedPromptsResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AISuggestedPromptsResponse & proto.AISuggestedPromptsResponse.$Shape;
+
+        /**
+         * Verifies a AISuggestedPromptsResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a AISuggestedPromptsResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AISuggestedPromptsResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.AISuggestedPromptsResponse;
+
+        /**
+         * Creates a plain object from a AISuggestedPromptsResponse message. Also converts values to other types if specified.
+         * @param message AISuggestedPromptsResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AISuggestedPromptsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AISuggestedPromptsResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AISuggestedPromptsResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AISuggestedPromptsResponse {
+
+        /** Properties of a AISuggestedPromptsResponse. */
+        interface $Properties {
+
+            /** AISuggestedPromptsResponse suggestedPrompts */
+            suggestedPrompts?: (proto.SuggestedPrompt.$Properties[]|null);
+
+            /** AISuggestedPromptsResponse additionalResponse */
+            additionalResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+            /** AISuggestedPromptsResponse configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a AISuggestedPromptsResponse. */
+        type $Shape = {
+          suggestedPrompts?: proto.SuggestedPrompt.$Shape[]|null;
+          additionalResponse?: proto.AIRichResponseUnifiedResponse.$Shape|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
      * Properties of a AIThreadInfo.
      * @deprecated Use proto.AIThreadInfo.$Properties instead.
      */
@@ -5483,6 +6349,274 @@ export namespace proto {
     }
 
     /**
+     * Properties of an ActionSuggestionsRequest.
+     * @deprecated Use proto.ActionSuggestionsRequest.$Properties instead.
+     */
+    interface IActionSuggestionsRequest extends proto.ActionSuggestionsRequest.$Properties {
+    }
+
+    /** Represents an ActionSuggestionsRequest. */
+    class ActionSuggestionsRequest {
+
+        /**
+         * Constructs a new ActionSuggestionsRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ActionSuggestionsRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ActionSuggestionsRequest messages. */
+        messages: proto.TEEMessage.$Properties[];
+
+        /** ActionSuggestionsRequest actionsShown. */
+        actionsShown: proto.ClientAction.$Properties[];
+
+        /** ActionSuggestionsRequest viewerName. */
+        viewerName?: (string|null);
+
+        /** ActionSuggestionsRequest currentTime. */
+        currentTime?: (string|null);
+
+        /**
+         * Creates a new ActionSuggestionsRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ActionSuggestionsRequest instance
+         */
+        static create(properties: proto.ActionSuggestionsRequest.$Shape): proto.ActionSuggestionsRequest & proto.ActionSuggestionsRequest.$Shape;
+        static create(properties?: proto.ActionSuggestionsRequest.$Properties): proto.ActionSuggestionsRequest;
+
+        /**
+         * Encodes the specified ActionSuggestionsRequest message. Does not implicitly {@link proto.ActionSuggestionsRequest.verify|verify} messages.
+         * @param message ActionSuggestionsRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ActionSuggestionsRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ActionSuggestionsRequest message, length delimited. Does not implicitly {@link proto.ActionSuggestionsRequest.verify|verify} messages.
+         * @param message ActionSuggestionsRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ActionSuggestionsRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an ActionSuggestionsRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ActionSuggestionsRequest & proto.ActionSuggestionsRequest.$Shape} ActionSuggestionsRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ActionSuggestionsRequest & proto.ActionSuggestionsRequest.$Shape;
+
+        /**
+         * Decodes an ActionSuggestionsRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ActionSuggestionsRequest & proto.ActionSuggestionsRequest.$Shape} ActionSuggestionsRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ActionSuggestionsRequest & proto.ActionSuggestionsRequest.$Shape;
+
+        /**
+         * Verifies an ActionSuggestionsRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an ActionSuggestionsRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ActionSuggestionsRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.ActionSuggestionsRequest;
+
+        /**
+         * Creates a plain object from an ActionSuggestionsRequest message. Also converts values to other types if specified.
+         * @param message ActionSuggestionsRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ActionSuggestionsRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ActionSuggestionsRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ActionSuggestionsRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ActionSuggestionsRequest {
+
+        /** Properties of an ActionSuggestionsRequest. */
+        interface $Properties {
+
+            /** ActionSuggestionsRequest messages */
+            messages?: (proto.TEEMessage.$Properties[]|null);
+
+            /** ActionSuggestionsRequest actionsShown */
+            actionsShown?: (proto.ClientAction.$Properties[]|null);
+
+            /** ActionSuggestionsRequest viewerName */
+            viewerName?: (string|null);
+
+            /** ActionSuggestionsRequest currentTime */
+            currentTime?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an ActionSuggestionsRequest. */
+        type $Shape = {
+          messages?: proto.TEEMessage.$Shape[]|null;
+          actionsShown?: proto.ClientAction.$Shape[]|null;
+          viewerName?: string|null;
+          currentTime?: string|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of an ActionSuggestionsResponse.
+     * @deprecated Use proto.ActionSuggestionsResponse.$Properties instead.
+     */
+    interface IActionSuggestionsResponse extends proto.ActionSuggestionsResponse.$Properties {
+    }
+
+    /** Represents an ActionSuggestionsResponse. */
+    class ActionSuggestionsResponse {
+
+        /**
+         * Constructs a new ActionSuggestionsResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ActionSuggestionsResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ActionSuggestionsResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /** ActionSuggestionsResponse actions. */
+        actions: proto.ClientAction.$Properties[];
+
+        /**
+         * Creates a new ActionSuggestionsResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ActionSuggestionsResponse instance
+         */
+        static create(properties: proto.ActionSuggestionsResponse.$Shape): proto.ActionSuggestionsResponse & proto.ActionSuggestionsResponse.$Shape;
+        static create(properties?: proto.ActionSuggestionsResponse.$Properties): proto.ActionSuggestionsResponse;
+
+        /**
+         * Encodes the specified ActionSuggestionsResponse message. Does not implicitly {@link proto.ActionSuggestionsResponse.verify|verify} messages.
+         * @param message ActionSuggestionsResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ActionSuggestionsResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ActionSuggestionsResponse message, length delimited. Does not implicitly {@link proto.ActionSuggestionsResponse.verify|verify} messages.
+         * @param message ActionSuggestionsResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ActionSuggestionsResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an ActionSuggestionsResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ActionSuggestionsResponse & proto.ActionSuggestionsResponse.$Shape} ActionSuggestionsResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ActionSuggestionsResponse & proto.ActionSuggestionsResponse.$Shape;
+
+        /**
+         * Decodes an ActionSuggestionsResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ActionSuggestionsResponse & proto.ActionSuggestionsResponse.$Shape} ActionSuggestionsResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ActionSuggestionsResponse & proto.ActionSuggestionsResponse.$Shape;
+
+        /**
+         * Verifies an ActionSuggestionsResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an ActionSuggestionsResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ActionSuggestionsResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.ActionSuggestionsResponse;
+
+        /**
+         * Creates a plain object from an ActionSuggestionsResponse message. Also converts values to other types if specified.
+         * @param message ActionSuggestionsResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ActionSuggestionsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ActionSuggestionsResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ActionSuggestionsResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ActionSuggestionsResponse {
+
+        /** Properties of an ActionSuggestionsResponse. */
+        interface $Properties {
+
+            /** ActionSuggestionsResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** ActionSuggestionsResponse actions */
+            actions?: (proto.ClientAction.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an ActionSuggestionsResponse. */
+        type $Shape = {
+          status?: proto.TEEResponseStatus|null;
+          actions?: proto.ClientAction.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
      * Properties of an AddDeviceKeysOutput.
      * @deprecated Use proto.AddDeviceKeysOutput.$Properties instead.
      */
@@ -5774,6 +6908,1342 @@ export namespace proto {
 
         /** Shape of an AddDeviceSyncEpochInput. */
         type $Shape = proto.AddDeviceSyncEpochInput.$Properties;
+    }
+
+    /** AgeStatus enum. */
+    enum AgeStatus {
+
+        /** AGE_UNKNOWN value */
+        AGE_UNKNOWN = 0,
+
+        /** AGE_OVER_18 value */
+        AGE_OVER_18 = 1,
+
+        /** AGE_UNDER_18 value */
+        AGE_UNDER_18 = 2
+    }
+
+    /**
+     * Properties of an AggregationData.
+     * @deprecated Use proto.AggregationData.$Properties instead.
+     */
+    interface IAggregationData extends proto.AggregationData.$Properties {
+    }
+
+    /** Represents an AggregationData. */
+    class AggregationData {
+
+        /**
+         * Constructs a new AggregationData.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AggregationData.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AggregationData key. */
+        key?: (Uint8Array|null);
+
+        /** AggregationData value. */
+        value?: (number|null);
+
+        /**
+         * Creates a new AggregationData instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AggregationData instance
+         */
+        static create(properties: proto.AggregationData.$Shape): proto.AggregationData & proto.AggregationData.$Shape;
+        static create(properties?: proto.AggregationData.$Properties): proto.AggregationData;
+
+        /**
+         * Encodes the specified AggregationData message. Does not implicitly {@link proto.AggregationData.verify|verify} messages.
+         * @param message AggregationData message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AggregationData.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AggregationData message, length delimited. Does not implicitly {@link proto.AggregationData.verify|verify} messages.
+         * @param message AggregationData message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AggregationData.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AggregationData message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AggregationData & proto.AggregationData.$Shape} AggregationData
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AggregationData & proto.AggregationData.$Shape;
+
+        /**
+         * Decodes an AggregationData message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AggregationData & proto.AggregationData.$Shape} AggregationData
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AggregationData & proto.AggregationData.$Shape;
+
+        /**
+         * Verifies an AggregationData message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AggregationData message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AggregationData
+         */
+        static fromObject(object: { [k: string]: any }): proto.AggregationData;
+
+        /**
+         * Creates a plain object from an AggregationData message. Also converts values to other types if specified.
+         * @param message AggregationData
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AggregationData, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AggregationData to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AggregationData
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AggregationData {
+
+        /** Properties of an AggregationData. */
+        interface $Properties {
+
+            /** AggregationData key */
+            key?: (Uint8Array|null);
+
+            /** AggregationData value */
+            value?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AggregationData. */
+        type $Shape = proto.AggregationData.$Properties;
+    }
+
+    /**
+     * Properties of an AggregationRequest.
+     * @deprecated Use proto.AggregationRequest.$Properties instead.
+     */
+    interface IAggregationRequest extends proto.AggregationRequest.$Properties {
+    }
+
+    /** Represents an AggregationRequest. */
+    class AggregationRequest {
+
+        /**
+         * Constructs a new AggregationRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AggregationRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AggregationRequest aggregationData. */
+        aggregationData?: (proto.AggregationData.$Properties|null);
+
+        /**
+         * Creates a new AggregationRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AggregationRequest instance
+         */
+        static create(properties: proto.AggregationRequest.$Shape): proto.AggregationRequest & proto.AggregationRequest.$Shape;
+        static create(properties?: proto.AggregationRequest.$Properties): proto.AggregationRequest;
+
+        /**
+         * Encodes the specified AggregationRequest message. Does not implicitly {@link proto.AggregationRequest.verify|verify} messages.
+         * @param message AggregationRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AggregationRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AggregationRequest message, length delimited. Does not implicitly {@link proto.AggregationRequest.verify|verify} messages.
+         * @param message AggregationRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AggregationRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AggregationRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AggregationRequest & proto.AggregationRequest.$Shape} AggregationRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AggregationRequest & proto.AggregationRequest.$Shape;
+
+        /**
+         * Decodes an AggregationRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AggregationRequest & proto.AggregationRequest.$Shape} AggregationRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AggregationRequest & proto.AggregationRequest.$Shape;
+
+        /**
+         * Verifies an AggregationRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AggregationRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AggregationRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.AggregationRequest;
+
+        /**
+         * Creates a plain object from an AggregationRequest message. Also converts values to other types if specified.
+         * @param message AggregationRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AggregationRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AggregationRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AggregationRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AggregationRequest {
+
+        /** Properties of an AggregationRequest. */
+        interface $Properties {
+
+            /** AggregationRequest aggregationData */
+            aggregationData?: (proto.AggregationData.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AggregationRequest. */
+        type $Shape = proto.AggregationRequest.$Properties;
+    }
+
+    /**
+     * Properties of an AletheiaRequest.
+     * @deprecated Use proto.AletheiaRequest.$Properties instead.
+     */
+    interface IAletheiaRequest extends proto.AletheiaRequest.$Properties {
+    }
+
+    /** Represents an AletheiaRequest. */
+    class AletheiaRequest {
+
+        /**
+         * Constructs a new AletheiaRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AletheiaRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AletheiaRequest userRequests. */
+        userRequests: proto.AletheiaUserRequest.$Properties[];
+
+        /** AletheiaRequest mockSoteriaLookup. */
+        mockSoteriaLookup?: (boolean|null);
+
+        /** AletheiaRequest loadTestQps. */
+        loadTestQps?: (number|null);
+
+        /** AletheiaRequest loadTestRunningPeriodInSec. */
+        loadTestRunningPeriodInSec?: (number|null);
+
+        /**
+         * Creates a new AletheiaRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AletheiaRequest instance
+         */
+        static create(properties: proto.AletheiaRequest.$Shape): proto.AletheiaRequest & proto.AletheiaRequest.$Shape;
+        static create(properties?: proto.AletheiaRequest.$Properties): proto.AletheiaRequest;
+
+        /**
+         * Encodes the specified AletheiaRequest message. Does not implicitly {@link proto.AletheiaRequest.verify|verify} messages.
+         * @param message AletheiaRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AletheiaRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AletheiaRequest message, length delimited. Does not implicitly {@link proto.AletheiaRequest.verify|verify} messages.
+         * @param message AletheiaRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AletheiaRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AletheiaRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AletheiaRequest & proto.AletheiaRequest.$Shape} AletheiaRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AletheiaRequest & proto.AletheiaRequest.$Shape;
+
+        /**
+         * Decodes an AletheiaRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AletheiaRequest & proto.AletheiaRequest.$Shape} AletheiaRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AletheiaRequest & proto.AletheiaRequest.$Shape;
+
+        /**
+         * Verifies an AletheiaRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AletheiaRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AletheiaRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.AletheiaRequest;
+
+        /**
+         * Creates a plain object from an AletheiaRequest message. Also converts values to other types if specified.
+         * @param message AletheiaRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AletheiaRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AletheiaRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AletheiaRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AletheiaRequest {
+
+        /** Properties of an AletheiaRequest. */
+        interface $Properties {
+
+            /** AletheiaRequest userRequests */
+            userRequests?: (proto.AletheiaUserRequest.$Properties[]|null);
+
+            /** AletheiaRequest mockSoteriaLookup */
+            mockSoteriaLookup?: (boolean|null);
+
+            /** AletheiaRequest loadTestQps */
+            loadTestQps?: (number|null);
+
+            /** AletheiaRequest loadTestRunningPeriodInSec */
+            loadTestRunningPeriodInSec?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AletheiaRequest. */
+        type $Shape = proto.AletheiaRequest.$Properties;
+    }
+
+    /**
+     * Properties of an AletheiaResponse.
+     * @deprecated Use proto.AletheiaResponse.$Properties instead.
+     */
+    interface IAletheiaResponse extends proto.AletheiaResponse.$Properties {
+    }
+
+    /** Represents an AletheiaResponse. */
+    class AletheiaResponse {
+
+        /**
+         * Constructs a new AletheiaResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AletheiaResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AletheiaResponse results. */
+        results: proto.AletheiaResponse.ValidationResult.$Properties[];
+
+        /**
+         * Creates a new AletheiaResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AletheiaResponse instance
+         */
+        static create(properties: proto.AletheiaResponse.$Shape): proto.AletheiaResponse & proto.AletheiaResponse.$Shape;
+        static create(properties?: proto.AletheiaResponse.$Properties): proto.AletheiaResponse;
+
+        /**
+         * Encodes the specified AletheiaResponse message. Does not implicitly {@link proto.AletheiaResponse.verify|verify} messages.
+         * @param message AletheiaResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AletheiaResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AletheiaResponse message, length delimited. Does not implicitly {@link proto.AletheiaResponse.verify|verify} messages.
+         * @param message AletheiaResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AletheiaResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AletheiaResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AletheiaResponse & proto.AletheiaResponse.$Shape} AletheiaResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AletheiaResponse & proto.AletheiaResponse.$Shape;
+
+        /**
+         * Decodes an AletheiaResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AletheiaResponse & proto.AletheiaResponse.$Shape} AletheiaResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AletheiaResponse & proto.AletheiaResponse.$Shape;
+
+        /**
+         * Verifies an AletheiaResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AletheiaResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AletheiaResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.AletheiaResponse;
+
+        /**
+         * Creates a plain object from an AletheiaResponse message. Also converts values to other types if specified.
+         * @param message AletheiaResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AletheiaResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AletheiaResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AletheiaResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AletheiaResponse {
+
+        /** Properties of an AletheiaResponse. */
+        interface $Properties {
+
+            /** AletheiaResponse results */
+            results?: (proto.AletheiaResponse.ValidationResult.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AletheiaResponse. */
+        type $Shape = proto.AletheiaResponse.$Properties;
+
+        /**
+         * Properties of a ValidationResult.
+         * @deprecated Use proto.AletheiaResponse.ValidationResult.$Properties instead.
+         */
+        interface IValidationResult extends proto.AletheiaResponse.ValidationResult.$Properties {
+        }
+
+        /** Represents a ValidationResult. */
+        class ValidationResult {
+
+            /**
+             * Constructs a new ValidationResult.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.AletheiaResponse.ValidationResult.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** ValidationResult requestId. */
+            requestId?: (string|null);
+
+            /** ValidationResult success. */
+            success?: (boolean|null);
+
+            /** ValidationResult failureReason. */
+            failureReason?: (string|null);
+
+            /** ValidationResult timestamp. */
+            timestamp?: (number|Long|null);
+
+            /** ValidationResult resultCode. */
+            resultCode?: (proto.AletheiaResponse.ValidationResult.ResultCode|null);
+
+            /**
+             * Creates a new ValidationResult instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ValidationResult instance
+             */
+            static create(properties: proto.AletheiaResponse.ValidationResult.$Shape): proto.AletheiaResponse.ValidationResult & proto.AletheiaResponse.ValidationResult.$Shape;
+            static create(properties?: proto.AletheiaResponse.ValidationResult.$Properties): proto.AletheiaResponse.ValidationResult;
+
+            /**
+             * Encodes the specified ValidationResult message. Does not implicitly {@link proto.AletheiaResponse.ValidationResult.verify|verify} messages.
+             * @param message ValidationResult message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: proto.AletheiaResponse.ValidationResult.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ValidationResult message, length delimited. Does not implicitly {@link proto.AletheiaResponse.ValidationResult.verify|verify} messages.
+             * @param message ValidationResult message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: proto.AletheiaResponse.ValidationResult.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ValidationResult message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {proto.AletheiaResponse.ValidationResult & proto.AletheiaResponse.ValidationResult.$Shape} ValidationResult
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AletheiaResponse.ValidationResult & proto.AletheiaResponse.ValidationResult.$Shape;
+
+            /**
+             * Decodes a ValidationResult message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {proto.AletheiaResponse.ValidationResult & proto.AletheiaResponse.ValidationResult.$Shape} ValidationResult
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AletheiaResponse.ValidationResult & proto.AletheiaResponse.ValidationResult.$Shape;
+
+            /**
+             * Verifies a ValidationResult message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ValidationResult message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ValidationResult
+             */
+            static fromObject(object: { [k: string]: any }): proto.AletheiaResponse.ValidationResult;
+
+            /**
+             * Creates a plain object from a ValidationResult message. Also converts values to other types if specified.
+             * @param message ValidationResult
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: proto.AletheiaResponse.ValidationResult, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ValidationResult to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for ValidationResult
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ValidationResult {
+
+            /** Properties of a ValidationResult. */
+            interface $Properties {
+
+                /** ValidationResult requestId */
+                requestId?: (string|null);
+
+                /** ValidationResult success */
+                success?: (boolean|null);
+
+                /** ValidationResult failureReason */
+                failureReason?: (string|null);
+
+                /** ValidationResult timestamp */
+                timestamp?: (number|Long|null);
+
+                /** ValidationResult resultCode */
+                resultCode?: (proto.AletheiaResponse.ValidationResult.ResultCode|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a ValidationResult. */
+            type $Shape = proto.AletheiaResponse.ValidationResult.$Properties;
+
+            /** ResultCode enum. */
+            enum ResultCode {
+
+                /** RESULT_CODE_UNSPECIFIED value */
+                RESULT_CODE_UNSPECIFIED = 0,
+
+                /** SUCCEEDED value */
+                SUCCEEDED = 1,
+
+                /** ROOT_HASH value */
+                ROOT_HASH = 2,
+
+                /** LOOKUP_PROOF value */
+                LOOKUP_PROOF = 3,
+
+                /** CLIENT_IDENTITY value */
+                CLIENT_IDENTITY = 4,
+
+                /** KEY_MISMATCH value */
+                KEY_MISMATCH = 5,
+
+                /** SOTERIA_LOOKUP value */
+                SOTERIA_LOOKUP = 6,
+
+                /** INVALID_REQUEST value */
+                INVALID_REQUEST = 7,
+
+                /** AUDITOR_SIGNATURE_MISSING value */
+                AUDITOR_SIGNATURE_MISSING = 8,
+
+                /** AUDITOR_SIGNATURE_INVALID value */
+                AUDITOR_SIGNATURE_INVALID = 9
+            }
+        }
+    }
+
+    /**
+     * Properties of an AletheiaUserRequest.
+     * @deprecated Use proto.AletheiaUserRequest.$Properties instead.
+     */
+    interface IAletheiaUserRequest extends proto.AletheiaUserRequest.$Properties {
+    }
+
+    /** Represents an AletheiaUserRequest. */
+    class AletheiaUserRequest {
+
+        /**
+         * Constructs a new AletheiaUserRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AletheiaUserRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AletheiaUserRequest requestId. */
+        requestId?: (string|null);
+
+        /** AletheiaUserRequest userId. */
+        userId?: (string|null);
+
+        /** AletheiaUserRequest cikPub. */
+        cikPub?: (Uint8Array|null);
+
+        /**
+         * Creates a new AletheiaUserRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AletheiaUserRequest instance
+         */
+        static create(properties: proto.AletheiaUserRequest.$Shape): proto.AletheiaUserRequest & proto.AletheiaUserRequest.$Shape;
+        static create(properties?: proto.AletheiaUserRequest.$Properties): proto.AletheiaUserRequest;
+
+        /**
+         * Encodes the specified AletheiaUserRequest message. Does not implicitly {@link proto.AletheiaUserRequest.verify|verify} messages.
+         * @param message AletheiaUserRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AletheiaUserRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AletheiaUserRequest message, length delimited. Does not implicitly {@link proto.AletheiaUserRequest.verify|verify} messages.
+         * @param message AletheiaUserRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AletheiaUserRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AletheiaUserRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AletheiaUserRequest & proto.AletheiaUserRequest.$Shape} AletheiaUserRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AletheiaUserRequest & proto.AletheiaUserRequest.$Shape;
+
+        /**
+         * Decodes an AletheiaUserRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AletheiaUserRequest & proto.AletheiaUserRequest.$Shape} AletheiaUserRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AletheiaUserRequest & proto.AletheiaUserRequest.$Shape;
+
+        /**
+         * Verifies an AletheiaUserRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AletheiaUserRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AletheiaUserRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.AletheiaUserRequest;
+
+        /**
+         * Creates a plain object from an AletheiaUserRequest message. Also converts values to other types if specified.
+         * @param message AletheiaUserRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AletheiaUserRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AletheiaUserRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AletheiaUserRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AletheiaUserRequest {
+
+        /** Properties of an AletheiaUserRequest. */
+        interface $Properties {
+
+            /** AletheiaUserRequest requestId */
+            requestId?: (string|null);
+
+            /** AletheiaUserRequest userId */
+            userId?: (string|null);
+
+            /** AletheiaUserRequest cikPub */
+            cikPub?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AletheiaUserRequest. */
+        type $Shape = proto.AletheiaUserRequest.$Properties;
+    }
+
+    /**
+     * Properties of an AmdSevSnpPolicy.
+     * @deprecated Use proto.AmdSevSnpPolicy.$Properties instead.
+     */
+    interface IAmdSevSnpPolicy extends proto.AmdSevSnpPolicy.$Properties {
+    }
+
+    /** Represents an AmdSevSnpPolicy. */
+    class AmdSevSnpPolicy {
+
+        /**
+         * Constructs a new AmdSevSnpPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AmdSevSnpPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AmdSevSnpPolicy vmpl. */
+        vmpl?: (number|null);
+
+        /** AmdSevSnpPolicy guestPolicy. */
+        guestPolicy?: (proto.GuestPolicy.$Properties|null);
+
+        /** AmdSevSnpPolicy minimumTcbPolicies. */
+        minimumTcbPolicies: { [k: string]: proto.MinimumTcbPolicy.$Properties };
+
+        /** AmdSevSnpPolicy platformPolicy. */
+        platformPolicy?: (proto.PlatformPolicy.$Properties|null);
+
+        /**
+         * Creates a new AmdSevSnpPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AmdSevSnpPolicy instance
+         */
+        static create(properties: proto.AmdSevSnpPolicy.$Shape): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+        static create(properties?: proto.AmdSevSnpPolicy.$Properties): proto.AmdSevSnpPolicy;
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message. Does not implicitly {@link proto.AmdSevSnpPolicy.verify|verify} messages.
+         * @param message AmdSevSnpPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AmdSevSnpPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message, length delimited. Does not implicitly {@link proto.AmdSevSnpPolicy.verify|verify} messages.
+         * @param message AmdSevSnpPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AmdSevSnpPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+
+        /**
+         * Verifies an AmdSevSnpPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AmdSevSnpPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AmdSevSnpPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.AmdSevSnpPolicy;
+
+        /**
+         * Creates a plain object from an AmdSevSnpPolicy message. Also converts values to other types if specified.
+         * @param message AmdSevSnpPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AmdSevSnpPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AmdSevSnpPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AmdSevSnpPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AmdSevSnpPolicy {
+
+        /** Properties of an AmdSevSnpPolicy. */
+        interface $Properties {
+
+            /** AmdSevSnpPolicy vmpl */
+            vmpl?: (number|null);
+
+            /** AmdSevSnpPolicy guestPolicy */
+            guestPolicy?: (proto.GuestPolicy.$Properties|null);
+
+            /** AmdSevSnpPolicy minimumTcbPolicies */
+            minimumTcbPolicies?: ({ [k: string]: proto.MinimumTcbPolicy.$Properties }|null);
+
+            /** AmdSevSnpPolicy platformPolicy */
+            platformPolicy?: (proto.PlatformPolicy.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AmdSevSnpPolicy. */
+        type $Shape = proto.AmdSevSnpPolicy.$Properties;
+    }
+
+    /**
+     * Properties of an AppraisalPolicy.
+     * @deprecated Use proto.AppraisalPolicy.$Properties instead.
+     */
+    interface IAppraisalPolicy extends proto.AppraisalPolicy.$Properties {
+    }
+
+    /** Represents an AppraisalPolicy. */
+    class AppraisalPolicy {
+
+        /**
+         * Constructs a new AppraisalPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AppraisalPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AppraisalPolicy tcbs. */
+        tcbs: proto.TeePlatformTcb.$Properties[];
+
+        /** AppraisalPolicy artifactPolicies. */
+        artifactPolicies: { [k: string]: proto.ArtifactPolicy.$Properties };
+
+        /** AppraisalPolicy allowUnknownArtifacts. */
+        allowUnknownArtifacts?: (boolean|null);
+
+        /**
+         * Creates a new AppraisalPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AppraisalPolicy instance
+         */
+        static create(properties: proto.AppraisalPolicy.$Shape): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+        static create(properties?: proto.AppraisalPolicy.$Properties): proto.AppraisalPolicy;
+
+        /**
+         * Encodes the specified AppraisalPolicy message. Does not implicitly {@link proto.AppraisalPolicy.verify|verify} messages.
+         * @param message AppraisalPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AppraisalPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AppraisalPolicy message, length delimited. Does not implicitly {@link proto.AppraisalPolicy.verify|verify} messages.
+         * @param message AppraisalPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AppraisalPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+
+        /**
+         * Verifies an AppraisalPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AppraisalPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AppraisalPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.AppraisalPolicy;
+
+        /**
+         * Creates a plain object from an AppraisalPolicy message. Also converts values to other types if specified.
+         * @param message AppraisalPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AppraisalPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AppraisalPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AppraisalPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AppraisalPolicy {
+
+        /** Properties of an AppraisalPolicy. */
+        interface $Properties {
+
+            /** AppraisalPolicy tcbs */
+            tcbs?: (proto.TeePlatformTcb.$Properties[]|null);
+
+            /** AppraisalPolicy artifactPolicies */
+            artifactPolicies?: ({ [k: string]: proto.ArtifactPolicy.$Properties }|null);
+
+            /** AppraisalPolicy allowUnknownArtifacts */
+            allowUnknownArtifacts?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AppraisalPolicy. */
+        type $Shape = {
+          tcbs?: proto.TeePlatformTcb.$Shape[]|null;
+          artifactPolicies?: { [k: string]: proto.ArtifactPolicy.$Shape }|null;
+          allowUnknownArtifacts?: boolean|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of an ArtifactPolicy.
+     * @deprecated Use proto.ArtifactPolicy.$Properties instead.
+     */
+    interface IArtifactPolicy extends proto.ArtifactPolicy.$Properties {
+    }
+
+    /** Represents an ArtifactPolicy. */
+    class ArtifactPolicy {
+
+        /**
+         * Constructs a new ArtifactPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ArtifactPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ArtifactPolicy namespaces. */
+        namespaces: string[];
+
+        /** ArtifactPolicy validityTimeS. */
+        validityTimeS?: (number|Long|null);
+
+        /** ArtifactPolicy isOptional. */
+        isOptional?: (boolean|null);
+
+        /** ArtifactPolicy validatorCtx. */
+        validatorCtx?: (Uint8Array|null);
+
+        /**
+         * Creates a new ArtifactPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ArtifactPolicy instance
+         */
+        static create(properties: proto.ArtifactPolicy.$Shape): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+        static create(properties?: proto.ArtifactPolicy.$Properties): proto.ArtifactPolicy;
+
+        /**
+         * Encodes the specified ArtifactPolicy message. Does not implicitly {@link proto.ArtifactPolicy.verify|verify} messages.
+         * @param message ArtifactPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ArtifactPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ArtifactPolicy message, length delimited. Does not implicitly {@link proto.ArtifactPolicy.verify|verify} messages.
+         * @param message ArtifactPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ArtifactPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+
+        /**
+         * Verifies an ArtifactPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an ArtifactPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ArtifactPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.ArtifactPolicy;
+
+        /**
+         * Creates a plain object from an ArtifactPolicy message. Also converts values to other types if specified.
+         * @param message ArtifactPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ArtifactPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ArtifactPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ArtifactPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ArtifactPolicy {
+
+        /** Properties of an ArtifactPolicy. */
+        interface $Properties {
+
+            /** ArtifactPolicy namespaces */
+            namespaces?: (string[]|null);
+
+            /** ArtifactPolicy validityTimeS */
+            validityTimeS?: (number|Long|null);
+
+            /** ArtifactPolicy isOptional */
+            isOptional?: (boolean|null);
+
+            /** ArtifactPolicy validatorCtx */
+            validatorCtx?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an ArtifactPolicy. */
+        type $Shape = proto.ArtifactPolicy.$Properties;
+    }
+
+    /**
+     * Properties of an AskMetaAIAction.
+     * @deprecated Use proto.AskMetaAIAction.$Properties instead.
+     */
+    interface IAskMetaAIAction extends proto.AskMetaAIAction.$Properties {
+    }
+
+    /** Represents an AskMetaAIAction. */
+    class AskMetaAIAction {
+
+        /**
+         * Constructs a new AskMetaAIAction.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AskMetaAIAction.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AskMetaAIAction prompt. */
+        prompt?: (string|null);
+
+        /** AskMetaAIAction title. */
+        title?: (string|null);
+
+        /**
+         * Creates a new AskMetaAIAction instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AskMetaAIAction instance
+         */
+        static create(properties: proto.AskMetaAIAction.$Shape): proto.AskMetaAIAction & proto.AskMetaAIAction.$Shape;
+        static create(properties?: proto.AskMetaAIAction.$Properties): proto.AskMetaAIAction;
+
+        /**
+         * Encodes the specified AskMetaAIAction message. Does not implicitly {@link proto.AskMetaAIAction.verify|verify} messages.
+         * @param message AskMetaAIAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AskMetaAIAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AskMetaAIAction message, length delimited. Does not implicitly {@link proto.AskMetaAIAction.verify|verify} messages.
+         * @param message AskMetaAIAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AskMetaAIAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AskMetaAIAction message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AskMetaAIAction & proto.AskMetaAIAction.$Shape} AskMetaAIAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AskMetaAIAction & proto.AskMetaAIAction.$Shape;
+
+        /**
+         * Decodes an AskMetaAIAction message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AskMetaAIAction & proto.AskMetaAIAction.$Shape} AskMetaAIAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AskMetaAIAction & proto.AskMetaAIAction.$Shape;
+
+        /**
+         * Verifies an AskMetaAIAction message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AskMetaAIAction message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AskMetaAIAction
+         */
+        static fromObject(object: { [k: string]: any }): proto.AskMetaAIAction;
+
+        /**
+         * Creates a plain object from an AskMetaAIAction message. Also converts values to other types if specified.
+         * @param message AskMetaAIAction
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AskMetaAIAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AskMetaAIAction to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AskMetaAIAction
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AskMetaAIAction {
+
+        /** Properties of an AskMetaAIAction. */
+        interface $Properties {
+
+            /** AskMetaAIAction prompt */
+            prompt?: (string|null);
+
+            /** AskMetaAIAction title */
+            title?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AskMetaAIAction. */
+        type $Shape = proto.AskMetaAIAction.$Properties;
     }
 
     /**
@@ -16999,6 +19469,364 @@ export namespace proto {
     }
 
     /**
+     * Properties of a ChatMessage.
+     * @deprecated Use proto.ChatMessage.$Properties instead.
+     */
+    interface IChatMessage extends proto.ChatMessage.$Properties {
+    }
+
+    /** Represents a ChatMessage. */
+    class ChatMessage {
+
+        /**
+         * Constructs a new ChatMessage.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ChatMessage.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ChatMessage role. */
+        role?: (proto.ChatRole|null);
+
+        /** ChatMessage content. */
+        content?: (string|null);
+
+        /**
+         * Creates a new ChatMessage instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ChatMessage instance
+         */
+        static create(properties: proto.ChatMessage.$Shape): proto.ChatMessage & proto.ChatMessage.$Shape;
+        static create(properties?: proto.ChatMessage.$Properties): proto.ChatMessage;
+
+        /**
+         * Encodes the specified ChatMessage message. Does not implicitly {@link proto.ChatMessage.verify|verify} messages.
+         * @param message ChatMessage message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ChatMessage.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ChatMessage message, length delimited. Does not implicitly {@link proto.ChatMessage.verify|verify} messages.
+         * @param message ChatMessage message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ChatMessage.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ChatMessage message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ChatMessage & proto.ChatMessage.$Shape} ChatMessage
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ChatMessage & proto.ChatMessage.$Shape;
+
+        /**
+         * Decodes a ChatMessage message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ChatMessage & proto.ChatMessage.$Shape} ChatMessage
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ChatMessage & proto.ChatMessage.$Shape;
+
+        /**
+         * Verifies a ChatMessage message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ChatMessage message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ChatMessage
+         */
+        static fromObject(object: { [k: string]: any }): proto.ChatMessage;
+
+        /**
+         * Creates a plain object from a ChatMessage message. Also converts values to other types if specified.
+         * @param message ChatMessage
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ChatMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ChatMessage to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ChatMessage
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ChatMessage {
+
+        /** Properties of a ChatMessage. */
+        interface $Properties {
+
+            /** ChatMessage role */
+            role?: (proto.ChatRole|null);
+
+            /** ChatMessage content */
+            content?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a ChatMessage. */
+        type $Shape = proto.ChatMessage.$Properties;
+    }
+
+    /**
+     * Properties of a ChatParticipationRequest.
+     * @deprecated Use proto.ChatParticipationRequest.$Properties instead.
+     */
+    interface IChatParticipationRequest extends proto.ChatParticipationRequest.$Properties {
+    }
+
+    /** Represents a ChatParticipationRequest. */
+    class ChatParticipationRequest {
+
+        /**
+         * Constructs a new ChatParticipationRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ChatParticipationRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ChatParticipationRequest teeChatRequest. */
+        teeChatRequest?: (proto.TeeChatRequest.$Properties|null);
+
+        /** ChatParticipationRequest aiPersonaMetadata. */
+        aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+        /** ChatParticipationRequest chatJid. */
+        chatJid?: (string|null);
+
+        /** ChatParticipationRequest senderJid. */
+        senderJid?: (string|null);
+
+        /** ChatParticipationRequest messageSecret. */
+        messageSecret?: (Uint8Array|null);
+
+        /** ChatParticipationRequest deviceIdentityToken. */
+        deviceIdentityToken?: (Uint8Array|null);
+
+        /** ChatParticipationRequest senderDeviceId. */
+        senderDeviceId?: (number|null);
+
+        /** ChatParticipationRequest expiration. */
+        expiration?: (number|null);
+
+        /** ChatParticipationRequest disappearingMode. */
+        disappearingMode?: (proto.DisappearingMode.$Properties|null);
+
+        /** ChatParticipationRequest threadKey. */
+        threadKey?: (string|null);
+
+        /** ChatParticipationRequest aiThreadInfo. */
+        aiThreadInfo?: (proto.AIThreadInfo.$Properties|null);
+
+        /** ChatParticipationRequest afterReadDuration. */
+        afterReadDuration?: (number|null);
+
+        /** ChatParticipationRequest responseStanzaIdOverride. */
+        responseStanzaIdOverride?: (string|null);
+
+        /** ChatParticipationRequest teeClientRoutingSecret. */
+        teeClientRoutingSecret?: (Uint8Array|null);
+
+        /** ChatParticipationRequest meLocalizedString. */
+        meLocalizedString?: (string|null);
+
+        /** ChatParticipationRequest labyrinthContext. */
+        labyrinthContext?: (proto.TEELabyrinthContext.$Properties|null);
+
+        /**
+         * Creates a new ChatParticipationRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ChatParticipationRequest instance
+         */
+        static create(properties: proto.ChatParticipationRequest.$Shape): proto.ChatParticipationRequest & proto.ChatParticipationRequest.$Shape;
+        static create(properties?: proto.ChatParticipationRequest.$Properties): proto.ChatParticipationRequest;
+
+        /**
+         * Encodes the specified ChatParticipationRequest message. Does not implicitly {@link proto.ChatParticipationRequest.verify|verify} messages.
+         * @param message ChatParticipationRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ChatParticipationRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ChatParticipationRequest message, length delimited. Does not implicitly {@link proto.ChatParticipationRequest.verify|verify} messages.
+         * @param message ChatParticipationRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ChatParticipationRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ChatParticipationRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ChatParticipationRequest & proto.ChatParticipationRequest.$Shape} ChatParticipationRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ChatParticipationRequest & proto.ChatParticipationRequest.$Shape;
+
+        /**
+         * Decodes a ChatParticipationRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ChatParticipationRequest & proto.ChatParticipationRequest.$Shape} ChatParticipationRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ChatParticipationRequest & proto.ChatParticipationRequest.$Shape;
+
+        /**
+         * Verifies a ChatParticipationRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ChatParticipationRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ChatParticipationRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.ChatParticipationRequest;
+
+        /**
+         * Creates a plain object from a ChatParticipationRequest message. Also converts values to other types if specified.
+         * @param message ChatParticipationRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ChatParticipationRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ChatParticipationRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ChatParticipationRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ChatParticipationRequest {
+
+        /** Properties of a ChatParticipationRequest. */
+        interface $Properties {
+
+            /** ChatParticipationRequest teeChatRequest */
+            teeChatRequest?: (proto.TeeChatRequest.$Properties|null);
+
+            /** ChatParticipationRequest aiPersonaMetadata */
+            aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+            /** ChatParticipationRequest chatJid */
+            chatJid?: (string|null);
+
+            /** ChatParticipationRequest senderJid */
+            senderJid?: (string|null);
+
+            /** ChatParticipationRequest messageSecret */
+            messageSecret?: (Uint8Array|null);
+
+            /** ChatParticipationRequest deviceIdentityToken */
+            deviceIdentityToken?: (Uint8Array|null);
+
+            /** ChatParticipationRequest senderDeviceId */
+            senderDeviceId?: (number|null);
+
+            /** ChatParticipationRequest expiration */
+            expiration?: (number|null);
+
+            /** ChatParticipationRequest disappearingMode */
+            disappearingMode?: (proto.DisappearingMode.$Properties|null);
+
+            /** ChatParticipationRequest threadKey */
+            threadKey?: (string|null);
+
+            /** ChatParticipationRequest aiThreadInfo */
+            aiThreadInfo?: (proto.AIThreadInfo.$Properties|null);
+
+            /** ChatParticipationRequest afterReadDuration */
+            afterReadDuration?: (number|null);
+
+            /** ChatParticipationRequest responseStanzaIdOverride */
+            responseStanzaIdOverride?: (string|null);
+
+            /** ChatParticipationRequest teeClientRoutingSecret */
+            teeClientRoutingSecret?: (Uint8Array|null);
+
+            /** ChatParticipationRequest meLocalizedString */
+            meLocalizedString?: (string|null);
+
+            /** ChatParticipationRequest labyrinthContext */
+            labyrinthContext?: (proto.TEELabyrinthContext.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a ChatParticipationRequest. */
+        type $Shape = {
+          teeChatRequest?: proto.TeeChatRequest.$Shape|null;
+          aiPersonaMetadata?: proto.AIPersonaMetadata.$Shape|null;
+          chatJid?: string|null;
+          senderJid?: string|null;
+          messageSecret?: Uint8Array|null;
+          deviceIdentityToken?: Uint8Array|null;
+          senderDeviceId?: number|null;
+          expiration?: number|null;
+          disappearingMode?: proto.DisappearingMode.$Shape|null;
+          threadKey?: string|null;
+          aiThreadInfo?: proto.AIThreadInfo.$Shape|null;
+          afterReadDuration?: number|null;
+          responseStanzaIdOverride?: string|null;
+          teeClientRoutingSecret?: Uint8Array|null;
+          meLocalizedString?: string|null;
+          labyrinthContext?: proto.TEELabyrinthContext.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /** ChatRole enum. */
+    enum ChatRole {
+
+        /** USER value */
+        USER = 0,
+
+        /** ASSISTANT value */
+        ASSISTANT = 1
+    }
+
+    /**
      * Properties of a ChatRowOpaqueData.
      * @deprecated Use proto.ChatRowOpaqueData.$Properties instead.
      */
@@ -17588,6 +20416,249 @@ export namespace proto {
     }
 
     /**
+     * Properties of a CheckIntegrityRequest.
+     * @deprecated Use proto.CheckIntegrityRequest.$Properties instead.
+     */
+    interface ICheckIntegrityRequest extends proto.CheckIntegrityRequest.$Properties {
+    }
+
+    /** Represents a CheckIntegrityRequest. */
+    class CheckIntegrityRequest {
+
+        /**
+         * Constructs a new CheckIntegrityRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.CheckIntegrityRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** CheckIntegrityRequest messages. */
+        messages: proto.TEEMessage.$Properties[];
+
+        /**
+         * Creates a new CheckIntegrityRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CheckIntegrityRequest instance
+         */
+        static create(properties: proto.CheckIntegrityRequest.$Shape): proto.CheckIntegrityRequest & proto.CheckIntegrityRequest.$Shape;
+        static create(properties?: proto.CheckIntegrityRequest.$Properties): proto.CheckIntegrityRequest;
+
+        /**
+         * Encodes the specified CheckIntegrityRequest message. Does not implicitly {@link proto.CheckIntegrityRequest.verify|verify} messages.
+         * @param message CheckIntegrityRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.CheckIntegrityRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CheckIntegrityRequest message, length delimited. Does not implicitly {@link proto.CheckIntegrityRequest.verify|verify} messages.
+         * @param message CheckIntegrityRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.CheckIntegrityRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CheckIntegrityRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.CheckIntegrityRequest & proto.CheckIntegrityRequest.$Shape} CheckIntegrityRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.CheckIntegrityRequest & proto.CheckIntegrityRequest.$Shape;
+
+        /**
+         * Decodes a CheckIntegrityRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.CheckIntegrityRequest & proto.CheckIntegrityRequest.$Shape} CheckIntegrityRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.CheckIntegrityRequest & proto.CheckIntegrityRequest.$Shape;
+
+        /**
+         * Verifies a CheckIntegrityRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CheckIntegrityRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CheckIntegrityRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.CheckIntegrityRequest;
+
+        /**
+         * Creates a plain object from a CheckIntegrityRequest message. Also converts values to other types if specified.
+         * @param message CheckIntegrityRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.CheckIntegrityRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CheckIntegrityRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for CheckIntegrityRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CheckIntegrityRequest {
+
+        /** Properties of a CheckIntegrityRequest. */
+        interface $Properties {
+
+            /** CheckIntegrityRequest messages */
+            messages?: (proto.TEEMessage.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a CheckIntegrityRequest. */
+        type $Shape = {
+          messages?: proto.TEEMessage.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a CheckIntegrityResponse.
+     * @deprecated Use proto.CheckIntegrityResponse.$Properties instead.
+     */
+    interface ICheckIntegrityResponse extends proto.CheckIntegrityResponse.$Properties {
+    }
+
+    /** Represents a CheckIntegrityResponse. */
+    class CheckIntegrityResponse {
+
+        /**
+         * Constructs a new CheckIntegrityResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.CheckIntegrityResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** CheckIntegrityResponse text. */
+        text?: (string|null);
+
+        /** CheckIntegrityResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /**
+         * Creates a new CheckIntegrityResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CheckIntegrityResponse instance
+         */
+        static create(properties: proto.CheckIntegrityResponse.$Shape): proto.CheckIntegrityResponse & proto.CheckIntegrityResponse.$Shape;
+        static create(properties?: proto.CheckIntegrityResponse.$Properties): proto.CheckIntegrityResponse;
+
+        /**
+         * Encodes the specified CheckIntegrityResponse message. Does not implicitly {@link proto.CheckIntegrityResponse.verify|verify} messages.
+         * @param message CheckIntegrityResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.CheckIntegrityResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CheckIntegrityResponse message, length delimited. Does not implicitly {@link proto.CheckIntegrityResponse.verify|verify} messages.
+         * @param message CheckIntegrityResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.CheckIntegrityResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CheckIntegrityResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.CheckIntegrityResponse & proto.CheckIntegrityResponse.$Shape} CheckIntegrityResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.CheckIntegrityResponse & proto.CheckIntegrityResponse.$Shape;
+
+        /**
+         * Decodes a CheckIntegrityResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.CheckIntegrityResponse & proto.CheckIntegrityResponse.$Shape} CheckIntegrityResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.CheckIntegrityResponse & proto.CheckIntegrityResponse.$Shape;
+
+        /**
+         * Verifies a CheckIntegrityResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CheckIntegrityResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CheckIntegrityResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.CheckIntegrityResponse;
+
+        /**
+         * Creates a plain object from a CheckIntegrityResponse message. Also converts values to other types if specified.
+         * @param message CheckIntegrityResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.CheckIntegrityResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CheckIntegrityResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for CheckIntegrityResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CheckIntegrityResponse {
+
+        /** Properties of a CheckIntegrityResponse. */
+        interface $Properties {
+
+            /** CheckIntegrityResponse text */
+            text?: (string|null);
+
+            /** CheckIntegrityResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a CheckIntegrityResponse. */
+        type $Shape = proto.CheckIntegrityResponse.$Properties;
+    }
+
+    /**
      * Properties of a Citation.
      * @deprecated Use proto.Citation.$Properties instead.
      */
@@ -17720,6 +20791,148 @@ export namespace proto {
 
         /** Shape of a Citation. */
         type $Shape = proto.Citation.$Properties;
+    }
+
+    /**
+     * Properties of a ClientAction.
+     * @deprecated Use proto.ClientAction.$Properties instead.
+     */
+    interface IClientAction extends proto.ClientAction.$Properties {
+    }
+
+    /** Represents a ClientAction. */
+    class ClientAction {
+
+        /**
+         * Constructs a new ClientAction.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ClientAction.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ClientAction askMetaAiAction. */
+        askMetaAiAction?: (proto.AskMetaAIAction.$Properties|null);
+
+        /** ClientAction createATaskAction. */
+        createATaskAction?: (proto.CreateATaskAction.$Properties|null);
+
+        /** ClientAction createAPollAction. */
+        createAPollAction?: (proto.CreateAPollAction.$Properties|null);
+
+        /** ClientAction action. */
+        action?: ("askMetaAiAction"|"createATaskAction"|"createAPollAction");
+
+        /**
+         * Creates a new ClientAction instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ClientAction instance
+         */
+        static create(properties: proto.ClientAction.$Shape): proto.ClientAction & proto.ClientAction.$Shape;
+        static create(properties?: proto.ClientAction.$Properties): proto.ClientAction;
+
+        /**
+         * Encodes the specified ClientAction message. Does not implicitly {@link proto.ClientAction.verify|verify} messages.
+         * @param message ClientAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ClientAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ClientAction message, length delimited. Does not implicitly {@link proto.ClientAction.verify|verify} messages.
+         * @param message ClientAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ClientAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ClientAction message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ClientAction & proto.ClientAction.$Shape} ClientAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ClientAction & proto.ClientAction.$Shape;
+
+        /**
+         * Decodes a ClientAction message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ClientAction & proto.ClientAction.$Shape} ClientAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ClientAction & proto.ClientAction.$Shape;
+
+        /**
+         * Verifies a ClientAction message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ClientAction message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ClientAction
+         */
+        static fromObject(object: { [k: string]: any }): proto.ClientAction;
+
+        /**
+         * Creates a plain object from a ClientAction message. Also converts values to other types if specified.
+         * @param message ClientAction
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ClientAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ClientAction to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ClientAction
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ClientAction {
+
+        /** Properties of a ClientAction. */
+        interface $Properties {
+
+            /** ClientAction askMetaAiAction */
+            askMetaAiAction?: (proto.AskMetaAIAction.$Properties|null);
+
+            /** ClientAction createATaskAction */
+            createATaskAction?: (proto.CreateATaskAction.$Properties|null);
+
+            /** ClientAction createAPollAction */
+            createAPollAction?: (proto.CreateAPollAction.$Properties|null);
+
+            /** ClientAction action */
+            action?: ("askMetaAiAction"|"createATaskAction"|"createAPollAction");
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a ClientAction. */
+        type $Shape = {
+          askMetaAiAction?: proto.AskMetaAIAction.$Shape|null;
+          createATaskAction?: proto.CreateATaskAction.$Shape|null;
+          createAPollAction?: proto.CreateAPollAction.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ action?: undefined; askMetaAiAction?: null; createATaskAction?: null; createAPollAction?: null }|{ action?: "askMetaAiAction"; askMetaAiAction: proto.AskMetaAIAction.$Shape; createATaskAction?: null; createAPollAction?: null }|{ action?: "createATaskAction"; askMetaAiAction?: null; createATaskAction: proto.CreateATaskAction.$Shape; createAPollAction?: null }|{ action?: "createAPollAction"; askMetaAiAction?: null; createATaskAction?: null; createAPollAction: proto.CreateAPollAction.$Shape })
+        );
     }
 
     /**
@@ -21555,6 +24768,155 @@ export namespace proto {
     }
 
     /**
+     * Properties of a ConfigOverrideValue.
+     * @deprecated Use proto.ConfigOverrideValue.$Properties instead.
+     */
+    interface IConfigOverrideValue extends proto.ConfigOverrideValue.$Properties {
+    }
+
+    /** Represents a ConfigOverrideValue. */
+    class ConfigOverrideValue {
+
+        /**
+         * Constructs a new ConfigOverrideValue.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ConfigOverrideValue.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ConfigOverrideValue longConfigValue. */
+        longConfigValue?: (number|Long|null);
+
+        /** ConfigOverrideValue boolConfigValue. */
+        boolConfigValue?: (boolean|null);
+
+        /** ConfigOverrideValue stringConfigValue. */
+        stringConfigValue?: (string|null);
+
+        /** ConfigOverrideValue bytesConfigValue. */
+        bytesConfigValue?: (Uint8Array|null);
+
+        /** ConfigOverrideValue value. */
+        value?: ("longConfigValue"|"boolConfigValue"|"stringConfigValue"|"bytesConfigValue");
+
+        /**
+         * Creates a new ConfigOverrideValue instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ConfigOverrideValue instance
+         */
+        static create(properties: proto.ConfigOverrideValue.$Shape): proto.ConfigOverrideValue & proto.ConfigOverrideValue.$Shape;
+        static create(properties?: proto.ConfigOverrideValue.$Properties): proto.ConfigOverrideValue;
+
+        /**
+         * Encodes the specified ConfigOverrideValue message. Does not implicitly {@link proto.ConfigOverrideValue.verify|verify} messages.
+         * @param message ConfigOverrideValue message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ConfigOverrideValue.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ConfigOverrideValue message, length delimited. Does not implicitly {@link proto.ConfigOverrideValue.verify|verify} messages.
+         * @param message ConfigOverrideValue message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ConfigOverrideValue.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ConfigOverrideValue message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ConfigOverrideValue & proto.ConfigOverrideValue.$Shape} ConfigOverrideValue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ConfigOverrideValue & proto.ConfigOverrideValue.$Shape;
+
+        /**
+         * Decodes a ConfigOverrideValue message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ConfigOverrideValue & proto.ConfigOverrideValue.$Shape} ConfigOverrideValue
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ConfigOverrideValue & proto.ConfigOverrideValue.$Shape;
+
+        /**
+         * Verifies a ConfigOverrideValue message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ConfigOverrideValue message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ConfigOverrideValue
+         */
+        static fromObject(object: { [k: string]: any }): proto.ConfigOverrideValue;
+
+        /**
+         * Creates a plain object from a ConfigOverrideValue message. Also converts values to other types if specified.
+         * @param message ConfigOverrideValue
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ConfigOverrideValue, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ConfigOverrideValue to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ConfigOverrideValue
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ConfigOverrideValue {
+
+        /** Properties of a ConfigOverrideValue. */
+        interface $Properties {
+
+            /** ConfigOverrideValue longConfigValue */
+            longConfigValue?: (number|Long|null);
+
+            /** ConfigOverrideValue boolConfigValue */
+            boolConfigValue?: (boolean|null);
+
+            /** ConfigOverrideValue stringConfigValue */
+            stringConfigValue?: (string|null);
+
+            /** ConfigOverrideValue bytesConfigValue */
+            bytesConfigValue?: (Uint8Array|null);
+
+            /** ConfigOverrideValue value */
+            value?: ("longConfigValue"|"boolConfigValue"|"stringConfigValue"|"bytesConfigValue");
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a ConfigOverrideValue. */
+        type $Shape = {
+          longConfigValue?: number|Long|null;
+          boolConfigValue?: boolean|null;
+          stringConfigValue?: string|null;
+          bytesConfigValue?: Uint8Array|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ value?: undefined; longConfigValue?: null; boolConfigValue?: null; stringConfigValue?: null; bytesConfigValue?: null }|{ value?: "longConfigValue"; longConfigValue: number|Long; boolConfigValue?: null; stringConfigValue?: null; bytesConfigValue?: null }|{ value?: "boolConfigValue"; longConfigValue?: null; boolConfigValue: boolean; stringConfigValue?: null; bytesConfigValue?: null }|{ value?: "stringConfigValue"; longConfigValue?: null; boolConfigValue?: null; stringConfigValue: string; bytesConfigValue?: null }|{ value?: "bytesConfigValue"; longConfigValue?: null; boolConfigValue?: null; stringConfigValue?: null; bytesConfigValue: Uint8Array })
+        );
+    }
+
+    /**
      * Properties of a ContextInfo.
      * @deprecated Use proto.ContextInfo.$Properties instead.
      */
@@ -23727,6 +27089,9 @@ export namespace proto {
             /** FeatureEligibilities canReceiveMultiReact. */
             canReceiveMultiReact?: (boolean|null);
 
+            /** FeatureEligibilities canReceivePersonalizedQuickReplyEmojis. */
+            canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
+
             /**
              * Creates a new FeatureEligibilities instance using the specified properties.
              * @param [properties] Properties to set
@@ -23825,6 +27190,9 @@ export namespace proto {
 
                 /** FeatureEligibilities canReceiveMultiReact */
                 canReceiveMultiReact?: (boolean|null);
+
+                /** FeatureEligibilities canReceivePersonalizedQuickReplyEmojis */
+                canReceivePersonalizedQuickReplyEmojis?: (boolean|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -24179,7 +27547,10 @@ export namespace proto {
             ORIGINAL_VIDEO_CHILD = 13,
 
             /** ORIGINAL_IMAGE_CHILD value */
-            ORIGINAL_IMAGE_CHILD = 14
+            ORIGINAL_IMAGE_CHILD = 14,
+
+            /** STREAMED_HEVC_VIDEO_CHILD value */
+            STREAMED_HEVC_VIDEO_CHILD = 15
         }
 
         /**
@@ -25402,6 +28773,161 @@ export namespace proto {
     }
 
     /**
+     * Properties of a ConversationContext.
+     * @deprecated Use proto.ConversationContext.$Properties instead.
+     */
+    interface IConversationContext extends proto.ConversationContext.$Properties {
+    }
+
+    /** Represents a ConversationContext. */
+    class ConversationContext {
+
+        /**
+         * Constructs a new ConversationContext.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ConversationContext.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ConversationContext type. */
+        type?: (proto.ConversationType|null);
+
+        /** ConversationContext conversationName. */
+        conversationName?: (string|null);
+
+        /** ConversationContext messages. */
+        messages: proto.TEEMessage.$Properties[];
+
+        /** ConversationContext isAgentConversation. */
+        isAgentConversation?: (boolean|null);
+
+        /** ConversationContext chatJid. */
+        chatJid?: (string|null);
+
+        /** ConversationContext chatInfo. */
+        chatInfo?: (proto.TEEChatInfo.$Properties|null);
+
+        /**
+         * Creates a new ConversationContext instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ConversationContext instance
+         */
+        static create(properties: proto.ConversationContext.$Shape): proto.ConversationContext & proto.ConversationContext.$Shape;
+        static create(properties?: proto.ConversationContext.$Properties): proto.ConversationContext;
+
+        /**
+         * Encodes the specified ConversationContext message. Does not implicitly {@link proto.ConversationContext.verify|verify} messages.
+         * @param message ConversationContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ConversationContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ConversationContext message, length delimited. Does not implicitly {@link proto.ConversationContext.verify|verify} messages.
+         * @param message ConversationContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ConversationContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ConversationContext message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ConversationContext & proto.ConversationContext.$Shape} ConversationContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ConversationContext & proto.ConversationContext.$Shape;
+
+        /**
+         * Decodes a ConversationContext message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ConversationContext & proto.ConversationContext.$Shape} ConversationContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ConversationContext & proto.ConversationContext.$Shape;
+
+        /**
+         * Verifies a ConversationContext message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ConversationContext message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ConversationContext
+         */
+        static fromObject(object: { [k: string]: any }): proto.ConversationContext;
+
+        /**
+         * Creates a plain object from a ConversationContext message. Also converts values to other types if specified.
+         * @param message ConversationContext
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ConversationContext, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ConversationContext to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ConversationContext
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ConversationContext {
+
+        /** Properties of a ConversationContext. */
+        interface $Properties {
+
+            /** ConversationContext type */
+            type?: (proto.ConversationType|null);
+
+            /** ConversationContext conversationName */
+            conversationName?: (string|null);
+
+            /** ConversationContext messages */
+            messages?: (proto.TEEMessage.$Properties[]|null);
+
+            /** ConversationContext isAgentConversation */
+            isAgentConversation?: (boolean|null);
+
+            /** ConversationContext chatJid */
+            chatJid?: (string|null);
+
+            /** ConversationContext chatInfo */
+            chatInfo?: (proto.TEEChatInfo.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a ConversationContext. */
+        type $Shape = {
+          type?: proto.ConversationType|null;
+          conversationName?: string|null;
+          messages?: proto.TEEMessage.$Shape[]|null;
+          isAgentConversation?: boolean|null;
+          chatJid?: string|null;
+          chatInfo?: proto.TEEChatInfo.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
      * Properties of a ConversationDraft.
      * @deprecated Use proto.ConversationDraft.$Properties instead.
      */
@@ -25533,6 +29059,287 @@ export namespace proto {
           editorDeviceId?: number|null;
           $unknowns?: Uint8Array[];
         };
+    }
+
+    /** ConversationType enum. */
+    enum ConversationType {
+
+        /** CONVERSATION_TYPE_UNKNOWN value */
+        CONVERSATION_TYPE_UNKNOWN = 0,
+
+        /** CONVERSATION_TYPE_INDIVIDUAL value */
+        CONVERSATION_TYPE_INDIVIDUAL = 1,
+
+        /** CONVERSATION_TYPE_GROUP value */
+        CONVERSATION_TYPE_GROUP = 2,
+
+        /** CONVERSATION_TYPE_OTHER value */
+        CONVERSATION_TYPE_OTHER = 3
+    }
+
+    /**
+     * Properties of a CreateAPollAction.
+     * @deprecated Use proto.CreateAPollAction.$Properties instead.
+     */
+    interface ICreateAPollAction extends proto.CreateAPollAction.$Properties {
+    }
+
+    /** Represents a CreateAPollAction. */
+    class CreateAPollAction {
+
+        /**
+         * Constructs a new CreateAPollAction.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.CreateAPollAction.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** CreateAPollAction title. */
+        title?: (string|null);
+
+        /** CreateAPollAction options. */
+        options: string[];
+
+        /**
+         * Creates a new CreateAPollAction instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CreateAPollAction instance
+         */
+        static create(properties: proto.CreateAPollAction.$Shape): proto.CreateAPollAction & proto.CreateAPollAction.$Shape;
+        static create(properties?: proto.CreateAPollAction.$Properties): proto.CreateAPollAction;
+
+        /**
+         * Encodes the specified CreateAPollAction message. Does not implicitly {@link proto.CreateAPollAction.verify|verify} messages.
+         * @param message CreateAPollAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.CreateAPollAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CreateAPollAction message, length delimited. Does not implicitly {@link proto.CreateAPollAction.verify|verify} messages.
+         * @param message CreateAPollAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.CreateAPollAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CreateAPollAction message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.CreateAPollAction & proto.CreateAPollAction.$Shape} CreateAPollAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.CreateAPollAction & proto.CreateAPollAction.$Shape;
+
+        /**
+         * Decodes a CreateAPollAction message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.CreateAPollAction & proto.CreateAPollAction.$Shape} CreateAPollAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.CreateAPollAction & proto.CreateAPollAction.$Shape;
+
+        /**
+         * Verifies a CreateAPollAction message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CreateAPollAction message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CreateAPollAction
+         */
+        static fromObject(object: { [k: string]: any }): proto.CreateAPollAction;
+
+        /**
+         * Creates a plain object from a CreateAPollAction message. Also converts values to other types if specified.
+         * @param message CreateAPollAction
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.CreateAPollAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CreateAPollAction to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for CreateAPollAction
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CreateAPollAction {
+
+        /** Properties of a CreateAPollAction. */
+        interface $Properties {
+
+            /** CreateAPollAction title */
+            title?: (string|null);
+
+            /** CreateAPollAction options */
+            options?: (string[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a CreateAPollAction. */
+        type $Shape = proto.CreateAPollAction.$Properties;
+    }
+
+    /**
+     * Properties of a CreateATaskAction.
+     * @deprecated Use proto.CreateATaskAction.$Properties instead.
+     */
+    interface ICreateATaskAction extends proto.CreateATaskAction.$Properties {
+    }
+
+    /** Represents a CreateATaskAction. */
+    class CreateATaskAction {
+
+        /**
+         * Constructs a new CreateATaskAction.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.CreateATaskAction.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** CreateATaskAction title. */
+        title?: (string|null);
+
+        /** CreateATaskAction datetime. */
+        datetime?: (string|null);
+
+        /** CreateATaskAction repeat. */
+        repeat?: (proto.CreateATaskAction.Repeat|null);
+
+        /**
+         * Creates a new CreateATaskAction instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns CreateATaskAction instance
+         */
+        static create(properties: proto.CreateATaskAction.$Shape): proto.CreateATaskAction & proto.CreateATaskAction.$Shape;
+        static create(properties?: proto.CreateATaskAction.$Properties): proto.CreateATaskAction;
+
+        /**
+         * Encodes the specified CreateATaskAction message. Does not implicitly {@link proto.CreateATaskAction.verify|verify} messages.
+         * @param message CreateATaskAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.CreateATaskAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified CreateATaskAction message, length delimited. Does not implicitly {@link proto.CreateATaskAction.verify|verify} messages.
+         * @param message CreateATaskAction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.CreateATaskAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a CreateATaskAction message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.CreateATaskAction & proto.CreateATaskAction.$Shape} CreateATaskAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.CreateATaskAction & proto.CreateATaskAction.$Shape;
+
+        /**
+         * Decodes a CreateATaskAction message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.CreateATaskAction & proto.CreateATaskAction.$Shape} CreateATaskAction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.CreateATaskAction & proto.CreateATaskAction.$Shape;
+
+        /**
+         * Verifies a CreateATaskAction message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a CreateATaskAction message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns CreateATaskAction
+         */
+        static fromObject(object: { [k: string]: any }): proto.CreateATaskAction;
+
+        /**
+         * Creates a plain object from a CreateATaskAction message. Also converts values to other types if specified.
+         * @param message CreateATaskAction
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.CreateATaskAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this CreateATaskAction to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for CreateATaskAction
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace CreateATaskAction {
+
+        /** Properties of a CreateATaskAction. */
+        interface $Properties {
+
+            /** CreateATaskAction title */
+            title?: (string|null);
+
+            /** CreateATaskAction datetime */
+            datetime?: (string|null);
+
+            /** CreateATaskAction repeat */
+            repeat?: (proto.CreateATaskAction.Repeat|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a CreateATaskAction. */
+        type $Shape = proto.CreateATaskAction.$Properties;
+
+        /** Repeat enum. */
+        enum Repeat {
+
+            /** NEVER value */
+            NEVER = 0,
+
+            /** DAILY value */
+            DAILY = 1,
+
+            /** WEEKLY value */
+            WEEKLY = 2
+        }
     }
 
     /**
@@ -31013,6 +34820,129 @@ export namespace proto {
     }
 
     /**
+     * Properties of a DynamicArtifactDigest.
+     * @deprecated Use proto.DynamicArtifactDigest.$Properties instead.
+     */
+    interface IDynamicArtifactDigest extends proto.DynamicArtifactDigest.$Properties {
+    }
+
+    /** Represents a DynamicArtifactDigest. */
+    class DynamicArtifactDigest {
+
+        /**
+         * Constructs a new DynamicArtifactDigest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.DynamicArtifactDigest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** DynamicArtifactDigest rawDigest. */
+        rawDigest?: (string|null);
+
+        /** DynamicArtifactDigest namespace. */
+        namespace?: (string|null);
+
+        /**
+         * Creates a new DynamicArtifactDigest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns DynamicArtifactDigest instance
+         */
+        static create(properties: proto.DynamicArtifactDigest.$Shape): proto.DynamicArtifactDigest & proto.DynamicArtifactDigest.$Shape;
+        static create(properties?: proto.DynamicArtifactDigest.$Properties): proto.DynamicArtifactDigest;
+
+        /**
+         * Encodes the specified DynamicArtifactDigest message. Does not implicitly {@link proto.DynamicArtifactDigest.verify|verify} messages.
+         * @param message DynamicArtifactDigest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.DynamicArtifactDigest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified DynamicArtifactDigest message, length delimited. Does not implicitly {@link proto.DynamicArtifactDigest.verify|verify} messages.
+         * @param message DynamicArtifactDigest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.DynamicArtifactDigest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a DynamicArtifactDigest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.DynamicArtifactDigest & proto.DynamicArtifactDigest.$Shape} DynamicArtifactDigest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DynamicArtifactDigest & proto.DynamicArtifactDigest.$Shape;
+
+        /**
+         * Decodes a DynamicArtifactDigest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.DynamicArtifactDigest & proto.DynamicArtifactDigest.$Shape} DynamicArtifactDigest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DynamicArtifactDigest & proto.DynamicArtifactDigest.$Shape;
+
+        /**
+         * Verifies a DynamicArtifactDigest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a DynamicArtifactDigest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns DynamicArtifactDigest
+         */
+        static fromObject(object: { [k: string]: any }): proto.DynamicArtifactDigest;
+
+        /**
+         * Creates a plain object from a DynamicArtifactDigest message. Also converts values to other types if specified.
+         * @param message DynamicArtifactDigest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.DynamicArtifactDigest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this DynamicArtifactDigest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for DynamicArtifactDigest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace DynamicArtifactDigest {
+
+        /** Properties of a DynamicArtifactDigest. */
+        interface $Properties {
+
+            /** DynamicArtifactDigest rawDigest */
+            rawDigest?: (string|null);
+
+            /** DynamicArtifactDigest namespace */
+            namespace?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a DynamicArtifactDigest. */
+        type $Shape = proto.DynamicArtifactDigest.$Properties;
+    }
+
+    /**
      * Properties of an EmbeddedContent.
      * @deprecated Use proto.EmbeddedContent.$Properties instead.
      */
@@ -32973,6 +36903,129 @@ export namespace proto {
     }
 
     /**
+     * Properties of an EpochRoot.
+     * @deprecated Use proto.EpochRoot.$Properties instead.
+     */
+    interface IEpochRoot extends proto.EpochRoot.$Properties {
+    }
+
+    /** Represents an EpochRoot. */
+    class EpochRoot {
+
+        /**
+         * Constructs a new EpochRoot.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.EpochRoot.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** EpochRoot epochId. */
+        epochId?: (string|null);
+
+        /** EpochRoot rootKey. */
+        rootKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new EpochRoot instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns EpochRoot instance
+         */
+        static create(properties: proto.EpochRoot.$Shape): proto.EpochRoot & proto.EpochRoot.$Shape;
+        static create(properties?: proto.EpochRoot.$Properties): proto.EpochRoot;
+
+        /**
+         * Encodes the specified EpochRoot message. Does not implicitly {@link proto.EpochRoot.verify|verify} messages.
+         * @param message EpochRoot message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.EpochRoot.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified EpochRoot message, length delimited. Does not implicitly {@link proto.EpochRoot.verify|verify} messages.
+         * @param message EpochRoot message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.EpochRoot.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an EpochRoot message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.EpochRoot & proto.EpochRoot.$Shape} EpochRoot
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.EpochRoot & proto.EpochRoot.$Shape;
+
+        /**
+         * Decodes an EpochRoot message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.EpochRoot & proto.EpochRoot.$Shape} EpochRoot
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.EpochRoot & proto.EpochRoot.$Shape;
+
+        /**
+         * Verifies an EpochRoot message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an EpochRoot message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns EpochRoot
+         */
+        static fromObject(object: { [k: string]: any }): proto.EpochRoot;
+
+        /**
+         * Creates a plain object from an EpochRoot message. Also converts values to other types if specified.
+         * @param message EpochRoot
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.EpochRoot, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this EpochRoot to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for EpochRoot
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace EpochRoot {
+
+        /** Properties of an EpochRoot. */
+        interface $Properties {
+
+            /** EpochRoot epochId */
+            epochId?: (string|null);
+
+            /** EpochRoot rootKey */
+            rootKey?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an EpochRoot. */
+        type $Shape = proto.EpochRoot.$Properties;
+    }
+
+    /**
      * Properties of an EventAdditionalMetadata.
      * @deprecated Use proto.EventAdditionalMetadata.$Properties instead.
      */
@@ -34205,6 +38258,599 @@ export namespace proto {
 
         /** Shape of a ForwardedAIBotMessageInfo. */
         type $Shape = proto.ForwardedAIBotMessageInfo.$Properties;
+    }
+
+    /**
+     * Properties of a GaiaRequest.
+     * @deprecated Use proto.GaiaRequest.$Properties instead.
+     */
+    interface IGaiaRequest extends proto.GaiaRequest.$Properties {
+    }
+
+    /** Represents a GaiaRequest. */
+    class GaiaRequest {
+
+        /**
+         * Constructs a new GaiaRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GaiaRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GaiaRequest chatParticipationRequest. */
+        chatParticipationRequest?: (proto.ChatParticipationRequest.$Properties|null);
+
+        /** GaiaRequest gaiaRequestV1. */
+        gaiaRequestV1?: (proto.GaiaRequestV1.$Properties|null);
+
+        /**
+         * Creates a new GaiaRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GaiaRequest instance
+         */
+        static create(properties: proto.GaiaRequest.$Shape): proto.GaiaRequest & proto.GaiaRequest.$Shape;
+        static create(properties?: proto.GaiaRequest.$Properties): proto.GaiaRequest;
+
+        /**
+         * Encodes the specified GaiaRequest message. Does not implicitly {@link proto.GaiaRequest.verify|verify} messages.
+         * @param message GaiaRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GaiaRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GaiaRequest message, length delimited. Does not implicitly {@link proto.GaiaRequest.verify|verify} messages.
+         * @param message GaiaRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GaiaRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GaiaRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GaiaRequest & proto.GaiaRequest.$Shape} GaiaRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GaiaRequest & proto.GaiaRequest.$Shape;
+
+        /**
+         * Decodes a GaiaRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GaiaRequest & proto.GaiaRequest.$Shape} GaiaRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GaiaRequest & proto.GaiaRequest.$Shape;
+
+        /**
+         * Verifies a GaiaRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GaiaRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GaiaRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.GaiaRequest;
+
+        /**
+         * Creates a plain object from a GaiaRequest message. Also converts values to other types if specified.
+         * @param message GaiaRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GaiaRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GaiaRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GaiaRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GaiaRequest {
+
+        /** Properties of a GaiaRequest. */
+        interface $Properties {
+
+            /** GaiaRequest chatParticipationRequest */
+            chatParticipationRequest?: (proto.ChatParticipationRequest.$Properties|null);
+
+            /** GaiaRequest gaiaRequestV1 */
+            gaiaRequestV1?: (proto.GaiaRequestV1.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GaiaRequest. */
+        type $Shape = {
+          chatParticipationRequest?: proto.ChatParticipationRequest.$Shape|null;
+          gaiaRequestV1?: proto.GaiaRequestV1.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a GaiaRequestV1.
+     * @deprecated Use proto.GaiaRequestV1.$Properties instead.
+     */
+    interface IGaiaRequestV1 extends proto.GaiaRequestV1.$Properties {
+    }
+
+    /** Represents a GaiaRequestV1. */
+    class GaiaRequestV1 {
+
+        /**
+         * Constructs a new GaiaRequestV1.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GaiaRequestV1.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GaiaRequestV1 chatJid. */
+        chatJid?: (string|null);
+
+        /** GaiaRequestV1 messages. */
+        messages: proto.WAMessage.$Properties[];
+
+        /** GaiaRequestV1 conversation. */
+        conversation?: (proto.WAConversation.$Properties|null);
+
+        /** GaiaRequestV1 additionalConversations. */
+        additionalConversations: proto.WAConversation.$Properties[];
+
+        /** GaiaRequestV1 deviceIdentityToken. */
+        deviceIdentityToken?: (Uint8Array|null);
+
+        /** GaiaRequestV1 configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /** GaiaRequestV1 aiPersonaMetadata. */
+        aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+        /** GaiaRequestV1 clientToolSpecs. */
+        clientToolSpecs: proto.TEEClientToolSpec.$Properties[];
+
+        /** GaiaRequestV1 clientSkills. */
+        clientSkills: proto.TEEClientSkill.$Properties[];
+
+        /** GaiaRequestV1 clientToolResponses. */
+        clientToolResponses: proto.TEEClientToolResponse.$Properties[];
+
+        /** GaiaRequestV1 personalizationInfo. */
+        personalizationInfo?: (proto.PersonalizationInfo.$Properties|null);
+
+        /** GaiaRequestV1 labyrinthContext. */
+        labyrinthContext?: (proto.TEELabyrinthContext.$Properties|null);
+
+        /** GaiaRequestV1 responseStanzaIdOverride. */
+        responseStanzaIdOverride?: (string|null);
+
+        /** GaiaRequestV1 teeClientRoutingSecret. */
+        teeClientRoutingSecret?: (Uint8Array|null);
+
+        /** GaiaRequestV1 meLocalizedString. */
+        meLocalizedString?: (string|null);
+
+        /** GaiaRequestV1 anchorMessageId. */
+        anchorMessageId?: (string|null);
+
+        /** GaiaRequestV1 messageSecret. */
+        messageSecret?: (Uint8Array|null);
+
+        /**
+         * Creates a new GaiaRequestV1 instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GaiaRequestV1 instance
+         */
+        static create(properties: proto.GaiaRequestV1.$Shape): proto.GaiaRequestV1 & proto.GaiaRequestV1.$Shape;
+        static create(properties?: proto.GaiaRequestV1.$Properties): proto.GaiaRequestV1;
+
+        /**
+         * Encodes the specified GaiaRequestV1 message. Does not implicitly {@link proto.GaiaRequestV1.verify|verify} messages.
+         * @param message GaiaRequestV1 message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GaiaRequestV1.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GaiaRequestV1 message, length delimited. Does not implicitly {@link proto.GaiaRequestV1.verify|verify} messages.
+         * @param message GaiaRequestV1 message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GaiaRequestV1.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GaiaRequestV1 message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GaiaRequestV1 & proto.GaiaRequestV1.$Shape} GaiaRequestV1
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GaiaRequestV1 & proto.GaiaRequestV1.$Shape;
+
+        /**
+         * Decodes a GaiaRequestV1 message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GaiaRequestV1 & proto.GaiaRequestV1.$Shape} GaiaRequestV1
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GaiaRequestV1 & proto.GaiaRequestV1.$Shape;
+
+        /**
+         * Verifies a GaiaRequestV1 message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GaiaRequestV1 message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GaiaRequestV1
+         */
+        static fromObject(object: { [k: string]: any }): proto.GaiaRequestV1;
+
+        /**
+         * Creates a plain object from a GaiaRequestV1 message. Also converts values to other types if specified.
+         * @param message GaiaRequestV1
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GaiaRequestV1, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GaiaRequestV1 to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GaiaRequestV1
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GaiaRequestV1 {
+
+        /** Properties of a GaiaRequestV1. */
+        interface $Properties {
+
+            /** GaiaRequestV1 chatJid */
+            chatJid?: (string|null);
+
+            /** GaiaRequestV1 messages */
+            messages?: (proto.WAMessage.$Properties[]|null);
+
+            /** GaiaRequestV1 conversation */
+            conversation?: (proto.WAConversation.$Properties|null);
+
+            /** GaiaRequestV1 additionalConversations */
+            additionalConversations?: (proto.WAConversation.$Properties[]|null);
+
+            /** GaiaRequestV1 deviceIdentityToken */
+            deviceIdentityToken?: (Uint8Array|null);
+
+            /** GaiaRequestV1 configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** GaiaRequestV1 aiPersonaMetadata */
+            aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+            /** GaiaRequestV1 clientToolSpecs */
+            clientToolSpecs?: (proto.TEEClientToolSpec.$Properties[]|null);
+
+            /** GaiaRequestV1 clientSkills */
+            clientSkills?: (proto.TEEClientSkill.$Properties[]|null);
+
+            /** GaiaRequestV1 clientToolResponses */
+            clientToolResponses?: (proto.TEEClientToolResponse.$Properties[]|null);
+
+            /** GaiaRequestV1 personalizationInfo */
+            personalizationInfo?: (proto.PersonalizationInfo.$Properties|null);
+
+            /** GaiaRequestV1 labyrinthContext */
+            labyrinthContext?: (proto.TEELabyrinthContext.$Properties|null);
+
+            /** GaiaRequestV1 responseStanzaIdOverride */
+            responseStanzaIdOverride?: (string|null);
+
+            /** GaiaRequestV1 teeClientRoutingSecret */
+            teeClientRoutingSecret?: (Uint8Array|null);
+
+            /** GaiaRequestV1 meLocalizedString */
+            meLocalizedString?: (string|null);
+
+            /** GaiaRequestV1 anchorMessageId */
+            anchorMessageId?: (string|null);
+
+            /** GaiaRequestV1 messageSecret */
+            messageSecret?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GaiaRequestV1. */
+        type $Shape = {
+          chatJid?: string|null;
+          messages?: proto.WAMessage.$Shape[]|null;
+          conversation?: proto.WAConversation.$Shape|null;
+          additionalConversations?: proto.WAConversation.$Shape[]|null;
+          deviceIdentityToken?: Uint8Array|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          aiPersonaMetadata?: proto.AIPersonaMetadata.$Shape|null;
+          clientToolSpecs?: proto.TEEClientToolSpec.$Shape[]|null;
+          clientSkills?: proto.TEEClientSkill.$Shape[]|null;
+          clientToolResponses?: proto.TEEClientToolResponse.$Shape[]|null;
+          personalizationInfo?: proto.PersonalizationInfo.$Shape|null;
+          labyrinthContext?: proto.TEELabyrinthContext.$Shape|null;
+          responseStanzaIdOverride?: string|null;
+          teeClientRoutingSecret?: Uint8Array|null;
+          meLocalizedString?: string|null;
+          anchorMessageId?: string|null;
+          messageSecret?: Uint8Array|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a GenericRequest.
+     * @deprecated Use proto.GenericRequest.$Properties instead.
+     */
+    interface IGenericRequest extends proto.GenericRequest.$Properties {
+    }
+
+    /** Represents a GenericRequest. */
+    class GenericRequest {
+
+        /**
+         * Constructs a new GenericRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GenericRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GenericRequest requestData. */
+        requestData?: (Uint8Array|null);
+
+        /**
+         * Creates a new GenericRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GenericRequest instance
+         */
+        static create(properties: proto.GenericRequest.$Shape): proto.GenericRequest & proto.GenericRequest.$Shape;
+        static create(properties?: proto.GenericRequest.$Properties): proto.GenericRequest;
+
+        /**
+         * Encodes the specified GenericRequest message. Does not implicitly {@link proto.GenericRequest.verify|verify} messages.
+         * @param message GenericRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GenericRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GenericRequest message, length delimited. Does not implicitly {@link proto.GenericRequest.verify|verify} messages.
+         * @param message GenericRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GenericRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GenericRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GenericRequest & proto.GenericRequest.$Shape} GenericRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GenericRequest & proto.GenericRequest.$Shape;
+
+        /**
+         * Decodes a GenericRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GenericRequest & proto.GenericRequest.$Shape} GenericRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GenericRequest & proto.GenericRequest.$Shape;
+
+        /**
+         * Verifies a GenericRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GenericRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GenericRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.GenericRequest;
+
+        /**
+         * Creates a plain object from a GenericRequest message. Also converts values to other types if specified.
+         * @param message GenericRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GenericRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GenericRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GenericRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GenericRequest {
+
+        /** Properties of a GenericRequest. */
+        interface $Properties {
+
+            /** GenericRequest requestData */
+            requestData?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GenericRequest. */
+        type $Shape = proto.GenericRequest.$Properties;
+    }
+
+    /**
+     * Properties of a GenericResponse.
+     * @deprecated Use proto.GenericResponse.$Properties instead.
+     */
+    interface IGenericResponse extends proto.GenericResponse.$Properties {
+    }
+
+    /** Represents a GenericResponse. */
+    class GenericResponse {
+
+        /**
+         * Constructs a new GenericResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GenericResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GenericResponse responseData. */
+        responseData?: (string|null);
+
+        /**
+         * Creates a new GenericResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GenericResponse instance
+         */
+        static create(properties: proto.GenericResponse.$Shape): proto.GenericResponse & proto.GenericResponse.$Shape;
+        static create(properties?: proto.GenericResponse.$Properties): proto.GenericResponse;
+
+        /**
+         * Encodes the specified GenericResponse message. Does not implicitly {@link proto.GenericResponse.verify|verify} messages.
+         * @param message GenericResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GenericResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GenericResponse message, length delimited. Does not implicitly {@link proto.GenericResponse.verify|verify} messages.
+         * @param message GenericResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GenericResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GenericResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GenericResponse & proto.GenericResponse.$Shape} GenericResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GenericResponse & proto.GenericResponse.$Shape;
+
+        /**
+         * Decodes a GenericResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GenericResponse & proto.GenericResponse.$Shape} GenericResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GenericResponse & proto.GenericResponse.$Shape;
+
+        /**
+         * Verifies a GenericResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GenericResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GenericResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.GenericResponse;
+
+        /**
+         * Creates a plain object from a GenericResponse message. Also converts values to other types if specified.
+         * @param message GenericResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GenericResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GenericResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GenericResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GenericResponse {
+
+        /** Properties of a GenericResponse. */
+        interface $Properties {
+
+            /** GenericResponse responseData */
+            responseData?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GenericResponse. */
+        type $Shape = proto.GenericResponse.$Properties;
     }
 
     /**
@@ -35908,6 +40554,773 @@ export namespace proto {
     }
 
     /**
+     * Properties of a GroupParticipationInferenceRequest.
+     * @deprecated Use proto.GroupParticipationInferenceRequest.$Properties instead.
+     */
+    interface IGroupParticipationInferenceRequest extends proto.GroupParticipationInferenceRequest.$Properties {
+    }
+
+    /** Represents a GroupParticipationInferenceRequest. */
+    class GroupParticipationInferenceRequest {
+
+        /**
+         * Constructs a new GroupParticipationInferenceRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GroupParticipationInferenceRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GroupParticipationInferenceRequest message. */
+        message?: (proto.TEEMessage.$Properties|null);
+
+        /** GroupParticipationInferenceRequest conversationHistory. */
+        conversationHistory?: (proto.ConversationContext.$Properties|null);
+
+        /** GroupParticipationInferenceRequest configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /** GroupParticipationInferenceRequest aiPersonaMetadata. */
+        aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+        /** GroupParticipationInferenceRequest teeChatRequest. */
+        teeChatRequest?: (proto.TeeChatRequest.$Properties|null);
+
+        /**
+         * Creates a new GroupParticipationInferenceRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupParticipationInferenceRequest instance
+         */
+        static create(properties: proto.GroupParticipationInferenceRequest.$Shape): proto.GroupParticipationInferenceRequest & proto.GroupParticipationInferenceRequest.$Shape;
+        static create(properties?: proto.GroupParticipationInferenceRequest.$Properties): proto.GroupParticipationInferenceRequest;
+
+        /**
+         * Encodes the specified GroupParticipationInferenceRequest message. Does not implicitly {@link proto.GroupParticipationInferenceRequest.verify|verify} messages.
+         * @param message GroupParticipationInferenceRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GroupParticipationInferenceRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupParticipationInferenceRequest message, length delimited. Does not implicitly {@link proto.GroupParticipationInferenceRequest.verify|verify} messages.
+         * @param message GroupParticipationInferenceRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GroupParticipationInferenceRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupParticipationInferenceRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GroupParticipationInferenceRequest & proto.GroupParticipationInferenceRequest.$Shape} GroupParticipationInferenceRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupParticipationInferenceRequest & proto.GroupParticipationInferenceRequest.$Shape;
+
+        /**
+         * Decodes a GroupParticipationInferenceRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GroupParticipationInferenceRequest & proto.GroupParticipationInferenceRequest.$Shape} GroupParticipationInferenceRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupParticipationInferenceRequest & proto.GroupParticipationInferenceRequest.$Shape;
+
+        /**
+         * Verifies a GroupParticipationInferenceRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupParticipationInferenceRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupParticipationInferenceRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.GroupParticipationInferenceRequest;
+
+        /**
+         * Creates a plain object from a GroupParticipationInferenceRequest message. Also converts values to other types if specified.
+         * @param message GroupParticipationInferenceRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GroupParticipationInferenceRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupParticipationInferenceRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GroupParticipationInferenceRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GroupParticipationInferenceRequest {
+
+        /** Properties of a GroupParticipationInferenceRequest. */
+        interface $Properties {
+
+            /** GroupParticipationInferenceRequest message */
+            message?: (proto.TEEMessage.$Properties|null);
+
+            /** GroupParticipationInferenceRequest conversationHistory */
+            conversationHistory?: (proto.ConversationContext.$Properties|null);
+
+            /** GroupParticipationInferenceRequest configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** GroupParticipationInferenceRequest aiPersonaMetadata */
+            aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+            /** GroupParticipationInferenceRequest teeChatRequest */
+            teeChatRequest?: (proto.TeeChatRequest.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GroupParticipationInferenceRequest. */
+        type $Shape = {
+          message?: proto.TEEMessage.$Shape|null;
+          conversationHistory?: proto.ConversationContext.$Shape|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          aiPersonaMetadata?: proto.AIPersonaMetadata.$Shape|null;
+          teeChatRequest?: proto.TeeChatRequest.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a GroupParticipationInferenceResponse.
+     * @deprecated Use proto.GroupParticipationInferenceResponse.$Properties instead.
+     */
+    interface IGroupParticipationInferenceResponse extends proto.GroupParticipationInferenceResponse.$Properties {
+    }
+
+    /** Represents a GroupParticipationInferenceResponse. */
+    class GroupParticipationInferenceResponse {
+
+        /**
+         * Constructs a new GroupParticipationInferenceResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GroupParticipationInferenceResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GroupParticipationInferenceResponse response. */
+        response?: (string|null);
+
+        /** GroupParticipationInferenceResponse unifiedResponse. */
+        unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+        /** GroupParticipationInferenceResponse groupParticipationResponse. */
+        groupParticipationResponse?: (proto.GroupParticipationResponse.$Properties|null);
+
+        /** GroupParticipationInferenceResponse reaction. */
+        reaction: proto.GroupParticipationReactionResponse.$Properties[];
+
+        /** GroupParticipationInferenceResponse teeChatResponse. */
+        teeChatResponse?: (proto.TeeChatResponse.$Properties|null);
+
+        /**
+         * Creates a new GroupParticipationInferenceResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupParticipationInferenceResponse instance
+         */
+        static create(properties: proto.GroupParticipationInferenceResponse.$Shape): proto.GroupParticipationInferenceResponse & proto.GroupParticipationInferenceResponse.$Shape;
+        static create(properties?: proto.GroupParticipationInferenceResponse.$Properties): proto.GroupParticipationInferenceResponse;
+
+        /**
+         * Encodes the specified GroupParticipationInferenceResponse message. Does not implicitly {@link proto.GroupParticipationInferenceResponse.verify|verify} messages.
+         * @param message GroupParticipationInferenceResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GroupParticipationInferenceResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupParticipationInferenceResponse message, length delimited. Does not implicitly {@link proto.GroupParticipationInferenceResponse.verify|verify} messages.
+         * @param message GroupParticipationInferenceResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GroupParticipationInferenceResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupParticipationInferenceResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GroupParticipationInferenceResponse & proto.GroupParticipationInferenceResponse.$Shape} GroupParticipationInferenceResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupParticipationInferenceResponse & proto.GroupParticipationInferenceResponse.$Shape;
+
+        /**
+         * Decodes a GroupParticipationInferenceResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GroupParticipationInferenceResponse & proto.GroupParticipationInferenceResponse.$Shape} GroupParticipationInferenceResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupParticipationInferenceResponse & proto.GroupParticipationInferenceResponse.$Shape;
+
+        /**
+         * Verifies a GroupParticipationInferenceResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupParticipationInferenceResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupParticipationInferenceResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.GroupParticipationInferenceResponse;
+
+        /**
+         * Creates a plain object from a GroupParticipationInferenceResponse message. Also converts values to other types if specified.
+         * @param message GroupParticipationInferenceResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GroupParticipationInferenceResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupParticipationInferenceResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GroupParticipationInferenceResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GroupParticipationInferenceResponse {
+
+        /** Properties of a GroupParticipationInferenceResponse. */
+        interface $Properties {
+
+            /** GroupParticipationInferenceResponse response */
+            response?: (string|null);
+
+            /** GroupParticipationInferenceResponse unifiedResponse */
+            unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+            /** GroupParticipationInferenceResponse groupParticipationResponse */
+            groupParticipationResponse?: (proto.GroupParticipationResponse.$Properties|null);
+
+            /** GroupParticipationInferenceResponse reaction */
+            reaction?: (proto.GroupParticipationReactionResponse.$Properties[]|null);
+
+            /** GroupParticipationInferenceResponse teeChatResponse */
+            teeChatResponse?: (proto.TeeChatResponse.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GroupParticipationInferenceResponse. */
+        type $Shape = {
+          response?: string|null;
+          unifiedResponse?: proto.AIRichResponseUnifiedResponse.$Shape|null;
+          groupParticipationResponse?: proto.GroupParticipationResponse.$Shape|null;
+          reaction?: proto.GroupParticipationReactionResponse.$Shape[]|null;
+          teeChatResponse?: proto.TeeChatResponse.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a GroupParticipationReactionResponse.
+     * @deprecated Use proto.GroupParticipationReactionResponse.$Properties instead.
+     */
+    interface IGroupParticipationReactionResponse extends proto.GroupParticipationReactionResponse.$Properties {
+    }
+
+    /** Represents a GroupParticipationReactionResponse. */
+    class GroupParticipationReactionResponse {
+
+        /**
+         * Constructs a new GroupParticipationReactionResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GroupParticipationReactionResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GroupParticipationReactionResponse reaction. */
+        reaction?: (string|null);
+
+        /** GroupParticipationReactionResponse targetMessageId. */
+        targetMessageId?: (string|null);
+
+        /**
+         * Creates a new GroupParticipationReactionResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupParticipationReactionResponse instance
+         */
+        static create(properties: proto.GroupParticipationReactionResponse.$Shape): proto.GroupParticipationReactionResponse & proto.GroupParticipationReactionResponse.$Shape;
+        static create(properties?: proto.GroupParticipationReactionResponse.$Properties): proto.GroupParticipationReactionResponse;
+
+        /**
+         * Encodes the specified GroupParticipationReactionResponse message. Does not implicitly {@link proto.GroupParticipationReactionResponse.verify|verify} messages.
+         * @param message GroupParticipationReactionResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GroupParticipationReactionResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupParticipationReactionResponse message, length delimited. Does not implicitly {@link proto.GroupParticipationReactionResponse.verify|verify} messages.
+         * @param message GroupParticipationReactionResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GroupParticipationReactionResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupParticipationReactionResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GroupParticipationReactionResponse & proto.GroupParticipationReactionResponse.$Shape} GroupParticipationReactionResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupParticipationReactionResponse & proto.GroupParticipationReactionResponse.$Shape;
+
+        /**
+         * Decodes a GroupParticipationReactionResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GroupParticipationReactionResponse & proto.GroupParticipationReactionResponse.$Shape} GroupParticipationReactionResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupParticipationReactionResponse & proto.GroupParticipationReactionResponse.$Shape;
+
+        /**
+         * Verifies a GroupParticipationReactionResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupParticipationReactionResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupParticipationReactionResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.GroupParticipationReactionResponse;
+
+        /**
+         * Creates a plain object from a GroupParticipationReactionResponse message. Also converts values to other types if specified.
+         * @param message GroupParticipationReactionResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GroupParticipationReactionResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupParticipationReactionResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GroupParticipationReactionResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GroupParticipationReactionResponse {
+
+        /** Properties of a GroupParticipationReactionResponse. */
+        interface $Properties {
+
+            /** GroupParticipationReactionResponse reaction */
+            reaction?: (string|null);
+
+            /** GroupParticipationReactionResponse targetMessageId */
+            targetMessageId?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GroupParticipationReactionResponse. */
+        type $Shape = proto.GroupParticipationReactionResponse.$Properties;
+    }
+
+    /**
+     * Properties of a GroupParticipationRequest.
+     * @deprecated Use proto.GroupParticipationRequest.$Properties instead.
+     */
+    interface IGroupParticipationRequest extends proto.GroupParticipationRequest.$Properties {
+    }
+
+    /** Represents a GroupParticipationRequest. */
+    class GroupParticipationRequest {
+
+        /**
+         * Constructs a new GroupParticipationRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GroupParticipationRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GroupParticipationRequest inferenceRequest. */
+        inferenceRequest?: (proto.GroupParticipationInferenceRequest.$Properties|null);
+
+        /** GroupParticipationRequest groupJid. */
+        groupJid?: (string|null);
+
+        /** GroupParticipationRequest senderJid. */
+        senderJid?: (string|null);
+
+        /** GroupParticipationRequest messageSecret. */
+        messageSecret?: (Uint8Array|null);
+
+        /** GroupParticipationRequest deviceIdentityToken. */
+        deviceIdentityToken?: (Uint8Array|null);
+
+        /** GroupParticipationRequest senderDeviceId. */
+        senderDeviceId?: (number|null);
+
+        /** GroupParticipationRequest expiration. */
+        expiration?: (number|null);
+
+        /** GroupParticipationRequest disappearingMode. */
+        disappearingMode?: (proto.DisappearingMode.$Properties|null);
+
+        /**
+         * Creates a new GroupParticipationRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupParticipationRequest instance
+         */
+        static create(properties: proto.GroupParticipationRequest.$Shape): proto.GroupParticipationRequest & proto.GroupParticipationRequest.$Shape;
+        static create(properties?: proto.GroupParticipationRequest.$Properties): proto.GroupParticipationRequest;
+
+        /**
+         * Encodes the specified GroupParticipationRequest message. Does not implicitly {@link proto.GroupParticipationRequest.verify|verify} messages.
+         * @param message GroupParticipationRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GroupParticipationRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupParticipationRequest message, length delimited. Does not implicitly {@link proto.GroupParticipationRequest.verify|verify} messages.
+         * @param message GroupParticipationRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GroupParticipationRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupParticipationRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GroupParticipationRequest & proto.GroupParticipationRequest.$Shape} GroupParticipationRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupParticipationRequest & proto.GroupParticipationRequest.$Shape;
+
+        /**
+         * Decodes a GroupParticipationRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GroupParticipationRequest & proto.GroupParticipationRequest.$Shape} GroupParticipationRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupParticipationRequest & proto.GroupParticipationRequest.$Shape;
+
+        /**
+         * Verifies a GroupParticipationRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupParticipationRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupParticipationRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.GroupParticipationRequest;
+
+        /**
+         * Creates a plain object from a GroupParticipationRequest message. Also converts values to other types if specified.
+         * @param message GroupParticipationRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GroupParticipationRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupParticipationRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GroupParticipationRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GroupParticipationRequest {
+
+        /** Properties of a GroupParticipationRequest. */
+        interface $Properties {
+
+            /** GroupParticipationRequest inferenceRequest */
+            inferenceRequest?: (proto.GroupParticipationInferenceRequest.$Properties|null);
+
+            /** GroupParticipationRequest groupJid */
+            groupJid?: (string|null);
+
+            /** GroupParticipationRequest senderJid */
+            senderJid?: (string|null);
+
+            /** GroupParticipationRequest messageSecret */
+            messageSecret?: (Uint8Array|null);
+
+            /** GroupParticipationRequest deviceIdentityToken */
+            deviceIdentityToken?: (Uint8Array|null);
+
+            /** GroupParticipationRequest senderDeviceId */
+            senderDeviceId?: (number|null);
+
+            /** GroupParticipationRequest expiration */
+            expiration?: (number|null);
+
+            /** GroupParticipationRequest disappearingMode */
+            disappearingMode?: (proto.DisappearingMode.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GroupParticipationRequest. */
+        type $Shape = {
+          inferenceRequest?: proto.GroupParticipationInferenceRequest.$Shape|null;
+          groupJid?: string|null;
+          senderJid?: string|null;
+          messageSecret?: Uint8Array|null;
+          deviceIdentityToken?: Uint8Array|null;
+          senderDeviceId?: number|null;
+          expiration?: number|null;
+          disappearingMode?: proto.DisappearingMode.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a GroupParticipationResponse.
+     * @deprecated Use proto.GroupParticipationResponse.$Properties instead.
+     */
+    interface IGroupParticipationResponse extends proto.GroupParticipationResponse.$Properties {
+    }
+
+    /** Represents a GroupParticipationResponse. */
+    class GroupParticipationResponse {
+
+        /**
+         * Constructs a new GroupParticipationResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GroupParticipationResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GroupParticipationResponse triggeredReason. */
+        triggeredReason?: (proto.GroupParticipationResponse.TriggeredReason|null);
+
+        /** GroupParticipationResponse notTriggeredReason. */
+        notTriggeredReason?: (proto.GroupParticipationResponse.NotTriggeredReason|null);
+
+        /** GroupParticipationResponse value. */
+        value?: ("triggeredReason"|"notTriggeredReason");
+
+        /**
+         * Creates a new GroupParticipationResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupParticipationResponse instance
+         */
+        static create(properties: proto.GroupParticipationResponse.$Shape): proto.GroupParticipationResponse & proto.GroupParticipationResponse.$Shape;
+        static create(properties?: proto.GroupParticipationResponse.$Properties): proto.GroupParticipationResponse;
+
+        /**
+         * Encodes the specified GroupParticipationResponse message. Does not implicitly {@link proto.GroupParticipationResponse.verify|verify} messages.
+         * @param message GroupParticipationResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GroupParticipationResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupParticipationResponse message, length delimited. Does not implicitly {@link proto.GroupParticipationResponse.verify|verify} messages.
+         * @param message GroupParticipationResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GroupParticipationResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupParticipationResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GroupParticipationResponse & proto.GroupParticipationResponse.$Shape} GroupParticipationResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupParticipationResponse & proto.GroupParticipationResponse.$Shape;
+
+        /**
+         * Decodes a GroupParticipationResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GroupParticipationResponse & proto.GroupParticipationResponse.$Shape} GroupParticipationResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupParticipationResponse & proto.GroupParticipationResponse.$Shape;
+
+        /**
+         * Verifies a GroupParticipationResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupParticipationResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupParticipationResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.GroupParticipationResponse;
+
+        /**
+         * Creates a plain object from a GroupParticipationResponse message. Also converts values to other types if specified.
+         * @param message GroupParticipationResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GroupParticipationResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupParticipationResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GroupParticipationResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GroupParticipationResponse {
+
+        /** Properties of a GroupParticipationResponse. */
+        interface $Properties {
+
+            /** GroupParticipationResponse triggeredReason */
+            triggeredReason?: (proto.GroupParticipationResponse.TriggeredReason|null);
+
+            /** GroupParticipationResponse notTriggeredReason */
+            notTriggeredReason?: (proto.GroupParticipationResponse.NotTriggeredReason|null);
+
+            /** GroupParticipationResponse value */
+            value?: ("triggeredReason"|"notTriggeredReason");
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a GroupParticipationResponse. */
+        type $Shape = {
+          triggeredReason?: proto.GroupParticipationResponse.TriggeredReason|null;
+          notTriggeredReason?: proto.GroupParticipationResponse.NotTriggeredReason|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ value?: undefined; triggeredReason?: null; notTriggeredReason?: null }|{ value?: "triggeredReason"; triggeredReason: proto.GroupParticipationResponse.TriggeredReason; notTriggeredReason?: null }|{ value?: "notTriggeredReason"; triggeredReason?: null; notTriggeredReason: proto.GroupParticipationResponse.NotTriggeredReason })
+        );
+
+        /** NotTriggeredReason enum. */
+        enum NotTriggeredReason {
+
+            /** NOT_TRIGGERED_REASON_UNKNOWN value */
+            NOT_TRIGGERED_REASON_UNKNOWN = 0,
+
+            /** NOT_MENTIONED value */
+            NOT_MENTIONED = 1,
+
+            /** LISTENING_MODE_TIMEOUT value */
+            LISTENING_MODE_TIMEOUT = 2,
+
+            /** NO_VALUE value */
+            NO_VALUE = 3,
+
+            /** NOT_ENOUGH_CONTEXT value */
+            NOT_ENOUGH_CONTEXT = 4,
+
+            /** NOT_AUTHORIZED value */
+            NOT_AUTHORIZED = 5
+        }
+
+        /** TriggeredReason enum. */
+        enum TriggeredReason {
+
+            /** TRIGGERED_REASON_UNKNOWN value */
+            TRIGGERED_REASON_UNKNOWN = 0,
+
+            /** EXPLICIT_MENTION value */
+            EXPLICIT_MENTION = 1,
+
+            /** IMPLICIT_MENTION value */
+            IMPLICIT_MENTION = 2,
+
+            /** LISTENING_MODE value */
+            LISTENING_MODE = 3,
+
+            /** WELCOME_MESSAGE value */
+            WELCOME_MESSAGE = 4,
+
+            /** DIRECT_MESSAGE value */
+            DIRECT_MESSAGE = 5
+        }
+    }
+
+    /**
      * Properties of a GroupRootKey.
      * @deprecated Use proto.GroupRootKey.$Properties instead.
      */
@@ -36403,6 +41816,141 @@ export namespace proto {
 
         /** Shape of a GroupRootKeyShareEntry. */
         type $Shape = proto.GroupRootKeyShareEntry.$Properties;
+    }
+
+    /**
+     * Properties of a GuestPolicy.
+     * @deprecated Use proto.GuestPolicy.$Properties instead.
+     */
+    interface IGuestPolicy extends proto.GuestPolicy.$Properties {
+    }
+
+    /** Represents a GuestPolicy. */
+    class GuestPolicy {
+
+        /**
+         * Constructs a new GuestPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GuestPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GuestPolicy debugAllowed. */
+        debugAllowed?: (boolean|null);
+
+        /** GuestPolicy smtAllowed. */
+        smtAllowed?: (boolean|null);
+
+        /** GuestPolicy migrateMaAllowed. */
+        migrateMaAllowed?: (boolean|null);
+
+        /** GuestPolicy pageSwapDisable. */
+        pageSwapDisable?: (boolean|null);
+
+        /**
+         * Creates a new GuestPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GuestPolicy instance
+         */
+        static create(properties: proto.GuestPolicy.$Shape): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+        static create(properties?: proto.GuestPolicy.$Properties): proto.GuestPolicy;
+
+        /**
+         * Encodes the specified GuestPolicy message. Does not implicitly {@link proto.GuestPolicy.verify|verify} messages.
+         * @param message GuestPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GuestPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GuestPolicy message, length delimited. Does not implicitly {@link proto.GuestPolicy.verify|verify} messages.
+         * @param message GuestPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GuestPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GuestPolicy & proto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GuestPolicy & proto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+
+        /**
+         * Verifies a GuestPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GuestPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GuestPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.GuestPolicy;
+
+        /**
+         * Creates a plain object from a GuestPolicy message. Also converts values to other types if specified.
+         * @param message GuestPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GuestPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GuestPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GuestPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GuestPolicy {
+
+        /** Properties of a GuestPolicy. */
+        interface $Properties {
+
+            /** GuestPolicy debugAllowed */
+            debugAllowed?: (boolean|null);
+
+            /** GuestPolicy smtAllowed */
+            smtAllowed?: (boolean|null);
+
+            /** GuestPolicy migrateMaAllowed */
+            migrateMaAllowed?: (boolean|null);
+
+            /** GuestPolicy pageSwapDisable */
+            pageSwapDisable?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GuestPolicy. */
+        type $Shape = proto.GuestPolicy.$Properties;
     }
 
     /**
@@ -37244,6 +42792,9 @@ export namespace proto {
         /** HistorySync omittedConversationMetadataSnapshotId. */
         omittedConversationMetadataSnapshotId?: (string|null);
 
+        /** HistorySync spieKey. */
+        spieKey?: (Uint8Array|null);
+
         /**
          * Creates a new HistorySync instance using the specified properties.
          * @param [properties] Properties to set
@@ -37397,6 +42948,9 @@ export namespace proto {
             /** HistorySync omittedConversationMetadataSnapshotId */
             omittedConversationMetadataSnapshotId?: (string|null);
 
+            /** HistorySync spieKey */
+            spieKey?: (Uint8Array|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -37426,6 +42980,7 @@ export namespace proto {
           favoriteStickers?: proto.StickerMetadata.$Shape[]|null;
           omittedConversationMetadata?: proto.OmittedConversationMetadata.$Shape|null;
           omittedConversationMetadataSnapshotId?: string|null;
+          spieKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -38269,6 +43824,135 @@ export namespace proto {
 
         /** Shape of an IdentityKeyPairStructure. */
         type $Shape = proto.IdentityKeyPairStructure.$Properties;
+    }
+
+    /**
+     * Properties of an IdentityToken.
+     * @deprecated Use proto.IdentityToken.$Properties instead.
+     */
+    interface IIdentityToken extends proto.IdentityToken.$Properties {
+    }
+
+    /** Represents an IdentityToken. */
+    class IdentityToken {
+
+        /**
+         * Constructs a new IdentityToken.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IdentityToken.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** IdentityToken senderJid. */
+        senderJid?: (string|null);
+
+        /** IdentityToken deviceIdentityToken. */
+        deviceIdentityToken?: (Uint8Array|null);
+
+        /** IdentityToken senderDeviceId. */
+        senderDeviceId?: (number|null);
+
+        /**
+         * Creates a new IdentityToken instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns IdentityToken instance
+         */
+        static create(properties: proto.IdentityToken.$Shape): proto.IdentityToken & proto.IdentityToken.$Shape;
+        static create(properties?: proto.IdentityToken.$Properties): proto.IdentityToken;
+
+        /**
+         * Encodes the specified IdentityToken message. Does not implicitly {@link proto.IdentityToken.verify|verify} messages.
+         * @param message IdentityToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.IdentityToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified IdentityToken message, length delimited. Does not implicitly {@link proto.IdentityToken.verify|verify} messages.
+         * @param message IdentityToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.IdentityToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an IdentityToken message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.IdentityToken & proto.IdentityToken.$Shape} IdentityToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.IdentityToken & proto.IdentityToken.$Shape;
+
+        /**
+         * Decodes an IdentityToken message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.IdentityToken & proto.IdentityToken.$Shape} IdentityToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.IdentityToken & proto.IdentityToken.$Shape;
+
+        /**
+         * Verifies an IdentityToken message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an IdentityToken message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns IdentityToken
+         */
+        static fromObject(object: { [k: string]: any }): proto.IdentityToken;
+
+        /**
+         * Creates a plain object from an IdentityToken message. Also converts values to other types if specified.
+         * @param message IdentityToken
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.IdentityToken, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this IdentityToken to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for IdentityToken
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace IdentityToken {
+
+        /** Properties of an IdentityToken. */
+        interface $Properties {
+
+            /** IdentityToken senderJid */
+            senderJid?: (string|null);
+
+            /** IdentityToken deviceIdentityToken */
+            deviceIdentityToken?: (Uint8Array|null);
+
+            /** IdentityToken senderDeviceId */
+            senderDeviceId?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an IdentityToken. */
+        type $Shape = proto.IdentityToken.$Properties;
     }
 
     /**
@@ -39181,8 +44865,11 @@ export namespace proto {
         /** InteractiveAnnotation pixKey. */
         pixKey?: (proto.StatusPixKey.$Properties|null);
 
+        /** InteractiveAnnotation sticker. */
+        sticker?: (proto.Message.StickerMessage.$Properties|null);
+
         /** InteractiveAnnotation action. */
-        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+        action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
 
         /**
          * Creates a new InteractiveAnnotation instance using the specified properties.
@@ -39295,8 +44982,11 @@ export namespace proto {
             /** InteractiveAnnotation pixKey */
             pixKey?: (proto.StatusPixKey.$Properties|null);
 
+            /** InteractiveAnnotation sticker */
+            sticker?: (proto.Message.StickerMessage.$Properties|null);
+
             /** InteractiveAnnotation action */
-            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey");
+            action?: ("location"|"newsletter"|"embeddedAction"|"tapAction"|"pixKey"|"sticker");
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -39313,9 +45003,10 @@ export namespace proto {
           embeddedAction?: boolean|null;
           tapAction?: proto.TapLinkAction.$Shape|null;
           pixKey?: proto.StatusPixKey.$Shape|null;
+          sticker?: proto.Message.StickerMessage.$Shape|null;
           $unknowns?: Uint8Array[];
         } & (
-          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape })
+          ({ action?: undefined; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "location"; location: proto.Location.$Shape; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "newsletter"; location?: null; newsletter: proto.ContextInfo.ForwardedNewsletterMessageInfo.$Shape; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "embeddedAction"; location?: null; newsletter?: null; embeddedAction: boolean; tapAction?: null; pixKey?: null; sticker?: null }|{ action?: "tapAction"; location?: null; newsletter?: null; embeddedAction?: null; tapAction: proto.TapLinkAction.$Shape; pixKey?: null; sticker?: null }|{ action?: "pixKey"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey: proto.StatusPixKey.$Shape; sticker?: null }|{ action?: "sticker"; location?: null; newsletter?: null; embeddedAction?: null; tapAction?: null; pixKey?: null; sticker: proto.Message.StickerMessage.$Shape })
         );
 
         /** StatusLinkType enum. */
@@ -40485,6 +46176,135 @@ export namespace proto {
     }
 
     /**
+     * Properties of a LocalServiceStream.
+     * @deprecated Use proto.LocalServiceStream.$Properties instead.
+     */
+    interface ILocalServiceStream extends proto.LocalServiceStream.$Properties {
+    }
+
+    /** Represents a LocalServiceStream. */
+    class LocalServiceStream {
+
+        /**
+         * Constructs a new LocalServiceStream.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.LocalServiceStream.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** LocalServiceStream streamId. */
+        streamId?: (string|null);
+
+        /** LocalServiceStream payloadEgress. */
+        payloadEgress?: (Uint8Array|null);
+
+        /** LocalServiceStream payloadIngress. */
+        payloadIngress?: (Uint8Array|null);
+
+        /**
+         * Creates a new LocalServiceStream instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns LocalServiceStream instance
+         */
+        static create(properties: proto.LocalServiceStream.$Shape): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+        static create(properties?: proto.LocalServiceStream.$Properties): proto.LocalServiceStream;
+
+        /**
+         * Encodes the specified LocalServiceStream message. Does not implicitly {@link proto.LocalServiceStream.verify|verify} messages.
+         * @param message LocalServiceStream message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.LocalServiceStream.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified LocalServiceStream message, length delimited. Does not implicitly {@link proto.LocalServiceStream.verify|verify} messages.
+         * @param message LocalServiceStream message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.LocalServiceStream.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.LocalServiceStream & proto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.LocalServiceStream & proto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+
+        /**
+         * Verifies a LocalServiceStream message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a LocalServiceStream message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns LocalServiceStream
+         */
+        static fromObject(object: { [k: string]: any }): proto.LocalServiceStream;
+
+        /**
+         * Creates a plain object from a LocalServiceStream message. Also converts values to other types if specified.
+         * @param message LocalServiceStream
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.LocalServiceStream, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this LocalServiceStream to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for LocalServiceStream
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace LocalServiceStream {
+
+        /** Properties of a LocalServiceStream. */
+        interface $Properties {
+
+            /** LocalServiceStream streamId */
+            streamId?: (string|null);
+
+            /** LocalServiceStream payloadEgress */
+            payloadEgress?: (Uint8Array|null);
+
+            /** LocalServiceStream payloadIngress */
+            payloadIngress?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a LocalServiceStream. */
+        type $Shape = proto.LocalServiceStream.$Properties;
+    }
+
+    /**
      * Properties of a LocalizedName.
      * @deprecated Use proto.LocalizedName.$Properties instead.
      */
@@ -40857,6 +46677,126 @@ export namespace proto {
 
         /** Shape of a MediaData. */
         type $Shape = proto.MediaData.$Properties;
+    }
+
+    /**
+     * Properties of a MediaDigestsResponse.
+     * @deprecated Use proto.MediaDigestsResponse.$Properties instead.
+     */
+    interface IMediaDigestsResponse extends proto.MediaDigestsResponse.$Properties {
+    }
+
+    /** Represents a MediaDigestsResponse. */
+    class MediaDigestsResponse {
+
+        /**
+         * Constructs a new MediaDigestsResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.MediaDigestsResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** MediaDigestsResponse messages. */
+        messages: proto.TEEMessage.$Properties[];
+
+        /**
+         * Creates a new MediaDigestsResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MediaDigestsResponse instance
+         */
+        static create(properties: proto.MediaDigestsResponse.$Shape): proto.MediaDigestsResponse & proto.MediaDigestsResponse.$Shape;
+        static create(properties?: proto.MediaDigestsResponse.$Properties): proto.MediaDigestsResponse;
+
+        /**
+         * Encodes the specified MediaDigestsResponse message. Does not implicitly {@link proto.MediaDigestsResponse.verify|verify} messages.
+         * @param message MediaDigestsResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.MediaDigestsResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MediaDigestsResponse message, length delimited. Does not implicitly {@link proto.MediaDigestsResponse.verify|verify} messages.
+         * @param message MediaDigestsResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.MediaDigestsResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MediaDigestsResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.MediaDigestsResponse & proto.MediaDigestsResponse.$Shape} MediaDigestsResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MediaDigestsResponse & proto.MediaDigestsResponse.$Shape;
+
+        /**
+         * Decodes a MediaDigestsResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.MediaDigestsResponse & proto.MediaDigestsResponse.$Shape} MediaDigestsResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MediaDigestsResponse & proto.MediaDigestsResponse.$Shape;
+
+        /**
+         * Verifies a MediaDigestsResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MediaDigestsResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MediaDigestsResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.MediaDigestsResponse;
+
+        /**
+         * Creates a plain object from a MediaDigestsResponse message. Also converts values to other types if specified.
+         * @param message MediaDigestsResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.MediaDigestsResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MediaDigestsResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for MediaDigestsResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MediaDigestsResponse {
+
+        /** Properties of a MediaDigestsResponse. */
+        interface $Properties {
+
+            /** MediaDigestsResponse messages */
+            messages?: (proto.TEEMessage.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a MediaDigestsResponse. */
+        type $Shape = {
+          messages?: proto.TEEMessage.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
     }
 
     /**
@@ -66627,7 +72567,10 @@ export namespace proto {
                 CHAT_OPEN = 0,
 
                 /** COMPANION_PAIRING value */
-                COMPANION_PAIRING = 1
+                COMPANION_PAIRING = 1,
+
+                /** NON_META_AI_ACTIVATION value */
+                NON_META_AI_ACTIVATION = 2
             }
         }
 
@@ -71891,7 +77834,10 @@ export namespace proto {
             ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
 
             /** ORIGINAL_IMAGE_DUAL_UPLOAD value */
-            ORIGINAL_IMAGE_DUAL_UPLOAD = 24
+            ORIGINAL_IMAGE_DUAL_UPLOAD = 24,
+
+            /** STREAMED_HEVC_VIDEO_DUAL_UPLOAD value */
+            STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25
         }
     }
 
@@ -72404,6 +78350,403 @@ export namespace proto {
 
         /** Shape of a MessageSecretMessage. */
         type $Shape = proto.MessageSecretMessage.$Properties;
+    }
+
+    /**
+     * Properties of a MetadataSnapshotRequest.
+     * @deprecated Use proto.MetadataSnapshotRequest.$Properties instead.
+     */
+    interface IMetadataSnapshotRequest extends proto.MetadataSnapshotRequest.$Properties {
+    }
+
+    /** Represents a MetadataSnapshotRequest. */
+    class MetadataSnapshotRequest {
+
+        /**
+         * Constructs a new MetadataSnapshotRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.MetadataSnapshotRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** MetadataSnapshotRequest historySync. */
+        historySync?: (Uint8Array|null);
+
+        /** MetadataSnapshotRequest userJid. */
+        userJid?: (string|null);
+
+        /**
+         * Creates a new MetadataSnapshotRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MetadataSnapshotRequest instance
+         */
+        static create(properties: proto.MetadataSnapshotRequest.$Shape): proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape;
+        static create(properties?: proto.MetadataSnapshotRequest.$Properties): proto.MetadataSnapshotRequest;
+
+        /**
+         * Encodes the specified MetadataSnapshotRequest message. Does not implicitly {@link proto.MetadataSnapshotRequest.verify|verify} messages.
+         * @param message MetadataSnapshotRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.MetadataSnapshotRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MetadataSnapshotRequest message, length delimited. Does not implicitly {@link proto.MetadataSnapshotRequest.verify|verify} messages.
+         * @param message MetadataSnapshotRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.MetadataSnapshotRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MetadataSnapshotRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape} MetadataSnapshotRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape;
+
+        /**
+         * Decodes a MetadataSnapshotRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape} MetadataSnapshotRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MetadataSnapshotRequest & proto.MetadataSnapshotRequest.$Shape;
+
+        /**
+         * Verifies a MetadataSnapshotRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MetadataSnapshotRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MetadataSnapshotRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.MetadataSnapshotRequest;
+
+        /**
+         * Creates a plain object from a MetadataSnapshotRequest message. Also converts values to other types if specified.
+         * @param message MetadataSnapshotRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.MetadataSnapshotRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MetadataSnapshotRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for MetadataSnapshotRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MetadataSnapshotRequest {
+
+        /** Properties of a MetadataSnapshotRequest. */
+        interface $Properties {
+
+            /** MetadataSnapshotRequest historySync */
+            historySync?: (Uint8Array|null);
+
+            /** MetadataSnapshotRequest userJid */
+            userJid?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a MetadataSnapshotRequest. */
+        type $Shape = proto.MetadataSnapshotRequest.$Properties;
+    }
+
+    /**
+     * Properties of a MetadataSnapshotResponse.
+     * @deprecated Use proto.MetadataSnapshotResponse.$Properties instead.
+     */
+    interface IMetadataSnapshotResponse extends proto.MetadataSnapshotResponse.$Properties {
+    }
+
+    /** Represents a MetadataSnapshotResponse. */
+    class MetadataSnapshotResponse {
+
+        /**
+         * Constructs a new MetadataSnapshotResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.MetadataSnapshotResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** MetadataSnapshotResponse status. */
+        status?: (proto.MetadataSnapshotResponse.Status|null);
+
+        /**
+         * Creates a new MetadataSnapshotResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MetadataSnapshotResponse instance
+         */
+        static create(properties: proto.MetadataSnapshotResponse.$Shape): proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape;
+        static create(properties?: proto.MetadataSnapshotResponse.$Properties): proto.MetadataSnapshotResponse;
+
+        /**
+         * Encodes the specified MetadataSnapshotResponse message. Does not implicitly {@link proto.MetadataSnapshotResponse.verify|verify} messages.
+         * @param message MetadataSnapshotResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.MetadataSnapshotResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MetadataSnapshotResponse message, length delimited. Does not implicitly {@link proto.MetadataSnapshotResponse.verify|verify} messages.
+         * @param message MetadataSnapshotResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.MetadataSnapshotResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MetadataSnapshotResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape} MetadataSnapshotResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape;
+
+        /**
+         * Decodes a MetadataSnapshotResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape} MetadataSnapshotResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MetadataSnapshotResponse & proto.MetadataSnapshotResponse.$Shape;
+
+        /**
+         * Verifies a MetadataSnapshotResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MetadataSnapshotResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MetadataSnapshotResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.MetadataSnapshotResponse;
+
+        /**
+         * Creates a plain object from a MetadataSnapshotResponse message. Also converts values to other types if specified.
+         * @param message MetadataSnapshotResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.MetadataSnapshotResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MetadataSnapshotResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for MetadataSnapshotResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MetadataSnapshotResponse {
+
+        /** Properties of a MetadataSnapshotResponse. */
+        interface $Properties {
+
+            /** MetadataSnapshotResponse status */
+            status?: (proto.MetadataSnapshotResponse.Status|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a MetadataSnapshotResponse. */
+        type $Shape = proto.MetadataSnapshotResponse.$Properties;
+
+        /** Status enum. */
+        enum Status {
+
+            /** STATUS_UNKNOWN value */
+            STATUS_UNKNOWN = 0,
+
+            /** STORED value */
+            STORED = 1,
+
+            /** INVALID value */
+            INVALID = 2,
+
+            /** RETRY value */
+            RETRY = 3
+        }
+    }
+
+    /**
+     * Properties of a MinimumTcbPolicy.
+     * @deprecated Use proto.MinimumTcbPolicy.$Properties instead.
+     */
+    interface IMinimumTcbPolicy extends proto.MinimumTcbPolicy.$Properties {
+    }
+
+    /** Represents a MinimumTcbPolicy. */
+    class MinimumTcbPolicy {
+
+        /**
+         * Constructs a new MinimumTcbPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.MinimumTcbPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** MinimumTcbPolicy minimumBootLoader. */
+        minimumBootLoader?: (number|null);
+
+        /** MinimumTcbPolicy minimumTee. */
+        minimumTee?: (number|null);
+
+        /** MinimumTcbPolicy minimumSnp. */
+        minimumSnp?: (number|null);
+
+        /** MinimumTcbPolicy minimumMicrocode. */
+        minimumMicrocode?: (number|null);
+
+        /** MinimumTcbPolicy minimumFmc. */
+        minimumFmc?: (number|null);
+
+        /**
+         * Creates a new MinimumTcbPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MinimumTcbPolicy instance
+         */
+        static create(properties: proto.MinimumTcbPolicy.$Shape): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+        static create(properties?: proto.MinimumTcbPolicy.$Properties): proto.MinimumTcbPolicy;
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message. Does not implicitly {@link proto.MinimumTcbPolicy.verify|verify} messages.
+         * @param message MinimumTcbPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.MinimumTcbPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message, length delimited. Does not implicitly {@link proto.MinimumTcbPolicy.verify|verify} messages.
+         * @param message MinimumTcbPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.MinimumTcbPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+
+        /**
+         * Verifies a MinimumTcbPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MinimumTcbPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MinimumTcbPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.MinimumTcbPolicy;
+
+        /**
+         * Creates a plain object from a MinimumTcbPolicy message. Also converts values to other types if specified.
+         * @param message MinimumTcbPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.MinimumTcbPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MinimumTcbPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for MinimumTcbPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MinimumTcbPolicy {
+
+        /** Properties of a MinimumTcbPolicy. */
+        interface $Properties {
+
+            /** MinimumTcbPolicy minimumBootLoader */
+            minimumBootLoader?: (number|null);
+
+            /** MinimumTcbPolicy minimumTee */
+            minimumTee?: (number|null);
+
+            /** MinimumTcbPolicy minimumSnp */
+            minimumSnp?: (number|null);
+
+            /** MinimumTcbPolicy minimumMicrocode */
+            minimumMicrocode?: (number|null);
+
+            /** MinimumTcbPolicy minimumFmc */
+            minimumFmc?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a MinimumTcbPolicy. */
+        type $Shape = proto.MinimumTcbPolicy.$Properties;
     }
 
     /**
@@ -74630,6 +80973,259 @@ export namespace proto {
     }
 
     /**
+     * Properties of a NodeIdentity.
+     * @deprecated Use proto.NodeIdentity.$Properties instead.
+     */
+    interface INodeIdentity extends proto.NodeIdentity.$Properties {
+    }
+
+    /** Represents a NodeIdentity. */
+    class NodeIdentity {
+
+        /**
+         * Constructs a new NodeIdentity.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.NodeIdentity.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** NodeIdentity nodeIdentityType. */
+        nodeIdentityType?: (proto.NodeIdentityType|null);
+
+        /** NodeIdentity nodeIdentity. */
+        nodeIdentity?: (Uint8Array|null);
+
+        /**
+         * Creates a new NodeIdentity instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns NodeIdentity instance
+         */
+        static create(properties: proto.NodeIdentity.$Shape): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+        static create(properties?: proto.NodeIdentity.$Properties): proto.NodeIdentity;
+
+        /**
+         * Encodes the specified NodeIdentity message. Does not implicitly {@link proto.NodeIdentity.verify|verify} messages.
+         * @param message NodeIdentity message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.NodeIdentity.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified NodeIdentity message, length delimited. Does not implicitly {@link proto.NodeIdentity.verify|verify} messages.
+         * @param message NodeIdentity message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.NodeIdentity.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.NodeIdentity & proto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.NodeIdentity & proto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+
+        /**
+         * Verifies a NodeIdentity message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a NodeIdentity message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns NodeIdentity
+         */
+        static fromObject(object: { [k: string]: any }): proto.NodeIdentity;
+
+        /**
+         * Creates a plain object from a NodeIdentity message. Also converts values to other types if specified.
+         * @param message NodeIdentity
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.NodeIdentity, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this NodeIdentity to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for NodeIdentity
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeIdentity {
+
+        /** Properties of a NodeIdentity. */
+        interface $Properties {
+
+            /** NodeIdentity nodeIdentityType */
+            nodeIdentityType?: (proto.NodeIdentityType|null);
+
+            /** NodeIdentity nodeIdentity */
+            nodeIdentity?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a NodeIdentity. */
+        type $Shape = proto.NodeIdentity.$Properties;
+    }
+
+    /** NodeIdentityType enum. */
+    enum NodeIdentityType {
+
+        /** NODE_IDENTITY_TYPE_UNKNOWN value */
+        NODE_IDENTITY_TYPE_UNKNOWN = 0,
+
+        /** NODE_IDENTITY_TYPE_VCEK_HASH value */
+        NODE_IDENTITY_TYPE_VCEK_HASH = 1,
+
+        /** NODE_IDENTITY_TYPE_CHIP_ID value */
+        NODE_IDENTITY_TYPE_CHIP_ID = 2
+    }
+
+    /**
+     * Properties of a NodeToken.
+     * @deprecated Use proto.NodeToken.$Properties instead.
+     */
+    interface INodeToken extends proto.NodeToken.$Properties {
+    }
+
+    /** Represents a NodeToken. */
+    class NodeToken {
+
+        /**
+         * Constructs a new NodeToken.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.NodeToken.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** NodeToken nodeToken. */
+        nodeToken?: (Uint8Array|null);
+
+        /**
+         * Creates a new NodeToken instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns NodeToken instance
+         */
+        static create(properties: proto.NodeToken.$Shape): proto.NodeToken & proto.NodeToken.$Shape;
+        static create(properties?: proto.NodeToken.$Properties): proto.NodeToken;
+
+        /**
+         * Encodes the specified NodeToken message. Does not implicitly {@link proto.NodeToken.verify|verify} messages.
+         * @param message NodeToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.NodeToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified NodeToken message, length delimited. Does not implicitly {@link proto.NodeToken.verify|verify} messages.
+         * @param message NodeToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.NodeToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.NodeToken & proto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.NodeToken & proto.NodeToken.$Shape;
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.NodeToken & proto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.NodeToken & proto.NodeToken.$Shape;
+
+        /**
+         * Verifies a NodeToken message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a NodeToken message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns NodeToken
+         */
+        static fromObject(object: { [k: string]: any }): proto.NodeToken;
+
+        /**
+         * Creates a plain object from a NodeToken message. Also converts values to other types if specified.
+         * @param message NodeToken
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.NodeToken, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this NodeToken to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for NodeToken
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeToken {
+
+        /** Properties of a NodeToken. */
+        interface $Properties {
+
+            /** NodeToken nodeToken */
+            nodeToken?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a NodeToken. */
+        type $Shape = proto.NodeToken.$Properties;
+    }
+
+    /**
      * Properties of a NoiseCertificate.
      * @deprecated Use proto.NoiseCertificate.$Properties instead.
      */
@@ -76226,6 +82822,906 @@ export namespace proto {
 
         /** Shape of an OrfThreadIdSuccess. */
         type $Shape = proto.OrfThreadIdSuccess.$Properties;
+    }
+
+    /**
+     * Properties of a PSIConversation.
+     * @deprecated Use proto.PSIConversation.$Properties instead.
+     */
+    interface IPSIConversation extends proto.PSIConversation.$Properties {
+    }
+
+    /** Represents a PSIConversation. */
+    class PSIConversation {
+
+        /**
+         * Constructs a new PSIConversation.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PSIConversation.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PSIConversation messages. */
+        messages: proto.TEEMessage.$Properties[];
+
+        /** PSIConversation conversationName. */
+        conversationName?: (string|null);
+
+        /** PSIConversation conversationType. */
+        conversationType?: (proto.PSIConversation.PSIConversationType|null);
+
+        /**
+         * Creates a new PSIConversation instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PSIConversation instance
+         */
+        static create(properties: proto.PSIConversation.$Shape): proto.PSIConversation & proto.PSIConversation.$Shape;
+        static create(properties?: proto.PSIConversation.$Properties): proto.PSIConversation;
+
+        /**
+         * Encodes the specified PSIConversation message. Does not implicitly {@link proto.PSIConversation.verify|verify} messages.
+         * @param message PSIConversation message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PSIConversation.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PSIConversation message, length delimited. Does not implicitly {@link proto.PSIConversation.verify|verify} messages.
+         * @param message PSIConversation message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PSIConversation.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PSIConversation message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PSIConversation & proto.PSIConversation.$Shape} PSIConversation
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PSIConversation & proto.PSIConversation.$Shape;
+
+        /**
+         * Decodes a PSIConversation message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PSIConversation & proto.PSIConversation.$Shape} PSIConversation
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PSIConversation & proto.PSIConversation.$Shape;
+
+        /**
+         * Verifies a PSIConversation message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PSIConversation message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PSIConversation
+         */
+        static fromObject(object: { [k: string]: any }): proto.PSIConversation;
+
+        /**
+         * Creates a plain object from a PSIConversation message. Also converts values to other types if specified.
+         * @param message PSIConversation
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PSIConversation, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PSIConversation to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PSIConversation
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PSIConversation {
+
+        /** Properties of a PSIConversation. */
+        interface $Properties {
+
+            /** PSIConversation messages */
+            messages?: (proto.TEEMessage.$Properties[]|null);
+
+            /** PSIConversation conversationName */
+            conversationName?: (string|null);
+
+            /** PSIConversation conversationType */
+            conversationType?: (proto.PSIConversation.PSIConversationType|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PSIConversation. */
+        type $Shape = {
+          messages?: proto.TEEMessage.$Shape[]|null;
+          conversationName?: string|null;
+          conversationType?: proto.PSIConversation.PSIConversationType|null;
+          $unknowns?: Uint8Array[];
+        };
+
+        /** PSIConversationType enum. */
+        enum PSIConversationType {
+
+            /** UNKNOWN value */
+            UNKNOWN = 0,
+
+            /** INDIVIDUAL value */
+            INDIVIDUAL = 1,
+
+            /** GROUP value */
+            GROUP = 2,
+
+            /** OTHER value */
+            OTHER = 3
+        }
+    }
+
+    /**
+     * Properties of a PSIConversationContext.
+     * @deprecated Use proto.PSIConversationContext.$Properties instead.
+     */
+    interface IPSIConversationContext extends proto.PSIConversationContext.$Properties {
+    }
+
+    /** Represents a PSIConversationContext. */
+    class PSIConversationContext {
+
+        /**
+         * Constructs a new PSIConversationContext.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PSIConversationContext.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PSIConversationContext messages. */
+        messages: proto.ChatMessage.$Properties[];
+
+        /**
+         * Creates a new PSIConversationContext instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PSIConversationContext instance
+         */
+        static create(properties: proto.PSIConversationContext.$Shape): proto.PSIConversationContext & proto.PSIConversationContext.$Shape;
+        static create(properties?: proto.PSIConversationContext.$Properties): proto.PSIConversationContext;
+
+        /**
+         * Encodes the specified PSIConversationContext message. Does not implicitly {@link proto.PSIConversationContext.verify|verify} messages.
+         * @param message PSIConversationContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PSIConversationContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PSIConversationContext message, length delimited. Does not implicitly {@link proto.PSIConversationContext.verify|verify} messages.
+         * @param message PSIConversationContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PSIConversationContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PSIConversationContext message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PSIConversationContext & proto.PSIConversationContext.$Shape} PSIConversationContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PSIConversationContext & proto.PSIConversationContext.$Shape;
+
+        /**
+         * Decodes a PSIConversationContext message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PSIConversationContext & proto.PSIConversationContext.$Shape} PSIConversationContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PSIConversationContext & proto.PSIConversationContext.$Shape;
+
+        /**
+         * Verifies a PSIConversationContext message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PSIConversationContext message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PSIConversationContext
+         */
+        static fromObject(object: { [k: string]: any }): proto.PSIConversationContext;
+
+        /**
+         * Creates a plain object from a PSIConversationContext message. Also converts values to other types if specified.
+         * @param message PSIConversationContext
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PSIConversationContext, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PSIConversationContext to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PSIConversationContext
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PSIConversationContext {
+
+        /** Properties of a PSIConversationContext. */
+        interface $Properties {
+
+            /** PSIConversationContext messages */
+            messages?: (proto.ChatMessage.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PSIConversationContext. */
+        type $Shape = proto.PSIConversationContext.$Properties;
+    }
+
+    /**
+     * Properties of a PSIMetadata.
+     * @deprecated Use proto.PSIMetadata.$Properties instead.
+     */
+    interface IPSIMetadata extends proto.PSIMetadata.$Properties {
+    }
+
+    /** Represents a PSIMetadata. */
+    class PSIMetadata {
+
+        /**
+         * Constructs a new PSIMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PSIMetadata.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PSIMetadata toolRequest. */
+        toolRequest?: (proto.PSIToolRequest.$Properties|null);
+
+        /** PSIMetadata nextTurnDestination. */
+        nextTurnDestination?: (proto.AIAgentsChatDestination|null);
+
+        /** PSIMetadata skipReplayPrompt. */
+        skipReplayPrompt?: (boolean|null);
+
+        /** PSIMetadata suggestedPrompts. */
+        suggestedPrompts: proto.SuggestedPrompt.$Properties[];
+
+        /**
+         * Creates a new PSIMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PSIMetadata instance
+         */
+        static create(properties: proto.PSIMetadata.$Shape): proto.PSIMetadata & proto.PSIMetadata.$Shape;
+        static create(properties?: proto.PSIMetadata.$Properties): proto.PSIMetadata;
+
+        /**
+         * Encodes the specified PSIMetadata message. Does not implicitly {@link proto.PSIMetadata.verify|verify} messages.
+         * @param message PSIMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PSIMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PSIMetadata message, length delimited. Does not implicitly {@link proto.PSIMetadata.verify|verify} messages.
+         * @param message PSIMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PSIMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PSIMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PSIMetadata & proto.PSIMetadata.$Shape} PSIMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PSIMetadata & proto.PSIMetadata.$Shape;
+
+        /**
+         * Decodes a PSIMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PSIMetadata & proto.PSIMetadata.$Shape} PSIMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PSIMetadata & proto.PSIMetadata.$Shape;
+
+        /**
+         * Verifies a PSIMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PSIMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PSIMetadata
+         */
+        static fromObject(object: { [k: string]: any }): proto.PSIMetadata;
+
+        /**
+         * Creates a plain object from a PSIMetadata message. Also converts values to other types if specified.
+         * @param message PSIMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PSIMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PSIMetadata to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PSIMetadata
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PSIMetadata {
+
+        /** Properties of a PSIMetadata. */
+        interface $Properties {
+
+            /** PSIMetadata toolRequest */
+            toolRequest?: (proto.PSIToolRequest.$Properties|null);
+
+            /** PSIMetadata nextTurnDestination */
+            nextTurnDestination?: (proto.AIAgentsChatDestination|null);
+
+            /** PSIMetadata skipReplayPrompt */
+            skipReplayPrompt?: (boolean|null);
+
+            /** PSIMetadata suggestedPrompts */
+            suggestedPrompts?: (proto.SuggestedPrompt.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PSIMetadata. */
+        type $Shape = proto.PSIMetadata.$Properties;
+    }
+
+    /**
+     * Properties of a PSIToolQueryData.
+     * @deprecated Use proto.PSIToolQueryData.$Properties instead.
+     */
+    interface IPSIToolQueryData extends proto.PSIToolQueryData.$Properties {
+    }
+
+    /** Represents a PSIToolQueryData. */
+    class PSIToolQueryData {
+
+        /**
+         * Constructs a new PSIToolQueryData.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PSIToolQueryData.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PSIToolQueryData conversations. */
+        conversations: proto.PSIConversation.$Properties[];
+
+        /**
+         * Creates a new PSIToolQueryData instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PSIToolQueryData instance
+         */
+        static create(properties: proto.PSIToolQueryData.$Shape): proto.PSIToolQueryData & proto.PSIToolQueryData.$Shape;
+        static create(properties?: proto.PSIToolQueryData.$Properties): proto.PSIToolQueryData;
+
+        /**
+         * Encodes the specified PSIToolQueryData message. Does not implicitly {@link proto.PSIToolQueryData.verify|verify} messages.
+         * @param message PSIToolQueryData message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PSIToolQueryData.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PSIToolQueryData message, length delimited. Does not implicitly {@link proto.PSIToolQueryData.verify|verify} messages.
+         * @param message PSIToolQueryData message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PSIToolQueryData.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PSIToolQueryData message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PSIToolQueryData & proto.PSIToolQueryData.$Shape} PSIToolQueryData
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PSIToolQueryData & proto.PSIToolQueryData.$Shape;
+
+        /**
+         * Decodes a PSIToolQueryData message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PSIToolQueryData & proto.PSIToolQueryData.$Shape} PSIToolQueryData
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PSIToolQueryData & proto.PSIToolQueryData.$Shape;
+
+        /**
+         * Verifies a PSIToolQueryData message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PSIToolQueryData message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PSIToolQueryData
+         */
+        static fromObject(object: { [k: string]: any }): proto.PSIToolQueryData;
+
+        /**
+         * Creates a plain object from a PSIToolQueryData message. Also converts values to other types if specified.
+         * @param message PSIToolQueryData
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PSIToolQueryData, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PSIToolQueryData to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PSIToolQueryData
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PSIToolQueryData {
+
+        /** Properties of a PSIToolQueryData. */
+        interface $Properties {
+
+            /** PSIToolQueryData conversations */
+            conversations?: (proto.PSIConversation.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PSIToolQueryData. */
+        type $Shape = {
+          conversations?: proto.PSIConversation.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a PSIToolQueryPlan.
+     * @deprecated Use proto.PSIToolQueryPlan.$Properties instead.
+     */
+    interface IPSIToolQueryPlan extends proto.PSIToolQueryPlan.$Properties {
+    }
+
+    /** Represents a PSIToolQueryPlan. */
+    class PSIToolQueryPlan {
+
+        /**
+         * Constructs a new PSIToolQueryPlan.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PSIToolQueryPlan.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PSIToolQueryPlan conversations. */
+        conversations: string[];
+
+        /** PSIToolQueryPlan timeStart. */
+        timeStart?: (string|null);
+
+        /** PSIToolQueryPlan timeEnd. */
+        timeEnd?: (string|null);
+
+        /** PSIToolQueryPlan queries. */
+        queries: string[];
+
+        /** PSIToolQueryPlan maxRelevant. */
+        maxRelevant?: (number|null);
+
+        /** PSIToolQueryPlan minRelevantPerQuery. */
+        minRelevantPerQuery?: (number|null);
+
+        /** PSIToolQueryPlan maxRelevantPerQuery. */
+        maxRelevantPerQuery?: (number|null);
+
+        /** PSIToolQueryPlan distanceThreshold. */
+        distanceThreshold?: (number|null);
+
+        /** PSIToolQueryPlan windowAbove. */
+        windowAbove?: (number|null);
+
+        /** PSIToolQueryPlan windowBelow. */
+        windowBelow?: (number|null);
+
+        /** PSIToolQueryPlan includeLastNMessages. */
+        includeLastNMessages?: (number|null);
+
+        /** PSIToolQueryPlan maxTotal. */
+        maxTotal?: (number|null);
+
+        /** PSIToolQueryPlan queryScope. */
+        queryScope?: (proto.PSIToolQueryPlan.PSIToolQueryPlanScope|null);
+
+        /** PSIToolQueryPlan unreadOnly. */
+        unreadOnly?: (boolean|null);
+
+        /** PSIToolQueryPlan searchStrategy. */
+        searchStrategy?: (proto.PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy|null);
+
+        /** PSIToolQueryPlan rrfK. */
+        rrfK?: (number|null);
+
+        /** PSIToolQueryPlan rrfListDepth. */
+        rrfListDepth?: (number|null);
+
+        /** PSIToolQueryPlan includeLastNScope. */
+        includeLastNScope?: (proto.PSIToolQueryPlan.PSIToolQueryPlanLastNScope|null);
+
+        /** PSIToolQueryPlan recencyTimeRankWeight. */
+        recencyTimeRankWeight?: (number|null);
+
+        /** PSIToolQueryPlan recencyTimeRankPool. */
+        recencyTimeRankPool?: (number|null);
+
+        /**
+         * Creates a new PSIToolQueryPlan instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PSIToolQueryPlan instance
+         */
+        static create(properties: proto.PSIToolQueryPlan.$Shape): proto.PSIToolQueryPlan & proto.PSIToolQueryPlan.$Shape;
+        static create(properties?: proto.PSIToolQueryPlan.$Properties): proto.PSIToolQueryPlan;
+
+        /**
+         * Encodes the specified PSIToolQueryPlan message. Does not implicitly {@link proto.PSIToolQueryPlan.verify|verify} messages.
+         * @param message PSIToolQueryPlan message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PSIToolQueryPlan.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PSIToolQueryPlan message, length delimited. Does not implicitly {@link proto.PSIToolQueryPlan.verify|verify} messages.
+         * @param message PSIToolQueryPlan message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PSIToolQueryPlan.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PSIToolQueryPlan message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PSIToolQueryPlan & proto.PSIToolQueryPlan.$Shape} PSIToolQueryPlan
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PSIToolQueryPlan & proto.PSIToolQueryPlan.$Shape;
+
+        /**
+         * Decodes a PSIToolQueryPlan message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PSIToolQueryPlan & proto.PSIToolQueryPlan.$Shape} PSIToolQueryPlan
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PSIToolQueryPlan & proto.PSIToolQueryPlan.$Shape;
+
+        /**
+         * Verifies a PSIToolQueryPlan message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PSIToolQueryPlan message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PSIToolQueryPlan
+         */
+        static fromObject(object: { [k: string]: any }): proto.PSIToolQueryPlan;
+
+        /**
+         * Creates a plain object from a PSIToolQueryPlan message. Also converts values to other types if specified.
+         * @param message PSIToolQueryPlan
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PSIToolQueryPlan, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PSIToolQueryPlan to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PSIToolQueryPlan
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PSIToolQueryPlan {
+
+        /** Properties of a PSIToolQueryPlan. */
+        interface $Properties {
+
+            /** PSIToolQueryPlan conversations */
+            conversations?: (string[]|null);
+
+            /** PSIToolQueryPlan timeStart */
+            timeStart?: (string|null);
+
+            /** PSIToolQueryPlan timeEnd */
+            timeEnd?: (string|null);
+
+            /** PSIToolQueryPlan queries */
+            queries?: (string[]|null);
+
+            /** PSIToolQueryPlan maxRelevant */
+            maxRelevant?: (number|null);
+
+            /** PSIToolQueryPlan minRelevantPerQuery */
+            minRelevantPerQuery?: (number|null);
+
+            /** PSIToolQueryPlan maxRelevantPerQuery */
+            maxRelevantPerQuery?: (number|null);
+
+            /** PSIToolQueryPlan distanceThreshold */
+            distanceThreshold?: (number|null);
+
+            /** PSIToolQueryPlan windowAbove */
+            windowAbove?: (number|null);
+
+            /** PSIToolQueryPlan windowBelow */
+            windowBelow?: (number|null);
+
+            /** PSIToolQueryPlan includeLastNMessages */
+            includeLastNMessages?: (number|null);
+
+            /** PSIToolQueryPlan maxTotal */
+            maxTotal?: (number|null);
+
+            /** PSIToolQueryPlan queryScope */
+            queryScope?: (proto.PSIToolQueryPlan.PSIToolQueryPlanScope|null);
+
+            /** PSIToolQueryPlan unreadOnly */
+            unreadOnly?: (boolean|null);
+
+            /** PSIToolQueryPlan searchStrategy */
+            searchStrategy?: (proto.PSIToolQueryPlan.PSIToolQueryPlanSearchStrategy|null);
+
+            /** PSIToolQueryPlan rrfK */
+            rrfK?: (number|null);
+
+            /** PSIToolQueryPlan rrfListDepth */
+            rrfListDepth?: (number|null);
+
+            /** PSIToolQueryPlan includeLastNScope */
+            includeLastNScope?: (proto.PSIToolQueryPlan.PSIToolQueryPlanLastNScope|null);
+
+            /** PSIToolQueryPlan recencyTimeRankWeight */
+            recencyTimeRankWeight?: (number|null);
+
+            /** PSIToolQueryPlan recencyTimeRankPool */
+            recencyTimeRankPool?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PSIToolQueryPlan. */
+        type $Shape = proto.PSIToolQueryPlan.$Properties;
+
+        /** PSIToolQueryPlanLastNScope enum. */
+        enum PSIToolQueryPlanLastNScope {
+
+            /** EVERY_CONVERSATION value */
+            EVERY_CONVERSATION = 0,
+
+            /** CONVERSATIONS_WITH_HITS value */
+            CONVERSATIONS_WITH_HITS = 1
+        }
+
+        /** PSIToolQueryPlanScope enum. */
+        enum PSIToolQueryPlanScope {
+
+            /** INDIVIDUAL_CHATS_ONLY value */
+            INDIVIDUAL_CHATS_ONLY = 0,
+
+            /** INDIVIDUAL_AND_GROUP_CHATS value */
+            INDIVIDUAL_AND_GROUP_CHATS = 1
+        }
+
+        /** PSIToolQueryPlanSearchStrategy enum. */
+        enum PSIToolQueryPlanSearchStrategy {
+
+            /** SEMANTIC_ONLY value */
+            SEMANTIC_ONLY = 0,
+
+            /** HYBRID value */
+            HYBRID = 1
+        }
+    }
+
+    /**
+     * Properties of a PSIToolRequest.
+     * @deprecated Use proto.PSIToolRequest.$Properties instead.
+     */
+    interface IPSIToolRequest extends proto.PSIToolRequest.$Properties {
+    }
+
+    /** Represents a PSIToolRequest. */
+    class PSIToolRequest {
+
+        /**
+         * Constructs a new PSIToolRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PSIToolRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PSIToolRequest queryPlan. */
+        queryPlan: proto.PSIToolQueryPlan.$Properties[];
+
+        /**
+         * Creates a new PSIToolRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PSIToolRequest instance
+         */
+        static create(properties: proto.PSIToolRequest.$Shape): proto.PSIToolRequest & proto.PSIToolRequest.$Shape;
+        static create(properties?: proto.PSIToolRequest.$Properties): proto.PSIToolRequest;
+
+        /**
+         * Encodes the specified PSIToolRequest message. Does not implicitly {@link proto.PSIToolRequest.verify|verify} messages.
+         * @param message PSIToolRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PSIToolRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PSIToolRequest message, length delimited. Does not implicitly {@link proto.PSIToolRequest.verify|verify} messages.
+         * @param message PSIToolRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PSIToolRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PSIToolRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PSIToolRequest & proto.PSIToolRequest.$Shape} PSIToolRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PSIToolRequest & proto.PSIToolRequest.$Shape;
+
+        /**
+         * Decodes a PSIToolRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PSIToolRequest & proto.PSIToolRequest.$Shape} PSIToolRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PSIToolRequest & proto.PSIToolRequest.$Shape;
+
+        /**
+         * Verifies a PSIToolRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PSIToolRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PSIToolRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.PSIToolRequest;
+
+        /**
+         * Creates a plain object from a PSIToolRequest message. Also converts values to other types if specified.
+         * @param message PSIToolRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PSIToolRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PSIToolRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PSIToolRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PSIToolRequest {
+
+        /** Properties of a PSIToolRequest. */
+        interface $Properties {
+
+            /** PSIToolRequest queryPlan */
+            queryPlan?: (proto.PSIToolQueryPlan.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PSIToolRequest. */
+        type $Shape = proto.PSIToolRequest.$Properties;
     }
 
     /**
@@ -78024,6 +85520,129 @@ export namespace proto {
     }
 
     /**
+     * Properties of a PersonalizationInfo.
+     * @deprecated Use proto.PersonalizationInfo.$Properties instead.
+     */
+    interface IPersonalizationInfo extends proto.PersonalizationInfo.$Properties {
+    }
+
+    /** Represents a PersonalizationInfo. */
+    class PersonalizationInfo {
+
+        /**
+         * Constructs a new PersonalizationInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PersonalizationInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PersonalizationInfo identityToken. */
+        identityToken?: (Uint8Array|null);
+
+        /** PersonalizationInfo useTomm. */
+        useTomm?: (boolean|null);
+
+        /**
+         * Creates a new PersonalizationInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PersonalizationInfo instance
+         */
+        static create(properties: proto.PersonalizationInfo.$Shape): proto.PersonalizationInfo & proto.PersonalizationInfo.$Shape;
+        static create(properties?: proto.PersonalizationInfo.$Properties): proto.PersonalizationInfo;
+
+        /**
+         * Encodes the specified PersonalizationInfo message. Does not implicitly {@link proto.PersonalizationInfo.verify|verify} messages.
+         * @param message PersonalizationInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PersonalizationInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PersonalizationInfo message, length delimited. Does not implicitly {@link proto.PersonalizationInfo.verify|verify} messages.
+         * @param message PersonalizationInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PersonalizationInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PersonalizationInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PersonalizationInfo & proto.PersonalizationInfo.$Shape} PersonalizationInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PersonalizationInfo & proto.PersonalizationInfo.$Shape;
+
+        /**
+         * Decodes a PersonalizationInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PersonalizationInfo & proto.PersonalizationInfo.$Shape} PersonalizationInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PersonalizationInfo & proto.PersonalizationInfo.$Shape;
+
+        /**
+         * Verifies a PersonalizationInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PersonalizationInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PersonalizationInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.PersonalizationInfo;
+
+        /**
+         * Creates a plain object from a PersonalizationInfo message. Also converts values to other types if specified.
+         * @param message PersonalizationInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PersonalizationInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PersonalizationInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PersonalizationInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PersonalizationInfo {
+
+        /** Properties of a PersonalizationInfo. */
+        interface $Properties {
+
+            /** PersonalizationInfo identityToken */
+            identityToken?: (Uint8Array|null);
+
+            /** PersonalizationInfo useTomm */
+            useTomm?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PersonalizationInfo. */
+        type $Shape = proto.PersonalizationInfo.$Properties;
+    }
+
+    /**
      * Properties of a PhoneNumberToLIDMapping.
      * @deprecated Use proto.PhoneNumberToLIDMapping.$Properties instead.
      */
@@ -78430,6 +86049,123 @@ export namespace proto {
     }
 
     /**
+     * Properties of a PlatformPolicy.
+     * @deprecated Use proto.PlatformPolicy.$Properties instead.
+     */
+    interface IPlatformPolicy extends proto.PlatformPolicy.$Properties {
+    }
+
+    /** Represents a PlatformPolicy. */
+    class PlatformPolicy {
+
+        /**
+         * Constructs a new PlatformPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PlatformPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PlatformPolicy aliasCheckComplete. */
+        aliasCheckComplete?: (boolean|null);
+
+        /**
+         * Creates a new PlatformPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PlatformPolicy instance
+         */
+        static create(properties: proto.PlatformPolicy.$Shape): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+        static create(properties?: proto.PlatformPolicy.$Properties): proto.PlatformPolicy;
+
+        /**
+         * Encodes the specified PlatformPolicy message. Does not implicitly {@link proto.PlatformPolicy.verify|verify} messages.
+         * @param message PlatformPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PlatformPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PlatformPolicy message, length delimited. Does not implicitly {@link proto.PlatformPolicy.verify|verify} messages.
+         * @param message PlatformPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PlatformPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PlatformPolicy & proto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PlatformPolicy & proto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+
+        /**
+         * Verifies a PlatformPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PlatformPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PlatformPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.PlatformPolicy;
+
+        /**
+         * Creates a plain object from a PlatformPolicy message. Also converts values to other types if specified.
+         * @param message PlatformPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PlatformPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PlatformPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PlatformPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PlatformPolicy {
+
+        /** Properties of a PlatformPolicy. */
+        interface $Properties {
+
+            /** PlatformPolicy aliasCheckComplete */
+            aliasCheckComplete?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PlatformPolicy. */
+        type $Shape = proto.PlatformPolicy.$Properties;
+    }
+
+    /**
      * Properties of a Point.
      * @deprecated Use proto.Point.$Properties instead.
      */
@@ -78562,6 +86298,153 @@ export namespace proto {
 
         /** Shape of a Point. */
         type $Shape = proto.Point.$Properties;
+    }
+
+    /**
+     * Properties of a Policy.
+     * @deprecated Use proto.Policy.$Properties instead.
+     */
+    interface IPolicy extends proto.Policy.$Properties {
+    }
+
+    /** Represents a Policy. */
+    class Policy {
+
+        /**
+         * Constructs a new Policy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.Policy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** Policy sevSnpPolicy. */
+        sevSnpPolicy?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+        /** Policy transparencyPolicy. */
+        transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+        /** Policy currentTime. */
+        currentTime?: (number|Long|null);
+
+        /** Policy trustedNodePolicy. */
+        trustedNodePolicy?: (proto.TrustedNodePolicy.$Properties|null);
+
+        /** Policy requestTransparencyReport. */
+        requestTransparencyReport?: (boolean|null);
+
+        /** Policy requestTransparencyReportLocalServices. */
+        requestTransparencyReportLocalServices?: (boolean|null);
+
+        /**
+         * Creates a new Policy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns Policy instance
+         */
+        static create(properties: proto.Policy.$Shape): proto.Policy & proto.Policy.$Shape;
+        static create(properties?: proto.Policy.$Properties): proto.Policy;
+
+        /**
+         * Encodes the specified Policy message. Does not implicitly {@link proto.Policy.verify|verify} messages.
+         * @param message Policy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.Policy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified Policy message, length delimited. Does not implicitly {@link proto.Policy.verify|verify} messages.
+         * @param message Policy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.Policy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.Policy & proto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Policy & proto.Policy.$Shape;
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.Policy & proto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Policy & proto.Policy.$Shape;
+
+        /**
+         * Verifies a Policy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a Policy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns Policy
+         */
+        static fromObject(object: { [k: string]: any }): proto.Policy;
+
+        /**
+         * Creates a plain object from a Policy message. Also converts values to other types if specified.
+         * @param message Policy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.Policy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this Policy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for Policy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace Policy {
+
+        /** Properties of a Policy. */
+        interface $Properties {
+
+            /** Policy sevSnpPolicy */
+            sevSnpPolicy?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+            /** Policy transparencyPolicy */
+            transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+            /** Policy currentTime */
+            currentTime?: (number|Long|null);
+
+            /** Policy trustedNodePolicy */
+            trustedNodePolicy?: (proto.TrustedNodePolicy.$Properties|null);
+
+            /** Policy requestTransparencyReport */
+            requestTransparencyReport?: (boolean|null);
+
+            /** Policy requestTransparencyReportLocalServices */
+            requestTransparencyReportLocalServices?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a Policy. */
+        type $Shape = proto.Policy.$Properties;
     }
 
     /**
@@ -82522,6 +90405,123 @@ export namespace proto {
 
         /** Shape of a ReportingTokenInfo. */
         type $Shape = proto.ReportingTokenInfo.$Properties;
+    }
+
+    /**
+     * Properties of a RevocationPolicy.
+     * @deprecated Use proto.RevocationPolicy.$Properties instead.
+     */
+    interface IRevocationPolicy extends proto.RevocationPolicy.$Properties {
+    }
+
+    /** Represents a RevocationPolicy. */
+    class RevocationPolicy {
+
+        /**
+         * Constructs a new RevocationPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.RevocationPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** RevocationPolicy transparencyPolicy. */
+        transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+        /**
+         * Creates a new RevocationPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns RevocationPolicy instance
+         */
+        static create(properties: proto.RevocationPolicy.$Shape): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+        static create(properties?: proto.RevocationPolicy.$Properties): proto.RevocationPolicy;
+
+        /**
+         * Encodes the specified RevocationPolicy message. Does not implicitly {@link proto.RevocationPolicy.verify|verify} messages.
+         * @param message RevocationPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.RevocationPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified RevocationPolicy message, length delimited. Does not implicitly {@link proto.RevocationPolicy.verify|verify} messages.
+         * @param message RevocationPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.RevocationPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.RevocationPolicy & proto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.RevocationPolicy & proto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+
+        /**
+         * Verifies a RevocationPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a RevocationPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns RevocationPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.RevocationPolicy;
+
+        /**
+         * Creates a plain object from a RevocationPolicy message. Also converts values to other types if specified.
+         * @param message RevocationPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.RevocationPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this RevocationPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for RevocationPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace RevocationPolicy {
+
+        /** Properties of a RevocationPolicy. */
+        interface $Properties {
+
+            /** RevocationPolicy transparencyPolicy */
+            transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a RevocationPolicy. */
+        type $Shape = proto.RevocationPolicy.$Properties;
     }
 
     /**
@@ -87057,7 +95057,10 @@ export namespace proto {
                 OAKLEY_META_GLASSES = 2,
 
                 /** HYPERNOVA_GLASSES value */
-                HYPERNOVA_GLASSES = 3
+                HYPERNOVA_GLASSES = 3,
+
+                /** META_GLASSES value */
+                META_GLASSES = 4
             }
         }
 
@@ -87366,6 +95369,12 @@ export namespace proto {
             /** StatusTemplate thumbnailUrl. */
             thumbnailUrl?: (string|null);
 
+            /** StatusTemplate isAiGenerated. */
+            isAiGenerated?: (boolean|null);
+
+            /** StatusTemplate categoryId. */
+            categoryId?: (string|null);
+
             /**
              * Creates a new StatusTemplate instance using the specified properties.
              * @param [properties] Properties to set
@@ -87458,6 +95467,12 @@ export namespace proto {
 
                 /** StatusTemplate thumbnailUrl */
                 thumbnailUrl?: (string|null);
+
+                /** StatusTemplate isAiGenerated */
+                isAiGenerated?: (boolean|null);
+
+                /** StatusTemplate categoryId */
+                categoryId?: (string|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -88278,6 +96293,415 @@ export namespace proto {
 
         /** Shape of a StickerMetadata. */
         type $Shape = proto.StickerMetadata.$Properties;
+    }
+
+    /**
+     * Properties of a SuggestedPrompt.
+     * @deprecated Use proto.SuggestedPrompt.$Properties instead.
+     */
+    interface ISuggestedPrompt extends proto.SuggestedPrompt.$Properties {
+    }
+
+    /** Represents a SuggestedPrompt. */
+    class SuggestedPrompt {
+
+        /**
+         * Constructs a new SuggestedPrompt.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.SuggestedPrompt.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** SuggestedPrompt prompt. */
+        prompt?: (string|null);
+
+        /** SuggestedPrompt category. */
+        category?: (proto.SuggestedPromptAction|null);
+
+        /**
+         * Creates a new SuggestedPrompt instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns SuggestedPrompt instance
+         */
+        static create(properties: proto.SuggestedPrompt.$Shape): proto.SuggestedPrompt & proto.SuggestedPrompt.$Shape;
+        static create(properties?: proto.SuggestedPrompt.$Properties): proto.SuggestedPrompt;
+
+        /**
+         * Encodes the specified SuggestedPrompt message. Does not implicitly {@link proto.SuggestedPrompt.verify|verify} messages.
+         * @param message SuggestedPrompt message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.SuggestedPrompt.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified SuggestedPrompt message, length delimited. Does not implicitly {@link proto.SuggestedPrompt.verify|verify} messages.
+         * @param message SuggestedPrompt message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.SuggestedPrompt.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a SuggestedPrompt message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.SuggestedPrompt & proto.SuggestedPrompt.$Shape} SuggestedPrompt
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SuggestedPrompt & proto.SuggestedPrompt.$Shape;
+
+        /**
+         * Decodes a SuggestedPrompt message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.SuggestedPrompt & proto.SuggestedPrompt.$Shape} SuggestedPrompt
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SuggestedPrompt & proto.SuggestedPrompt.$Shape;
+
+        /**
+         * Verifies a SuggestedPrompt message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a SuggestedPrompt message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns SuggestedPrompt
+         */
+        static fromObject(object: { [k: string]: any }): proto.SuggestedPrompt;
+
+        /**
+         * Creates a plain object from a SuggestedPrompt message. Also converts values to other types if specified.
+         * @param message SuggestedPrompt
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.SuggestedPrompt, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this SuggestedPrompt to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for SuggestedPrompt
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace SuggestedPrompt {
+
+        /** Properties of a SuggestedPrompt. */
+        interface $Properties {
+
+            /** SuggestedPrompt prompt */
+            prompt?: (string|null);
+
+            /** SuggestedPrompt category */
+            category?: (proto.SuggestedPromptAction|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a SuggestedPrompt. */
+        type $Shape = proto.SuggestedPrompt.$Properties;
+    }
+
+    /** SuggestedPromptAction enum. */
+    enum SuggestedPromptAction {
+
+        /** SUGGESTED_PROMPT_ACTION_UNSPECIFIED value */
+        SUGGESTED_PROMPT_ACTION_UNSPECIFIED = 0,
+
+        /** SUGGESTED_PROMPT_ACTION_SUMMARY value */
+        SUGGESTED_PROMPT_ACTION_SUMMARY = 1,
+
+        /** SUGGESTED_PROMPT_ACTION_WRITE value */
+        SUGGESTED_PROMPT_ACTION_WRITE = 2,
+
+        /** SUGGESTED_PROMPT_ACTION_SEARCH value */
+        SUGGESTED_PROMPT_ACTION_SEARCH = 3
+    }
+
+    /**
+     * Properties of a SummaryRequest.
+     * @deprecated Use proto.SummaryRequest.$Properties instead.
+     */
+    interface ISummaryRequest extends proto.SummaryRequest.$Properties {
+    }
+
+    /** Represents a SummaryRequest. */
+    class SummaryRequest {
+
+        /**
+         * Constructs a new SummaryRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.SummaryRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** SummaryRequest messages. */
+        messages: proto.TEEMessage.$Properties[];
+
+        /** SummaryRequest addAttribution. */
+        addAttribution?: (boolean|null);
+
+        /** SummaryRequest configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /** SummaryRequest conversations. */
+        conversations: proto.ConversationContext.$Properties[];
+
+        /**
+         * Creates a new SummaryRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns SummaryRequest instance
+         */
+        static create(properties: proto.SummaryRequest.$Shape): proto.SummaryRequest & proto.SummaryRequest.$Shape;
+        static create(properties?: proto.SummaryRequest.$Properties): proto.SummaryRequest;
+
+        /**
+         * Encodes the specified SummaryRequest message. Does not implicitly {@link proto.SummaryRequest.verify|verify} messages.
+         * @param message SummaryRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.SummaryRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified SummaryRequest message, length delimited. Does not implicitly {@link proto.SummaryRequest.verify|verify} messages.
+         * @param message SummaryRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.SummaryRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a SummaryRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.SummaryRequest & proto.SummaryRequest.$Shape} SummaryRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SummaryRequest & proto.SummaryRequest.$Shape;
+
+        /**
+         * Decodes a SummaryRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.SummaryRequest & proto.SummaryRequest.$Shape} SummaryRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SummaryRequest & proto.SummaryRequest.$Shape;
+
+        /**
+         * Verifies a SummaryRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a SummaryRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns SummaryRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.SummaryRequest;
+
+        /**
+         * Creates a plain object from a SummaryRequest message. Also converts values to other types if specified.
+         * @param message SummaryRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.SummaryRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this SummaryRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for SummaryRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace SummaryRequest {
+
+        /** Properties of a SummaryRequest. */
+        interface $Properties {
+
+            /** SummaryRequest messages */
+            messages?: (proto.TEEMessage.$Properties[]|null);
+
+            /** SummaryRequest addAttribution */
+            addAttribution?: (boolean|null);
+
+            /** SummaryRequest configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** SummaryRequest conversations */
+            conversations?: (proto.ConversationContext.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a SummaryRequest. */
+        type $Shape = {
+          messages?: proto.TEEMessage.$Shape[]|null;
+          addAttribution?: boolean|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          conversations?: proto.ConversationContext.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a SummaryResponse.
+     * @deprecated Use proto.SummaryResponse.$Properties instead.
+     */
+    interface ISummaryResponse extends proto.SummaryResponse.$Properties {
+    }
+
+    /** Represents a SummaryResponse. */
+    class SummaryResponse {
+
+        /**
+         * Constructs a new SummaryResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.SummaryResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** SummaryResponse text. */
+        text?: (string|null);
+
+        /** SummaryResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /** SummaryResponse unifiedResponse. */
+        unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+        /**
+         * Creates a new SummaryResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns SummaryResponse instance
+         */
+        static create(properties: proto.SummaryResponse.$Shape): proto.SummaryResponse & proto.SummaryResponse.$Shape;
+        static create(properties?: proto.SummaryResponse.$Properties): proto.SummaryResponse;
+
+        /**
+         * Encodes the specified SummaryResponse message. Does not implicitly {@link proto.SummaryResponse.verify|verify} messages.
+         * @param message SummaryResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.SummaryResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified SummaryResponse message, length delimited. Does not implicitly {@link proto.SummaryResponse.verify|verify} messages.
+         * @param message SummaryResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.SummaryResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a SummaryResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.SummaryResponse & proto.SummaryResponse.$Shape} SummaryResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SummaryResponse & proto.SummaryResponse.$Shape;
+
+        /**
+         * Decodes a SummaryResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.SummaryResponse & proto.SummaryResponse.$Shape} SummaryResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SummaryResponse & proto.SummaryResponse.$Shape;
+
+        /**
+         * Verifies a SummaryResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a SummaryResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns SummaryResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.SummaryResponse;
+
+        /**
+         * Creates a plain object from a SummaryResponse message. Also converts values to other types if specified.
+         * @param message SummaryResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.SummaryResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this SummaryResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for SummaryResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace SummaryResponse {
+
+        /** Properties of a SummaryResponse. */
+        interface $Properties {
+
+            /** SummaryResponse text */
+            text?: (string|null);
+
+            /** SummaryResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** SummaryResponse unifiedResponse */
+            unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a SummaryResponse. */
+        type $Shape = proto.SummaryResponse.$Properties;
     }
 
     /**
@@ -103717,6 +112141,3823 @@ export namespace proto {
     }
 
     /**
+     * Properties of a TEEChatInfo.
+     * @deprecated Use proto.TEEChatInfo.$Properties instead.
+     */
+    interface ITEEChatInfo extends proto.TEEChatInfo.$Properties {
+    }
+
+    /** Represents a TEEChatInfo. */
+    class TEEChatInfo {
+
+        /**
+         * Constructs a new TEEChatInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEChatInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEChatInfo description. */
+        description?: (string|null);
+
+        /** TEEChatInfo participants. */
+        participants: proto.TEEChatParticipantInfo.$Properties[];
+
+        /** TEEChatInfo participantCount. */
+        participantCount?: (number|null);
+
+        /**
+         * Creates a new TEEChatInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEChatInfo instance
+         */
+        static create(properties: proto.TEEChatInfo.$Shape): proto.TEEChatInfo & proto.TEEChatInfo.$Shape;
+        static create(properties?: proto.TEEChatInfo.$Properties): proto.TEEChatInfo;
+
+        /**
+         * Encodes the specified TEEChatInfo message. Does not implicitly {@link proto.TEEChatInfo.verify|verify} messages.
+         * @param message TEEChatInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEChatInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEChatInfo message, length delimited. Does not implicitly {@link proto.TEEChatInfo.verify|verify} messages.
+         * @param message TEEChatInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEChatInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEChatInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEChatInfo & proto.TEEChatInfo.$Shape} TEEChatInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEChatInfo & proto.TEEChatInfo.$Shape;
+
+        /**
+         * Decodes a TEEChatInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEChatInfo & proto.TEEChatInfo.$Shape} TEEChatInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEChatInfo & proto.TEEChatInfo.$Shape;
+
+        /**
+         * Verifies a TEEChatInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEChatInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEChatInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEChatInfo;
+
+        /**
+         * Creates a plain object from a TEEChatInfo message. Also converts values to other types if specified.
+         * @param message TEEChatInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEChatInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEChatInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEChatInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEChatInfo {
+
+        /** Properties of a TEEChatInfo. */
+        interface $Properties {
+
+            /** TEEChatInfo description */
+            description?: (string|null);
+
+            /** TEEChatInfo participants */
+            participants?: (proto.TEEChatParticipantInfo.$Properties[]|null);
+
+            /** TEEChatInfo participantCount */
+            participantCount?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEChatInfo. */
+        type $Shape = proto.TEEChatInfo.$Properties;
+    }
+
+    /**
+     * Properties of a TEEChatParticipantInfo.
+     * @deprecated Use proto.TEEChatParticipantInfo.$Properties instead.
+     */
+    interface ITEEChatParticipantInfo extends proto.TEEChatParticipantInfo.$Properties {
+    }
+
+    /** Represents a TEEChatParticipantInfo. */
+    class TEEChatParticipantInfo {
+
+        /**
+         * Constructs a new TEEChatParticipantInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEChatParticipantInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEChatParticipantInfo name. */
+        name?: (string|null);
+
+        /** TEEChatParticipantInfo userId. */
+        userId?: (string|null);
+
+        /** TEEChatParticipantInfo isAdmin. */
+        isAdmin?: (boolean|null);
+
+        /**
+         * Creates a new TEEChatParticipantInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEChatParticipantInfo instance
+         */
+        static create(properties: proto.TEEChatParticipantInfo.$Shape): proto.TEEChatParticipantInfo & proto.TEEChatParticipantInfo.$Shape;
+        static create(properties?: proto.TEEChatParticipantInfo.$Properties): proto.TEEChatParticipantInfo;
+
+        /**
+         * Encodes the specified TEEChatParticipantInfo message. Does not implicitly {@link proto.TEEChatParticipantInfo.verify|verify} messages.
+         * @param message TEEChatParticipantInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEChatParticipantInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEChatParticipantInfo message, length delimited. Does not implicitly {@link proto.TEEChatParticipantInfo.verify|verify} messages.
+         * @param message TEEChatParticipantInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEChatParticipantInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEChatParticipantInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEChatParticipantInfo & proto.TEEChatParticipantInfo.$Shape} TEEChatParticipantInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEChatParticipantInfo & proto.TEEChatParticipantInfo.$Shape;
+
+        /**
+         * Decodes a TEEChatParticipantInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEChatParticipantInfo & proto.TEEChatParticipantInfo.$Shape} TEEChatParticipantInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEChatParticipantInfo & proto.TEEChatParticipantInfo.$Shape;
+
+        /**
+         * Verifies a TEEChatParticipantInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEChatParticipantInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEChatParticipantInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEChatParticipantInfo;
+
+        /**
+         * Creates a plain object from a TEEChatParticipantInfo message. Also converts values to other types if specified.
+         * @param message TEEChatParticipantInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEChatParticipantInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEChatParticipantInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEChatParticipantInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEChatParticipantInfo {
+
+        /** Properties of a TEEChatParticipantInfo. */
+        interface $Properties {
+
+            /** TEEChatParticipantInfo name */
+            name?: (string|null);
+
+            /** TEEChatParticipantInfo userId */
+            userId?: (string|null);
+
+            /** TEEChatParticipantInfo isAdmin */
+            isAdmin?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEChatParticipantInfo. */
+        type $Shape = proto.TEEChatParticipantInfo.$Properties;
+    }
+
+    /**
+     * Properties of a TEEClientSkill.
+     * @deprecated Use proto.TEEClientSkill.$Properties instead.
+     */
+    interface ITEEClientSkill extends proto.TEEClientSkill.$Properties {
+    }
+
+    /** Represents a TEEClientSkill. */
+    class TEEClientSkill {
+
+        /**
+         * Constructs a new TEEClientSkill.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEClientSkill.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEClientSkill name. */
+        name?: (string|null);
+
+        /** TEEClientSkill content. */
+        content?: (string|null);
+
+        /** TEEClientSkill version. */
+        version?: (string|null);
+
+        /**
+         * Creates a new TEEClientSkill instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEClientSkill instance
+         */
+        static create(properties: proto.TEEClientSkill.$Shape): proto.TEEClientSkill & proto.TEEClientSkill.$Shape;
+        static create(properties?: proto.TEEClientSkill.$Properties): proto.TEEClientSkill;
+
+        /**
+         * Encodes the specified TEEClientSkill message. Does not implicitly {@link proto.TEEClientSkill.verify|verify} messages.
+         * @param message TEEClientSkill message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEClientSkill.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEClientSkill message, length delimited. Does not implicitly {@link proto.TEEClientSkill.verify|verify} messages.
+         * @param message TEEClientSkill message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEClientSkill.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEClientSkill message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEClientSkill & proto.TEEClientSkill.$Shape} TEEClientSkill
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEClientSkill & proto.TEEClientSkill.$Shape;
+
+        /**
+         * Decodes a TEEClientSkill message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEClientSkill & proto.TEEClientSkill.$Shape} TEEClientSkill
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEClientSkill & proto.TEEClientSkill.$Shape;
+
+        /**
+         * Verifies a TEEClientSkill message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEClientSkill message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEClientSkill
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEClientSkill;
+
+        /**
+         * Creates a plain object from a TEEClientSkill message. Also converts values to other types if specified.
+         * @param message TEEClientSkill
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEClientSkill, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEClientSkill to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEClientSkill
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEClientSkill {
+
+        /** Properties of a TEEClientSkill. */
+        interface $Properties {
+
+            /** TEEClientSkill name */
+            name?: (string|null);
+
+            /** TEEClientSkill content */
+            content?: (string|null);
+
+            /** TEEClientSkill version */
+            version?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEClientSkill. */
+        type $Shape = proto.TEEClientSkill.$Properties;
+    }
+
+    /** TEEClientSurface enum. */
+    enum TEEClientSurface {
+
+        /** TEE_CLIENT_UNKNOWN value */
+        TEE_CLIENT_UNKNOWN = 0,
+
+        /** TEE_CLIENT_WA value */
+        TEE_CLIENT_WA = 1,
+
+        /** TEE_CLIENT_MSGR value */
+        TEE_CLIENT_MSGR = 2,
+
+        /** TEE_CLIENT_IG value */
+        TEE_CLIENT_IG = 3,
+
+        /** TEE_CLIENT_FB value */
+        TEE_CLIENT_FB = 4,
+
+        /** TEE_CLIENT_SILVERSTONE value */
+        TEE_CLIENT_SILVERSTONE = 5
+    }
+
+    /**
+     * Properties of a TEEClientToolResponse.
+     * @deprecated Use proto.TEEClientToolResponse.$Properties instead.
+     */
+    interface ITEEClientToolResponse extends proto.TEEClientToolResponse.$Properties {
+    }
+
+    /** Represents a TEEClientToolResponse. */
+    class TEEClientToolResponse {
+
+        /**
+         * Constructs a new TEEClientToolResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEClientToolResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEClientToolResponse toolCallId. */
+        toolCallId?: (string|null);
+
+        /** TEEClientToolResponse toolName. */
+        toolName?: (string|null);
+
+        /** TEEClientToolResponse responseJson. */
+        responseJson?: (string|null);
+
+        /** TEEClientToolResponse error. */
+        error?: (string|null);
+
+        /** TEEClientToolResponse errorMessage. */
+        errorMessage?: (string|null);
+
+        /** TEEClientToolResponse planStatuses. */
+        planStatuses: proto.TEEClientToolResponse.PlanStatus[];
+
+        /**
+         * Creates a new TEEClientToolResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEClientToolResponse instance
+         */
+        static create(properties: proto.TEEClientToolResponse.$Shape): proto.TEEClientToolResponse & proto.TEEClientToolResponse.$Shape;
+        static create(properties?: proto.TEEClientToolResponse.$Properties): proto.TEEClientToolResponse;
+
+        /**
+         * Encodes the specified TEEClientToolResponse message. Does not implicitly {@link proto.TEEClientToolResponse.verify|verify} messages.
+         * @param message TEEClientToolResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEClientToolResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEClientToolResponse message, length delimited. Does not implicitly {@link proto.TEEClientToolResponse.verify|verify} messages.
+         * @param message TEEClientToolResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEClientToolResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEClientToolResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEClientToolResponse & proto.TEEClientToolResponse.$Shape} TEEClientToolResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEClientToolResponse & proto.TEEClientToolResponse.$Shape;
+
+        /**
+         * Decodes a TEEClientToolResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEClientToolResponse & proto.TEEClientToolResponse.$Shape} TEEClientToolResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEClientToolResponse & proto.TEEClientToolResponse.$Shape;
+
+        /**
+         * Verifies a TEEClientToolResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEClientToolResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEClientToolResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEClientToolResponse;
+
+        /**
+         * Creates a plain object from a TEEClientToolResponse message. Also converts values to other types if specified.
+         * @param message TEEClientToolResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEClientToolResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEClientToolResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEClientToolResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEClientToolResponse {
+
+        /** Properties of a TEEClientToolResponse. */
+        interface $Properties {
+
+            /** TEEClientToolResponse toolCallId */
+            toolCallId?: (string|null);
+
+            /** TEEClientToolResponse toolName */
+            toolName?: (string|null);
+
+            /** TEEClientToolResponse responseJson */
+            responseJson?: (string|null);
+
+            /** TEEClientToolResponse error */
+            error?: (string|null);
+
+            /** TEEClientToolResponse errorMessage */
+            errorMessage?: (string|null);
+
+            /** TEEClientToolResponse planStatuses */
+            planStatuses?: (proto.TEEClientToolResponse.PlanStatus[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEClientToolResponse. */
+        type $Shape = proto.TEEClientToolResponse.$Properties;
+
+        /** PlanStatus enum. */
+        enum PlanStatus {
+
+            /** UNSPECIFIED value */
+            UNSPECIFIED = 0,
+
+            /** OK value */
+            OK = 1,
+
+            /** NOT_FOUND value */
+            NOT_FOUND = 2,
+
+            /** FAILED value */
+            FAILED = 3,
+
+            /** EXCLUDED value */
+            EXCLUDED = 4
+        }
+    }
+
+    /**
+     * Properties of a TEEClientToolSpec.
+     * @deprecated Use proto.TEEClientToolSpec.$Properties instead.
+     */
+    interface ITEEClientToolSpec extends proto.TEEClientToolSpec.$Properties {
+    }
+
+    /** Represents a TEEClientToolSpec. */
+    class TEEClientToolSpec {
+
+        /**
+         * Constructs a new TEEClientToolSpec.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEClientToolSpec.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEClientToolSpec name. */
+        name?: (string|null);
+
+        /** TEEClientToolSpec description. */
+        description?: (string|null);
+
+        /** TEEClientToolSpec argsSchemaJson. */
+        argsSchemaJson?: (string|null);
+
+        /**
+         * Creates a new TEEClientToolSpec instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEClientToolSpec instance
+         */
+        static create(properties: proto.TEEClientToolSpec.$Shape): proto.TEEClientToolSpec & proto.TEEClientToolSpec.$Shape;
+        static create(properties?: proto.TEEClientToolSpec.$Properties): proto.TEEClientToolSpec;
+
+        /**
+         * Encodes the specified TEEClientToolSpec message. Does not implicitly {@link proto.TEEClientToolSpec.verify|verify} messages.
+         * @param message TEEClientToolSpec message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEClientToolSpec.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEClientToolSpec message, length delimited. Does not implicitly {@link proto.TEEClientToolSpec.verify|verify} messages.
+         * @param message TEEClientToolSpec message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEClientToolSpec.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEClientToolSpec message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEClientToolSpec & proto.TEEClientToolSpec.$Shape} TEEClientToolSpec
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEClientToolSpec & proto.TEEClientToolSpec.$Shape;
+
+        /**
+         * Decodes a TEEClientToolSpec message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEClientToolSpec & proto.TEEClientToolSpec.$Shape} TEEClientToolSpec
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEClientToolSpec & proto.TEEClientToolSpec.$Shape;
+
+        /**
+         * Verifies a TEEClientToolSpec message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEClientToolSpec message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEClientToolSpec
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEClientToolSpec;
+
+        /**
+         * Creates a plain object from a TEEClientToolSpec message. Also converts values to other types if specified.
+         * @param message TEEClientToolSpec
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEClientToolSpec, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEClientToolSpec to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEClientToolSpec
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEClientToolSpec {
+
+        /** Properties of a TEEClientToolSpec. */
+        interface $Properties {
+
+            /** TEEClientToolSpec name */
+            name?: (string|null);
+
+            /** TEEClientToolSpec description */
+            description?: (string|null);
+
+            /** TEEClientToolSpec argsSchemaJson */
+            argsSchemaJson?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEClientToolSpec. */
+        type $Shape = proto.TEEClientToolSpec.$Properties;
+    }
+
+    /**
+     * Properties of a TEEEncryptedMediaInfo.
+     * @deprecated Use proto.TEEEncryptedMediaInfo.$Properties instead.
+     */
+    interface ITEEEncryptedMediaInfo extends proto.TEEEncryptedMediaInfo.$Properties {
+    }
+
+    /** Represents a TEEEncryptedMediaInfo. */
+    class TEEEncryptedMediaInfo {
+
+        /**
+         * Constructs a new TEEEncryptedMediaInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEEncryptedMediaInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEEncryptedMediaInfo type. */
+        type?: (proto.TEEMessage.TEEMessageType|null);
+
+        /** TEEEncryptedMediaInfo mimetype. */
+        mimetype?: (string|null);
+
+        /** TEEEncryptedMediaInfo fileSha256. */
+        fileSha256?: (Uint8Array|null);
+
+        /** TEEEncryptedMediaInfo fileLength. */
+        fileLength?: (number|Long|null);
+
+        /** TEEEncryptedMediaInfo fileEncSha256. */
+        fileEncSha256?: (Uint8Array|null);
+
+        /** TEEEncryptedMediaInfo directPath. */
+        directPath?: (string|null);
+
+        /** TEEEncryptedMediaInfo mediaKey. */
+        mediaKey?: (Uint8Array|null);
+
+        /** TEEEncryptedMediaInfo mediaKeyTimestamp. */
+        mediaKeyTimestamp?: (number|Long|null);
+
+        /** TEEEncryptedMediaInfo mediaDigest. */
+        mediaDigest?: (Uint8Array|null);
+
+        /** TEEEncryptedMediaInfo fileName. */
+        fileName?: (string|null);
+
+        /**
+         * Creates a new TEEEncryptedMediaInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEEncryptedMediaInfo instance
+         */
+        static create(properties: proto.TEEEncryptedMediaInfo.$Shape): proto.TEEEncryptedMediaInfo & proto.TEEEncryptedMediaInfo.$Shape;
+        static create(properties?: proto.TEEEncryptedMediaInfo.$Properties): proto.TEEEncryptedMediaInfo;
+
+        /**
+         * Encodes the specified TEEEncryptedMediaInfo message. Does not implicitly {@link proto.TEEEncryptedMediaInfo.verify|verify} messages.
+         * @param message TEEEncryptedMediaInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEEncryptedMediaInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEEncryptedMediaInfo message, length delimited. Does not implicitly {@link proto.TEEEncryptedMediaInfo.verify|verify} messages.
+         * @param message TEEEncryptedMediaInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEEncryptedMediaInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEEncryptedMediaInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEEncryptedMediaInfo & proto.TEEEncryptedMediaInfo.$Shape} TEEEncryptedMediaInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEEncryptedMediaInfo & proto.TEEEncryptedMediaInfo.$Shape;
+
+        /**
+         * Decodes a TEEEncryptedMediaInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEEncryptedMediaInfo & proto.TEEEncryptedMediaInfo.$Shape} TEEEncryptedMediaInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEEncryptedMediaInfo & proto.TEEEncryptedMediaInfo.$Shape;
+
+        /**
+         * Verifies a TEEEncryptedMediaInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEEncryptedMediaInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEEncryptedMediaInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEEncryptedMediaInfo;
+
+        /**
+         * Creates a plain object from a TEEEncryptedMediaInfo message. Also converts values to other types if specified.
+         * @param message TEEEncryptedMediaInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEEncryptedMediaInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEEncryptedMediaInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEEncryptedMediaInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEEncryptedMediaInfo {
+
+        /** Properties of a TEEEncryptedMediaInfo. */
+        interface $Properties {
+
+            /** TEEEncryptedMediaInfo type */
+            type?: (proto.TEEMessage.TEEMessageType|null);
+
+            /** TEEEncryptedMediaInfo mimetype */
+            mimetype?: (string|null);
+
+            /** TEEEncryptedMediaInfo fileSha256 */
+            fileSha256?: (Uint8Array|null);
+
+            /** TEEEncryptedMediaInfo fileLength */
+            fileLength?: (number|Long|null);
+
+            /** TEEEncryptedMediaInfo fileEncSha256 */
+            fileEncSha256?: (Uint8Array|null);
+
+            /** TEEEncryptedMediaInfo directPath */
+            directPath?: (string|null);
+
+            /** TEEEncryptedMediaInfo mediaKey */
+            mediaKey?: (Uint8Array|null);
+
+            /** TEEEncryptedMediaInfo mediaKeyTimestamp */
+            mediaKeyTimestamp?: (number|Long|null);
+
+            /** TEEEncryptedMediaInfo mediaDigest */
+            mediaDigest?: (Uint8Array|null);
+
+            /** TEEEncryptedMediaInfo fileName */
+            fileName?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEEncryptedMediaInfo. */
+        type $Shape = proto.TEEEncryptedMediaInfo.$Properties;
+    }
+
+    /**
+     * Properties of a TEEFetchPrekeyBundleRequest.
+     * @deprecated Use proto.TEEFetchPrekeyBundleRequest.$Properties instead.
+     */
+    interface ITEEFetchPrekeyBundleRequest extends proto.TEEFetchPrekeyBundleRequest.$Properties {
+    }
+
+    /** Represents a TEEFetchPrekeyBundleRequest. */
+    class TEEFetchPrekeyBundleRequest {
+
+        /**
+         * Constructs a new TEEFetchPrekeyBundleRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEFetchPrekeyBundleRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEFetchPrekeyBundleRequest identityToken. */
+        identityToken?: (proto.IdentityToken.$Properties|null);
+
+        /** TEEFetchPrekeyBundleRequest identifier. */
+        identifier?: (string|null);
+
+        /**
+         * Creates a new TEEFetchPrekeyBundleRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEFetchPrekeyBundleRequest instance
+         */
+        static create(properties: proto.TEEFetchPrekeyBundleRequest.$Shape): proto.TEEFetchPrekeyBundleRequest & proto.TEEFetchPrekeyBundleRequest.$Shape;
+        static create(properties?: proto.TEEFetchPrekeyBundleRequest.$Properties): proto.TEEFetchPrekeyBundleRequest;
+
+        /**
+         * Encodes the specified TEEFetchPrekeyBundleRequest message. Does not implicitly {@link proto.TEEFetchPrekeyBundleRequest.verify|verify} messages.
+         * @param message TEEFetchPrekeyBundleRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEFetchPrekeyBundleRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEFetchPrekeyBundleRequest message, length delimited. Does not implicitly {@link proto.TEEFetchPrekeyBundleRequest.verify|verify} messages.
+         * @param message TEEFetchPrekeyBundleRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEFetchPrekeyBundleRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEFetchPrekeyBundleRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEFetchPrekeyBundleRequest & proto.TEEFetchPrekeyBundleRequest.$Shape} TEEFetchPrekeyBundleRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEFetchPrekeyBundleRequest & proto.TEEFetchPrekeyBundleRequest.$Shape;
+
+        /**
+         * Decodes a TEEFetchPrekeyBundleRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEFetchPrekeyBundleRequest & proto.TEEFetchPrekeyBundleRequest.$Shape} TEEFetchPrekeyBundleRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEFetchPrekeyBundleRequest & proto.TEEFetchPrekeyBundleRequest.$Shape;
+
+        /**
+         * Verifies a TEEFetchPrekeyBundleRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEFetchPrekeyBundleRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEFetchPrekeyBundleRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEFetchPrekeyBundleRequest;
+
+        /**
+         * Creates a plain object from a TEEFetchPrekeyBundleRequest message. Also converts values to other types if specified.
+         * @param message TEEFetchPrekeyBundleRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEFetchPrekeyBundleRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEFetchPrekeyBundleRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEFetchPrekeyBundleRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEFetchPrekeyBundleRequest {
+
+        /** Properties of a TEEFetchPrekeyBundleRequest. */
+        interface $Properties {
+
+            /** TEEFetchPrekeyBundleRequest identityToken */
+            identityToken?: (proto.IdentityToken.$Properties|null);
+
+            /** TEEFetchPrekeyBundleRequest identifier */
+            identifier?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEFetchPrekeyBundleRequest. */
+        type $Shape = proto.TEEFetchPrekeyBundleRequest.$Properties;
+    }
+
+    /**
+     * Properties of a TEEFetchPrekeyBundleResponse.
+     * @deprecated Use proto.TEEFetchPrekeyBundleResponse.$Properties instead.
+     */
+    interface ITEEFetchPrekeyBundleResponse extends proto.TEEFetchPrekeyBundleResponse.$Properties {
+    }
+
+    /** Represents a TEEFetchPrekeyBundleResponse. */
+    class TEEFetchPrekeyBundleResponse {
+
+        /**
+         * Constructs a new TEEFetchPrekeyBundleResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEFetchPrekeyBundleResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEFetchPrekeyBundleResponse identityKey. */
+        identityKey?: (Uint8Array|null);
+
+        /** TEEFetchPrekeyBundleResponse signedPrekeyPublic. */
+        signedPrekeyPublic?: (Uint8Array|null);
+
+        /** TEEFetchPrekeyBundleResponse signedPrekeySignature. */
+        signedPrekeySignature?: (Uint8Array|null);
+
+        /** TEEFetchPrekeyBundleResponse signedPrekeyId. */
+        signedPrekeyId?: (number|null);
+
+        /** TEEFetchPrekeyBundleResponse registrationId. */
+        registrationId?: (number|null);
+
+        /** TEEFetchPrekeyBundleResponse deviceId. */
+        deviceId?: (number|null);
+
+        /** TEEFetchPrekeyBundleResponse identifier. */
+        identifier?: (string|null);
+
+        /** TEEFetchPrekeyBundleResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /**
+         * Creates a new TEEFetchPrekeyBundleResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEFetchPrekeyBundleResponse instance
+         */
+        static create(properties: proto.TEEFetchPrekeyBundleResponse.$Shape): proto.TEEFetchPrekeyBundleResponse & proto.TEEFetchPrekeyBundleResponse.$Shape;
+        static create(properties?: proto.TEEFetchPrekeyBundleResponse.$Properties): proto.TEEFetchPrekeyBundleResponse;
+
+        /**
+         * Encodes the specified TEEFetchPrekeyBundleResponse message. Does not implicitly {@link proto.TEEFetchPrekeyBundleResponse.verify|verify} messages.
+         * @param message TEEFetchPrekeyBundleResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEFetchPrekeyBundleResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEFetchPrekeyBundleResponse message, length delimited. Does not implicitly {@link proto.TEEFetchPrekeyBundleResponse.verify|verify} messages.
+         * @param message TEEFetchPrekeyBundleResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEFetchPrekeyBundleResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEFetchPrekeyBundleResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEFetchPrekeyBundleResponse & proto.TEEFetchPrekeyBundleResponse.$Shape} TEEFetchPrekeyBundleResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEFetchPrekeyBundleResponse & proto.TEEFetchPrekeyBundleResponse.$Shape;
+
+        /**
+         * Decodes a TEEFetchPrekeyBundleResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEFetchPrekeyBundleResponse & proto.TEEFetchPrekeyBundleResponse.$Shape} TEEFetchPrekeyBundleResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEFetchPrekeyBundleResponse & proto.TEEFetchPrekeyBundleResponse.$Shape;
+
+        /**
+         * Verifies a TEEFetchPrekeyBundleResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEFetchPrekeyBundleResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEFetchPrekeyBundleResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEFetchPrekeyBundleResponse;
+
+        /**
+         * Creates a plain object from a TEEFetchPrekeyBundleResponse message. Also converts values to other types if specified.
+         * @param message TEEFetchPrekeyBundleResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEFetchPrekeyBundleResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEFetchPrekeyBundleResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEFetchPrekeyBundleResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEFetchPrekeyBundleResponse {
+
+        /** Properties of a TEEFetchPrekeyBundleResponse. */
+        interface $Properties {
+
+            /** TEEFetchPrekeyBundleResponse identityKey */
+            identityKey?: (Uint8Array|null);
+
+            /** TEEFetchPrekeyBundleResponse signedPrekeyPublic */
+            signedPrekeyPublic?: (Uint8Array|null);
+
+            /** TEEFetchPrekeyBundleResponse signedPrekeySignature */
+            signedPrekeySignature?: (Uint8Array|null);
+
+            /** TEEFetchPrekeyBundleResponse signedPrekeyId */
+            signedPrekeyId?: (number|null);
+
+            /** TEEFetchPrekeyBundleResponse registrationId */
+            registrationId?: (number|null);
+
+            /** TEEFetchPrekeyBundleResponse deviceId */
+            deviceId?: (number|null);
+
+            /** TEEFetchPrekeyBundleResponse identifier */
+            identifier?: (string|null);
+
+            /** TEEFetchPrekeyBundleResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEFetchPrekeyBundleResponse. */
+        type $Shape = proto.TEEFetchPrekeyBundleResponse.$Properties;
+    }
+
+    /**
+     * Properties of a TEELabyrinthContext.
+     * @deprecated Use proto.TEELabyrinthContext.$Properties instead.
+     */
+    interface ITEELabyrinthContext extends proto.TEELabyrinthContext.$Properties {
+    }
+
+    /** Represents a TEELabyrinthContext. */
+    class TEELabyrinthContext {
+
+        /**
+         * Constructs a new TEELabyrinthContext.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEELabyrinthContext.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEELabyrinthContext labyrinthReadBundle. */
+        labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
+
+        /** TEELabyrinthContext labyrinthDeletedMessageIds. */
+        labyrinthDeletedMessageIds: string[];
+
+        /**
+         * Creates a new TEELabyrinthContext instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEELabyrinthContext instance
+         */
+        static create(properties: proto.TEELabyrinthContext.$Shape): proto.TEELabyrinthContext & proto.TEELabyrinthContext.$Shape;
+        static create(properties?: proto.TEELabyrinthContext.$Properties): proto.TEELabyrinthContext;
+
+        /**
+         * Encodes the specified TEELabyrinthContext message. Does not implicitly {@link proto.TEELabyrinthContext.verify|verify} messages.
+         * @param message TEELabyrinthContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEELabyrinthContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEELabyrinthContext message, length delimited. Does not implicitly {@link proto.TEELabyrinthContext.verify|verify} messages.
+         * @param message TEELabyrinthContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEELabyrinthContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEELabyrinthContext message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEELabyrinthContext & proto.TEELabyrinthContext.$Shape} TEELabyrinthContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEELabyrinthContext & proto.TEELabyrinthContext.$Shape;
+
+        /**
+         * Decodes a TEELabyrinthContext message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEELabyrinthContext & proto.TEELabyrinthContext.$Shape} TEELabyrinthContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEELabyrinthContext & proto.TEELabyrinthContext.$Shape;
+
+        /**
+         * Verifies a TEELabyrinthContext message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEELabyrinthContext message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEELabyrinthContext
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEELabyrinthContext;
+
+        /**
+         * Creates a plain object from a TEELabyrinthContext message. Also converts values to other types if specified.
+         * @param message TEELabyrinthContext
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEELabyrinthContext, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEELabyrinthContext to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEELabyrinthContext
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEELabyrinthContext {
+
+        /** Properties of a TEELabyrinthContext. */
+        interface $Properties {
+
+            /** TEELabyrinthContext labyrinthReadBundle */
+            labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
+
+            /** TEELabyrinthContext labyrinthDeletedMessageIds */
+            labyrinthDeletedMessageIds?: (string[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEELabyrinthContext. */
+        type $Shape = proto.TEELabyrinthContext.$Properties;
+    }
+
+    /**
+     * Properties of a TEELabyrinthReadBundle.
+     * @deprecated Use proto.TEELabyrinthReadBundle.$Properties instead.
+     */
+    interface ITEELabyrinthReadBundle extends proto.TEELabyrinthReadBundle.$Properties {
+    }
+
+    /** Represents a TEELabyrinthReadBundle. */
+    class TEELabyrinthReadBundle {
+
+        /**
+         * Constructs a new TEELabyrinthReadBundle.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEELabyrinthReadBundle.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEELabyrinthReadBundle graphqlAccessToken. */
+        graphqlAccessToken?: (Uint8Array|null);
+
+        /** TEELabyrinthReadBundle threadKeys. */
+        threadKeys: proto.TEELabyrinthThreadKeys.$Properties[];
+
+        /** TEELabyrinthReadBundle backupDeviceId. */
+        backupDeviceId?: (number|Long|null);
+
+        /** TEELabyrinthReadBundle epochs. */
+        epochs: proto.EpochRoot.$Properties[];
+
+        /** TEELabyrinthReadBundle orfClientKey. */
+        orfClientKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new TEELabyrinthReadBundle instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEELabyrinthReadBundle instance
+         */
+        static create(properties: proto.TEELabyrinthReadBundle.$Shape): proto.TEELabyrinthReadBundle & proto.TEELabyrinthReadBundle.$Shape;
+        static create(properties?: proto.TEELabyrinthReadBundle.$Properties): proto.TEELabyrinthReadBundle;
+
+        /**
+         * Encodes the specified TEELabyrinthReadBundle message. Does not implicitly {@link proto.TEELabyrinthReadBundle.verify|verify} messages.
+         * @param message TEELabyrinthReadBundle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEELabyrinthReadBundle.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEELabyrinthReadBundle message, length delimited. Does not implicitly {@link proto.TEELabyrinthReadBundle.verify|verify} messages.
+         * @param message TEELabyrinthReadBundle message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEELabyrinthReadBundle.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEELabyrinthReadBundle message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEELabyrinthReadBundle & proto.TEELabyrinthReadBundle.$Shape} TEELabyrinthReadBundle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEELabyrinthReadBundle & proto.TEELabyrinthReadBundle.$Shape;
+
+        /**
+         * Decodes a TEELabyrinthReadBundle message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEELabyrinthReadBundle & proto.TEELabyrinthReadBundle.$Shape} TEELabyrinthReadBundle
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEELabyrinthReadBundle & proto.TEELabyrinthReadBundle.$Shape;
+
+        /**
+         * Verifies a TEELabyrinthReadBundle message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEELabyrinthReadBundle message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEELabyrinthReadBundle
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEELabyrinthReadBundle;
+
+        /**
+         * Creates a plain object from a TEELabyrinthReadBundle message. Also converts values to other types if specified.
+         * @param message TEELabyrinthReadBundle
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEELabyrinthReadBundle, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEELabyrinthReadBundle to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEELabyrinthReadBundle
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEELabyrinthReadBundle {
+
+        /** Properties of a TEELabyrinthReadBundle. */
+        interface $Properties {
+
+            /** TEELabyrinthReadBundle graphqlAccessToken */
+            graphqlAccessToken?: (Uint8Array|null);
+
+            /** TEELabyrinthReadBundle threadKeys */
+            threadKeys?: (proto.TEELabyrinthThreadKeys.$Properties[]|null);
+
+            /** TEELabyrinthReadBundle backupDeviceId */
+            backupDeviceId?: (number|Long|null);
+
+            /** TEELabyrinthReadBundle epochs */
+            epochs?: (proto.EpochRoot.$Properties[]|null);
+
+            /** TEELabyrinthReadBundle orfClientKey */
+            orfClientKey?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEELabyrinthReadBundle. */
+        type $Shape = proto.TEELabyrinthReadBundle.$Properties;
+    }
+
+    /**
+     * Properties of a TEELabyrinthThreadKeys.
+     * @deprecated Use proto.TEELabyrinthThreadKeys.$Properties instead.
+     */
+    interface ITEELabyrinthThreadKeys extends proto.TEELabyrinthThreadKeys.$Properties {
+    }
+
+    /** Represents a TEELabyrinthThreadKeys. */
+    class TEELabyrinthThreadKeys {
+
+        /**
+         * Constructs a new TEELabyrinthThreadKeys.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEELabyrinthThreadKeys.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEELabyrinthThreadKeys chatJid. */
+        chatJid?: (string|null);
+
+        /** TEELabyrinthThreadKeys orfThreadId. */
+        orfThreadId?: (Uint8Array|null);
+
+        /** TEELabyrinthThreadKeys messageKeys. */
+        messageKeys: { [k: string]: Uint8Array };
+
+        /** TEELabyrinthThreadKeys threadKey. */
+        threadKey?: (string|null);
+
+        /**
+         * Creates a new TEELabyrinthThreadKeys instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEELabyrinthThreadKeys instance
+         */
+        static create(properties: proto.TEELabyrinthThreadKeys.$Shape): proto.TEELabyrinthThreadKeys & proto.TEELabyrinthThreadKeys.$Shape;
+        static create(properties?: proto.TEELabyrinthThreadKeys.$Properties): proto.TEELabyrinthThreadKeys;
+
+        /**
+         * Encodes the specified TEELabyrinthThreadKeys message. Does not implicitly {@link proto.TEELabyrinthThreadKeys.verify|verify} messages.
+         * @param message TEELabyrinthThreadKeys message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEELabyrinthThreadKeys.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEELabyrinthThreadKeys message, length delimited. Does not implicitly {@link proto.TEELabyrinthThreadKeys.verify|verify} messages.
+         * @param message TEELabyrinthThreadKeys message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEELabyrinthThreadKeys.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEELabyrinthThreadKeys message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEELabyrinthThreadKeys & proto.TEELabyrinthThreadKeys.$Shape} TEELabyrinthThreadKeys
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEELabyrinthThreadKeys & proto.TEELabyrinthThreadKeys.$Shape;
+
+        /**
+         * Decodes a TEELabyrinthThreadKeys message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEELabyrinthThreadKeys & proto.TEELabyrinthThreadKeys.$Shape} TEELabyrinthThreadKeys
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEELabyrinthThreadKeys & proto.TEELabyrinthThreadKeys.$Shape;
+
+        /**
+         * Verifies a TEELabyrinthThreadKeys message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEELabyrinthThreadKeys message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEELabyrinthThreadKeys
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEELabyrinthThreadKeys;
+
+        /**
+         * Creates a plain object from a TEELabyrinthThreadKeys message. Also converts values to other types if specified.
+         * @param message TEELabyrinthThreadKeys
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEELabyrinthThreadKeys, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEELabyrinthThreadKeys to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEELabyrinthThreadKeys
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEELabyrinthThreadKeys {
+
+        /** Properties of a TEELabyrinthThreadKeys. */
+        interface $Properties {
+
+            /** TEELabyrinthThreadKeys chatJid */
+            chatJid?: (string|null);
+
+            /** TEELabyrinthThreadKeys orfThreadId */
+            orfThreadId?: (Uint8Array|null);
+
+            /** TEELabyrinthThreadKeys messageKeys */
+            messageKeys?: ({ [k: string]: Uint8Array }|null);
+
+            /** TEELabyrinthThreadKeys threadKey */
+            threadKey?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEELabyrinthThreadKeys. */
+        type $Shape = proto.TEELabyrinthThreadKeys.$Properties;
+    }
+
+    /**
+     * Properties of a TEEMediaInfo.
+     * @deprecated Use proto.TEEMediaInfo.$Properties instead.
+     */
+    interface ITEEMediaInfo extends proto.TEEMediaInfo.$Properties {
+    }
+
+    /** Represents a TEEMediaInfo. */
+    class TEEMediaInfo {
+
+        /**
+         * Constructs a new TEEMediaInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEMediaInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEMediaInfo mimetype. */
+        mimetype?: (string|null);
+
+        /** TEEMediaInfo data. */
+        data?: (Uint8Array|null);
+
+        /** TEEMediaInfo mediaDigest. */
+        mediaDigest?: (Uint8Array|null);
+
+        /** TEEMediaInfo fileSha256. */
+        fileSha256?: (Uint8Array|null);
+
+        /** TEEMediaInfo directPath. */
+        directPath?: (string|null);
+
+        /** TEEMediaInfo fileName. */
+        fileName?: (string|null);
+
+        /**
+         * Creates a new TEEMediaInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEMediaInfo instance
+         */
+        static create(properties: proto.TEEMediaInfo.$Shape): proto.TEEMediaInfo & proto.TEEMediaInfo.$Shape;
+        static create(properties?: proto.TEEMediaInfo.$Properties): proto.TEEMediaInfo;
+
+        /**
+         * Encodes the specified TEEMediaInfo message. Does not implicitly {@link proto.TEEMediaInfo.verify|verify} messages.
+         * @param message TEEMediaInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEMediaInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEMediaInfo message, length delimited. Does not implicitly {@link proto.TEEMediaInfo.verify|verify} messages.
+         * @param message TEEMediaInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEMediaInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEMediaInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEMediaInfo & proto.TEEMediaInfo.$Shape} TEEMediaInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEMediaInfo & proto.TEEMediaInfo.$Shape;
+
+        /**
+         * Decodes a TEEMediaInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEMediaInfo & proto.TEEMediaInfo.$Shape} TEEMediaInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEMediaInfo & proto.TEEMediaInfo.$Shape;
+
+        /**
+         * Verifies a TEEMediaInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEMediaInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEMediaInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEMediaInfo;
+
+        /**
+         * Creates a plain object from a TEEMediaInfo message. Also converts values to other types if specified.
+         * @param message TEEMediaInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEMediaInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEMediaInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEMediaInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEMediaInfo {
+
+        /** Properties of a TEEMediaInfo. */
+        interface $Properties {
+
+            /** TEEMediaInfo mimetype */
+            mimetype?: (string|null);
+
+            /** TEEMediaInfo data */
+            data?: (Uint8Array|null);
+
+            /** TEEMediaInfo mediaDigest */
+            mediaDigest?: (Uint8Array|null);
+
+            /** TEEMediaInfo fileSha256 */
+            fileSha256?: (Uint8Array|null);
+
+            /** TEEMediaInfo directPath */
+            directPath?: (string|null);
+
+            /** TEEMediaInfo fileName */
+            fileName?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEMediaInfo. */
+        type $Shape = proto.TEEMediaInfo.$Properties;
+    }
+
+    /**
+     * Properties of a TEEMessage.
+     * @deprecated Use proto.TEEMessage.$Properties instead.
+     */
+    interface ITEEMessage extends proto.TEEMessage.$Properties {
+    }
+
+    /** Represents a TEEMessage. */
+    class TEEMessage {
+
+        /**
+         * Constructs a new TEEMessage.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEMessage.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEMessage type. */
+        type?: (proto.TEEMessage.TEEMessageType|null);
+
+        /** TEEMessage text. */
+        text?: (string|null);
+
+        /** TEEMessage senderName. */
+        senderName?: (string|null);
+
+        /** TEEMessage timestampSeconds. */
+        timestampSeconds?: (number|Long|null);
+
+        /** TEEMessage timezoneOffsetHour. */
+        timezoneOffsetHour?: (number|null);
+
+        /** TEEMessage distances. */
+        distances: number[];
+
+        /** TEEMessage messageId. */
+        messageId?: (string|null);
+
+        /** TEEMessage expandedFromMessageIds. */
+        expandedFromMessageIds: string[];
+
+        /** TEEMessage role. */
+        role?: (proto.ChatRole|null);
+
+        /** TEEMessage messageAddOns. */
+        messageAddOns: proto.TEEMessageAddon.$Properties[];
+
+        /** TEEMessage senderJid. */
+        senderJid?: (string|null);
+
+        /** TEEMessage quotedMessageId. */
+        quotedMessageId?: (string|null);
+
+        /** TEEMessage isUnreadMessage. */
+        isUnreadMessage?: (boolean|null);
+
+        /** TEEMessage mediaInfo. */
+        mediaInfo: proto.TEEEncryptedMediaInfo.$Properties[];
+
+        /** TEEMessage teeMediaInfo. */
+        teeMediaInfo: proto.TEEMediaInfo.$Properties[];
+
+        /** TEEMessage toolCallInfo. */
+        toolCallInfo: proto.TEEToolCallInfo.$Properties[];
+
+        /** TEEMessage e2EMessage. */
+        e2EMessage?: (Uint8Array|null);
+
+        /** TEEMessage retrievalRank. */
+        retrievalRank?: (number|null);
+
+        /**
+         * Creates a new TEEMessage instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEMessage instance
+         */
+        static create(properties: proto.TEEMessage.$Shape): proto.TEEMessage & proto.TEEMessage.$Shape;
+        static create(properties?: proto.TEEMessage.$Properties): proto.TEEMessage;
+
+        /**
+         * Encodes the specified TEEMessage message. Does not implicitly {@link proto.TEEMessage.verify|verify} messages.
+         * @param message TEEMessage message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEMessage.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEMessage message, length delimited. Does not implicitly {@link proto.TEEMessage.verify|verify} messages.
+         * @param message TEEMessage message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEMessage.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEMessage message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEMessage & proto.TEEMessage.$Shape} TEEMessage
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEMessage & proto.TEEMessage.$Shape;
+
+        /**
+         * Decodes a TEEMessage message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEMessage & proto.TEEMessage.$Shape} TEEMessage
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEMessage & proto.TEEMessage.$Shape;
+
+        /**
+         * Verifies a TEEMessage message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEMessage message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEMessage
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEMessage;
+
+        /**
+         * Creates a plain object from a TEEMessage message. Also converts values to other types if specified.
+         * @param message TEEMessage
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEMessage to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEMessage
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEMessage {
+
+        /** Properties of a TEEMessage. */
+        interface $Properties {
+
+            /** TEEMessage type */
+            type?: (proto.TEEMessage.TEEMessageType|null);
+
+            /** TEEMessage text */
+            text?: (string|null);
+
+            /** TEEMessage senderName */
+            senderName?: (string|null);
+
+            /** TEEMessage timestampSeconds */
+            timestampSeconds?: (number|Long|null);
+
+            /** TEEMessage timezoneOffsetHour */
+            timezoneOffsetHour?: (number|null);
+
+            /** TEEMessage distances */
+            distances?: (number[]|null);
+
+            /** TEEMessage messageId */
+            messageId?: (string|null);
+
+            /** TEEMessage expandedFromMessageIds */
+            expandedFromMessageIds?: (string[]|null);
+
+            /** TEEMessage role */
+            role?: (proto.ChatRole|null);
+
+            /** TEEMessage messageAddOns */
+            messageAddOns?: (proto.TEEMessageAddon.$Properties[]|null);
+
+            /** TEEMessage senderJid */
+            senderJid?: (string|null);
+
+            /** TEEMessage quotedMessageId */
+            quotedMessageId?: (string|null);
+
+            /** TEEMessage isUnreadMessage */
+            isUnreadMessage?: (boolean|null);
+
+            /** TEEMessage mediaInfo */
+            mediaInfo?: (proto.TEEEncryptedMediaInfo.$Properties[]|null);
+
+            /** TEEMessage teeMediaInfo */
+            teeMediaInfo?: (proto.TEEMediaInfo.$Properties[]|null);
+
+            /** TEEMessage toolCallInfo */
+            toolCallInfo?: (proto.TEEToolCallInfo.$Properties[]|null);
+
+            /** TEEMessage e2EMessage */
+            e2EMessage?: (Uint8Array|null);
+
+            /** TEEMessage retrievalRank */
+            retrievalRank?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEMessage. */
+        type $Shape = {
+          type?: proto.TEEMessage.TEEMessageType|null;
+          text?: string|null;
+          senderName?: string|null;
+          timestampSeconds?: number|Long|null;
+          timezoneOffsetHour?: number|null;
+          distances?: number[]|null;
+          messageId?: string|null;
+          expandedFromMessageIds?: string[]|null;
+          role?: proto.ChatRole|null;
+          messageAddOns?: proto.TEEMessageAddon.$Shape[]|null;
+          senderJid?: string|null;
+          quotedMessageId?: string|null;
+          isUnreadMessage?: boolean|null;
+          mediaInfo?: proto.TEEEncryptedMediaInfo.$Shape[]|null;
+          teeMediaInfo?: proto.TEEMediaInfo.$Shape[]|null;
+          toolCallInfo?: proto.TEEToolCallInfo.$Shape[]|null;
+          e2EMessage?: Uint8Array|null;
+          retrievalRank?: number|null;
+          $unknowns?: Uint8Array[];
+        };
+
+        /** TEEMessageType enum. */
+        enum TEEMessageType {
+
+            /** DEFAULT value */
+            DEFAULT = 0,
+
+            /** TEXT value */
+            TEXT = 1,
+
+            /** IMAGE value */
+            IMAGE = 2,
+
+            /** VIDEO value */
+            VIDEO = 3,
+
+            /** AUDIO value */
+            AUDIO = 4,
+
+            /** CONTACT value */
+            CONTACT = 5,
+
+            /** LOCATION value */
+            LOCATION = 6,
+
+            /** LINK value */
+            LINK = 7,
+
+            /** DOCUMENT value */
+            DOCUMENT = 8,
+
+            /** GIF value */
+            GIF = 9,
+
+            /** STICKER value */
+            STICKER = 10,
+
+            /** PAYMENT_REQUEST value */
+            PAYMENT_REQUEST = 11,
+
+            /** POLL value */
+            POLL = 12,
+
+            /** EVENT value */
+            EVENT = 13,
+
+            /** MEDIA_ALBUM value */
+            MEDIA_ALBUM = 14,
+
+            /** PRODUCT value */
+            PRODUCT = 15,
+
+            /** PTT value */
+            PTT = 16,
+
+            /** REQUEST_WELCOME_MESSAGE value */
+            REQUEST_WELCOME_MESSAGE = 17,
+
+            /** REACTION value */
+            REACTION = 18,
+
+            /** KG_BUILD value */
+            KG_BUILD = 19
+        }
+    }
+
+    /**
+     * Properties of a TEEMessageAddon.
+     * @deprecated Use proto.TEEMessageAddon.$Properties instead.
+     */
+    interface ITEEMessageAddon extends proto.TEEMessageAddon.$Properties {
+    }
+
+    /** Represents a TEEMessageAddon. */
+    class TEEMessageAddon {
+
+        /**
+         * Constructs a new TEEMessageAddon.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEMessageAddon.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEMessageAddon targetMessageId. */
+        targetMessageId?: (string|null);
+
+        /** TEEMessageAddon timestampMs. */
+        timestampMs?: (number|Long|null);
+
+        /** TEEMessageAddon senderName. */
+        senderName?: (string|null);
+
+        /** TEEMessageAddon reaction. */
+        reaction?: (proto.TeeChatReaction.$Properties|null);
+
+        /** TEEMessageAddon addon. */
+        addon?: "reaction";
+
+        /**
+         * Creates a new TEEMessageAddon instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEMessageAddon instance
+         */
+        static create(properties: proto.TEEMessageAddon.$Shape): proto.TEEMessageAddon & proto.TEEMessageAddon.$Shape;
+        static create(properties?: proto.TEEMessageAddon.$Properties): proto.TEEMessageAddon;
+
+        /**
+         * Encodes the specified TEEMessageAddon message. Does not implicitly {@link proto.TEEMessageAddon.verify|verify} messages.
+         * @param message TEEMessageAddon message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEMessageAddon.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEMessageAddon message, length delimited. Does not implicitly {@link proto.TEEMessageAddon.verify|verify} messages.
+         * @param message TEEMessageAddon message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEMessageAddon.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEMessageAddon message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEMessageAddon & proto.TEEMessageAddon.$Shape} TEEMessageAddon
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEMessageAddon & proto.TEEMessageAddon.$Shape;
+
+        /**
+         * Decodes a TEEMessageAddon message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEMessageAddon & proto.TEEMessageAddon.$Shape} TEEMessageAddon
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEMessageAddon & proto.TEEMessageAddon.$Shape;
+
+        /**
+         * Verifies a TEEMessageAddon message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEMessageAddon message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEMessageAddon
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEMessageAddon;
+
+        /**
+         * Creates a plain object from a TEEMessageAddon message. Also converts values to other types if specified.
+         * @param message TEEMessageAddon
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEMessageAddon, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEMessageAddon to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEMessageAddon
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEMessageAddon {
+
+        /** Properties of a TEEMessageAddon. */
+        interface $Properties {
+
+            /** TEEMessageAddon targetMessageId */
+            targetMessageId?: (string|null);
+
+            /** TEEMessageAddon timestampMs */
+            timestampMs?: (number|Long|null);
+
+            /** TEEMessageAddon senderName */
+            senderName?: (string|null);
+
+            /** TEEMessageAddon reaction */
+            reaction?: (proto.TeeChatReaction.$Properties|null);
+
+            /** TEEMessageAddon addon */
+            addon?: "reaction";
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TEEMessageAddon. */
+        type $Shape = {
+          targetMessageId?: string|null;
+          timestampMs?: number|Long|null;
+          senderName?: string|null;
+          reaction?: proto.TeeChatReaction.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ addon?: undefined; reaction?: null }|{ addon?: "reaction"; reaction: proto.TeeChatReaction.$Shape })
+        );
+    }
+
+    /**
+     * Properties of a TEEModelConfig.
+     * @deprecated Use proto.TEEModelConfig.$Properties instead.
+     */
+    interface ITEEModelConfig extends proto.TEEModelConfig.$Properties {
+    }
+
+    /** Represents a TEEModelConfig. */
+    class TEEModelConfig {
+
+        /**
+         * Constructs a new TEEModelConfig.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEModelConfig.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEModelConfig promptId. */
+        promptId?: (number|Long|null);
+
+        /** TEEModelConfig modelId. */
+        modelId?: (number|Long|null);
+
+        /**
+         * Creates a new TEEModelConfig instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEModelConfig instance
+         */
+        static create(properties: proto.TEEModelConfig.$Shape): proto.TEEModelConfig & proto.TEEModelConfig.$Shape;
+        static create(properties?: proto.TEEModelConfig.$Properties): proto.TEEModelConfig;
+
+        /**
+         * Encodes the specified TEEModelConfig message. Does not implicitly {@link proto.TEEModelConfig.verify|verify} messages.
+         * @param message TEEModelConfig message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEModelConfig.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEModelConfig message, length delimited. Does not implicitly {@link proto.TEEModelConfig.verify|verify} messages.
+         * @param message TEEModelConfig message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEModelConfig.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEModelConfig message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEModelConfig & proto.TEEModelConfig.$Shape} TEEModelConfig
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEModelConfig & proto.TEEModelConfig.$Shape;
+
+        /**
+         * Decodes a TEEModelConfig message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEModelConfig & proto.TEEModelConfig.$Shape} TEEModelConfig
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEModelConfig & proto.TEEModelConfig.$Shape;
+
+        /**
+         * Verifies a TEEModelConfig message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEModelConfig message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEModelConfig
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEModelConfig;
+
+        /**
+         * Creates a plain object from a TEEModelConfig message. Also converts values to other types if specified.
+         * @param message TEEModelConfig
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEModelConfig, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEModelConfig to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEModelConfig
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEModelConfig {
+
+        /** Properties of a TEEModelConfig. */
+        interface $Properties {
+
+            /** TEEModelConfig promptId */
+            promptId?: (number|Long|null);
+
+            /** TEEModelConfig modelId */
+            modelId?: (number|Long|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEModelConfig. */
+        type $Shape = proto.TEEModelConfig.$Properties;
+    }
+
+    /**
+     * Properties of a TEEPrefixCacheContext.
+     * @deprecated Use proto.TEEPrefixCacheContext.$Properties instead.
+     */
+    interface ITEEPrefixCacheContext extends proto.TEEPrefixCacheContext.$Properties {
+    }
+
+    /** Represents a TEEPrefixCacheContext. */
+    class TEEPrefixCacheContext {
+
+        /**
+         * Constructs a new TEEPrefixCacheContext.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEPrefixCacheContext.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEPrefixCacheContext cacheSalt. */
+        cacheSalt?: (Uint8Array|null);
+
+        /** TEEPrefixCacheContext routingKey. */
+        routingKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new TEEPrefixCacheContext instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEPrefixCacheContext instance
+         */
+        static create(properties: proto.TEEPrefixCacheContext.$Shape): proto.TEEPrefixCacheContext & proto.TEEPrefixCacheContext.$Shape;
+        static create(properties?: proto.TEEPrefixCacheContext.$Properties): proto.TEEPrefixCacheContext;
+
+        /**
+         * Encodes the specified TEEPrefixCacheContext message. Does not implicitly {@link proto.TEEPrefixCacheContext.verify|verify} messages.
+         * @param message TEEPrefixCacheContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEPrefixCacheContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEPrefixCacheContext message, length delimited. Does not implicitly {@link proto.TEEPrefixCacheContext.verify|verify} messages.
+         * @param message TEEPrefixCacheContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEPrefixCacheContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEPrefixCacheContext message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEPrefixCacheContext & proto.TEEPrefixCacheContext.$Shape} TEEPrefixCacheContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEPrefixCacheContext & proto.TEEPrefixCacheContext.$Shape;
+
+        /**
+         * Decodes a TEEPrefixCacheContext message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEPrefixCacheContext & proto.TEEPrefixCacheContext.$Shape} TEEPrefixCacheContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEPrefixCacheContext & proto.TEEPrefixCacheContext.$Shape;
+
+        /**
+         * Verifies a TEEPrefixCacheContext message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEPrefixCacheContext message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEPrefixCacheContext
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEPrefixCacheContext;
+
+        /**
+         * Creates a plain object from a TEEPrefixCacheContext message. Also converts values to other types if specified.
+         * @param message TEEPrefixCacheContext
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEPrefixCacheContext, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEPrefixCacheContext to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEPrefixCacheContext
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEPrefixCacheContext {
+
+        /** Properties of a TEEPrefixCacheContext. */
+        interface $Properties {
+
+            /** TEEPrefixCacheContext cacheSalt */
+            cacheSalt?: (Uint8Array|null);
+
+            /** TEEPrefixCacheContext routingKey */
+            routingKey?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEPrefixCacheContext. */
+        type $Shape = proto.TEEPrefixCacheContext.$Properties;
+    }
+
+    /**
+     * Properties of a TEERequest.
+     * @deprecated Use proto.TEERequest.$Properties instead.
+     */
+    interface ITEERequest extends proto.TEERequest.$Properties {
+    }
+
+    /** Represents a TEERequest. */
+    class TEERequest {
+
+        /**
+         * Constructs a new TEERequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEERequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEERequest commonMetadata. */
+        commonMetadata?: (proto.TEERequestMetadata.$Properties|null);
+
+        /** TEERequest summaryRequest. */
+        summaryRequest?: (proto.SummaryRequest.$Properties|null);
+
+        /** TEERequest chatRequest. */
+        chatRequest?: (proto.AIAgentsChatRequest.$Properties|null);
+
+        /** TEERequest wwaiRequest. */
+        wwaiRequest?: (proto.WriteWithAIRequest.$Properties|null);
+
+        /** TEERequest testRequest. */
+        testRequest?: (proto.TestRequest.$Properties|null);
+
+        /** TEERequest voiceSessionRequest. */
+        voiceSessionRequest?: (proto.VoiceSessionRequest.$Properties|null);
+
+        /** TEERequest actionSuggestionsRequest. */
+        actionSuggestionsRequest?: (proto.ActionSuggestionsRequest.$Properties|null);
+
+        /** TEERequest checkIntegrityRequest. */
+        checkIntegrityRequest?: (proto.CheckIntegrityRequest.$Properties|null);
+
+        /** TEERequest teeLabRequest. */
+        teeLabRequest?: (proto.TeeLabRequest.$Properties|null);
+
+        /** TEERequest teeChatRequest. */
+        teeChatRequest?: (proto.TeeChatRequest.$Properties|null);
+
+        /** TEERequest suggestedPromptsRequest. */
+        suggestedPromptsRequest?: (proto.AISuggestedPromptsRequest.$Properties|null);
+
+        /** TEERequest groupParticipationRequest. */
+        groupParticipationRequest?: (proto.GroupParticipationRequest.$Properties|null);
+
+        /** TEERequest groupParticipationInferenceRequest. */
+        groupParticipationInferenceRequest?: (proto.GroupParticipationInferenceRequest.$Properties|null);
+
+        /** TEERequest aletheiaRequest. */
+        aletheiaRequest?: (proto.AletheiaRequest.$Properties|null);
+
+        /** TEERequest chatParticipationRequest. */
+        chatParticipationRequest?: (proto.ChatParticipationRequest.$Properties|null);
+
+        /** TEERequest attributionSummaryRequest. */
+        attributionSummaryRequest?: (proto.SummaryRequest.$Properties|null);
+
+        /** TEERequest gaiaRequest. */
+        gaiaRequest?: (proto.GaiaRequest.$Properties|null);
+
+        /** TEERequest userDataAccessProvisioningRequest. */
+        userDataAccessProvisioningRequest?: (proto.UserDataAccessProvisioningRequest.$Properties|null);
+
+        /** TEERequest metadataSnapshotRequest. */
+        metadataSnapshotRequest?: (proto.MetadataSnapshotRequest.$Properties|null);
+
+        /** TEERequest request. */
+        request?: ("summaryRequest"|"chatRequest"|"wwaiRequest"|"testRequest"|"voiceSessionRequest"|"actionSuggestionsRequest"|"checkIntegrityRequest"|"teeLabRequest"|"teeChatRequest"|"suggestedPromptsRequest"|"groupParticipationRequest"|"groupParticipationInferenceRequest"|"aletheiaRequest"|"chatParticipationRequest"|"attributionSummaryRequest"|"gaiaRequest"|"userDataAccessProvisioningRequest"|"metadataSnapshotRequest");
+
+        /**
+         * Creates a new TEERequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEERequest instance
+         */
+        static create(properties: proto.TEERequest.$Shape): proto.TEERequest & proto.TEERequest.$Shape;
+        static create(properties?: proto.TEERequest.$Properties): proto.TEERequest;
+
+        /**
+         * Encodes the specified TEERequest message. Does not implicitly {@link proto.TEERequest.verify|verify} messages.
+         * @param message TEERequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEERequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEERequest message, length delimited. Does not implicitly {@link proto.TEERequest.verify|verify} messages.
+         * @param message TEERequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEERequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEERequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEERequest & proto.TEERequest.$Shape} TEERequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEERequest & proto.TEERequest.$Shape;
+
+        /**
+         * Decodes a TEERequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEERequest & proto.TEERequest.$Shape} TEERequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEERequest & proto.TEERequest.$Shape;
+
+        /**
+         * Verifies a TEERequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEERequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEERequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEERequest;
+
+        /**
+         * Creates a plain object from a TEERequest message. Also converts values to other types if specified.
+         * @param message TEERequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEERequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEERequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEERequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEERequest {
+
+        /** Properties of a TEERequest. */
+        interface $Properties {
+
+            /** TEERequest commonMetadata */
+            commonMetadata?: (proto.TEERequestMetadata.$Properties|null);
+
+            /** TEERequest summaryRequest */
+            summaryRequest?: (proto.SummaryRequest.$Properties|null);
+
+            /** TEERequest chatRequest */
+            chatRequest?: (proto.AIAgentsChatRequest.$Properties|null);
+
+            /** TEERequest wwaiRequest */
+            wwaiRequest?: (proto.WriteWithAIRequest.$Properties|null);
+
+            /** TEERequest testRequest */
+            testRequest?: (proto.TestRequest.$Properties|null);
+
+            /** TEERequest voiceSessionRequest */
+            voiceSessionRequest?: (proto.VoiceSessionRequest.$Properties|null);
+
+            /** TEERequest actionSuggestionsRequest */
+            actionSuggestionsRequest?: (proto.ActionSuggestionsRequest.$Properties|null);
+
+            /** TEERequest checkIntegrityRequest */
+            checkIntegrityRequest?: (proto.CheckIntegrityRequest.$Properties|null);
+
+            /** TEERequest teeLabRequest */
+            teeLabRequest?: (proto.TeeLabRequest.$Properties|null);
+
+            /** TEERequest teeChatRequest */
+            teeChatRequest?: (proto.TeeChatRequest.$Properties|null);
+
+            /** TEERequest suggestedPromptsRequest */
+            suggestedPromptsRequest?: (proto.AISuggestedPromptsRequest.$Properties|null);
+
+            /** TEERequest groupParticipationRequest */
+            groupParticipationRequest?: (proto.GroupParticipationRequest.$Properties|null);
+
+            /** TEERequest groupParticipationInferenceRequest */
+            groupParticipationInferenceRequest?: (proto.GroupParticipationInferenceRequest.$Properties|null);
+
+            /** TEERequest aletheiaRequest */
+            aletheiaRequest?: (proto.AletheiaRequest.$Properties|null);
+
+            /** TEERequest chatParticipationRequest */
+            chatParticipationRequest?: (proto.ChatParticipationRequest.$Properties|null);
+
+            /** TEERequest attributionSummaryRequest */
+            attributionSummaryRequest?: (proto.SummaryRequest.$Properties|null);
+
+            /** TEERequest gaiaRequest */
+            gaiaRequest?: (proto.GaiaRequest.$Properties|null);
+
+            /** TEERequest userDataAccessProvisioningRequest */
+            userDataAccessProvisioningRequest?: (proto.UserDataAccessProvisioningRequest.$Properties|null);
+
+            /** TEERequest metadataSnapshotRequest */
+            metadataSnapshotRequest?: (proto.MetadataSnapshotRequest.$Properties|null);
+
+            /** TEERequest request */
+            request?: ("summaryRequest"|"chatRequest"|"wwaiRequest"|"testRequest"|"voiceSessionRequest"|"actionSuggestionsRequest"|"checkIntegrityRequest"|"teeLabRequest"|"teeChatRequest"|"suggestedPromptsRequest"|"groupParticipationRequest"|"groupParticipationInferenceRequest"|"aletheiaRequest"|"chatParticipationRequest"|"attributionSummaryRequest"|"gaiaRequest"|"userDataAccessProvisioningRequest"|"metadataSnapshotRequest");
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TEERequest. */
+        type $Shape = {
+          commonMetadata?: proto.TEERequestMetadata.$Shape|null;
+          summaryRequest?: proto.SummaryRequest.$Shape|null;
+          chatRequest?: proto.AIAgentsChatRequest.$Shape|null;
+          wwaiRequest?: proto.WriteWithAIRequest.$Shape|null;
+          testRequest?: proto.TestRequest.$Shape|null;
+          voiceSessionRequest?: proto.VoiceSessionRequest.$Shape|null;
+          actionSuggestionsRequest?: proto.ActionSuggestionsRequest.$Shape|null;
+          checkIntegrityRequest?: proto.CheckIntegrityRequest.$Shape|null;
+          teeLabRequest?: proto.TeeLabRequest.$Shape|null;
+          teeChatRequest?: proto.TeeChatRequest.$Shape|null;
+          suggestedPromptsRequest?: proto.AISuggestedPromptsRequest.$Shape|null;
+          groupParticipationRequest?: proto.GroupParticipationRequest.$Shape|null;
+          groupParticipationInferenceRequest?: proto.GroupParticipationInferenceRequest.$Shape|null;
+          aletheiaRequest?: proto.AletheiaRequest.$Shape|null;
+          chatParticipationRequest?: proto.ChatParticipationRequest.$Shape|null;
+          attributionSummaryRequest?: proto.SummaryRequest.$Shape|null;
+          gaiaRequest?: proto.GaiaRequest.$Shape|null;
+          userDataAccessProvisioningRequest?: proto.UserDataAccessProvisioningRequest.$Shape|null;
+          metadataSnapshotRequest?: proto.MetadataSnapshotRequest.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ request?: undefined; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "summaryRequest"; summaryRequest: proto.SummaryRequest.$Shape; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "chatRequest"; summaryRequest?: null; chatRequest: proto.AIAgentsChatRequest.$Shape; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "wwaiRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest: proto.WriteWithAIRequest.$Shape; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "testRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest: proto.TestRequest.$Shape; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "voiceSessionRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest: proto.VoiceSessionRequest.$Shape; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "actionSuggestionsRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest: proto.ActionSuggestionsRequest.$Shape; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "checkIntegrityRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest: proto.CheckIntegrityRequest.$Shape; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "teeLabRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest: proto.TeeLabRequest.$Shape; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "teeChatRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest: proto.TeeChatRequest.$Shape; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "suggestedPromptsRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest: proto.AISuggestedPromptsRequest.$Shape; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "groupParticipationRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest: proto.GroupParticipationRequest.$Shape; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "groupParticipationInferenceRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest: proto.GroupParticipationInferenceRequest.$Shape; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "aletheiaRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest: proto.AletheiaRequest.$Shape; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "chatParticipationRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest: proto.ChatParticipationRequest.$Shape; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "attributionSummaryRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest: proto.SummaryRequest.$Shape; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "gaiaRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest: proto.GaiaRequest.$Shape; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest?: null }|{ request?: "userDataAccessProvisioningRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest: proto.UserDataAccessProvisioningRequest.$Shape; metadataSnapshotRequest?: null }|{ request?: "metadataSnapshotRequest"; summaryRequest?: null; chatRequest?: null; wwaiRequest?: null; testRequest?: null; voiceSessionRequest?: null; actionSuggestionsRequest?: null; checkIntegrityRequest?: null; teeLabRequest?: null; teeChatRequest?: null; suggestedPromptsRequest?: null; groupParticipationRequest?: null; groupParticipationInferenceRequest?: null; aletheiaRequest?: null; chatParticipationRequest?: null; attributionSummaryRequest?: null; gaiaRequest?: null; userDataAccessProvisioningRequest?: null; metadataSnapshotRequest: proto.MetadataSnapshotRequest.$Shape })
+        );
+    }
+
+    /**
+     * Properties of a TEERequestKVStorageKeys.
+     * @deprecated Use proto.TEERequestKVStorageKeys.$Properties instead.
+     */
+    interface ITEERequestKVStorageKeys extends proto.TEERequestKVStorageKeys.$Properties {
+    }
+
+    /** Represents a TEERequestKVStorageKeys. */
+    class TEERequestKVStorageKeys {
+
+        /**
+         * Constructs a new TEERequestKVStorageKeys.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEERequestKVStorageKeys.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEERequestKVStorageKeys miStoreEncKey. */
+        miStoreEncKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new TEERequestKVStorageKeys instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEERequestKVStorageKeys instance
+         */
+        static create(properties: proto.TEERequestKVStorageKeys.$Shape): proto.TEERequestKVStorageKeys & proto.TEERequestKVStorageKeys.$Shape;
+        static create(properties?: proto.TEERequestKVStorageKeys.$Properties): proto.TEERequestKVStorageKeys;
+
+        /**
+         * Encodes the specified TEERequestKVStorageKeys message. Does not implicitly {@link proto.TEERequestKVStorageKeys.verify|verify} messages.
+         * @param message TEERequestKVStorageKeys message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEERequestKVStorageKeys.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEERequestKVStorageKeys message, length delimited. Does not implicitly {@link proto.TEERequestKVStorageKeys.verify|verify} messages.
+         * @param message TEERequestKVStorageKeys message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEERequestKVStorageKeys.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEERequestKVStorageKeys message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEERequestKVStorageKeys & proto.TEERequestKVStorageKeys.$Shape} TEERequestKVStorageKeys
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEERequestKVStorageKeys & proto.TEERequestKVStorageKeys.$Shape;
+
+        /**
+         * Decodes a TEERequestKVStorageKeys message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEERequestKVStorageKeys & proto.TEERequestKVStorageKeys.$Shape} TEERequestKVStorageKeys
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEERequestKVStorageKeys & proto.TEERequestKVStorageKeys.$Shape;
+
+        /**
+         * Verifies a TEERequestKVStorageKeys message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEERequestKVStorageKeys message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEERequestKVStorageKeys
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEERequestKVStorageKeys;
+
+        /**
+         * Creates a plain object from a TEERequestKVStorageKeys message. Also converts values to other types if specified.
+         * @param message TEERequestKVStorageKeys
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEERequestKVStorageKeys, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEERequestKVStorageKeys to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEERequestKVStorageKeys
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEERequestKVStorageKeys {
+
+        /** Properties of a TEERequestKVStorageKeys. */
+        interface $Properties {
+
+            /** TEERequestKVStorageKeys miStoreEncKey */
+            miStoreEncKey?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEERequestKVStorageKeys. */
+        type $Shape = proto.TEERequestKVStorageKeys.$Properties;
+    }
+
+    /**
+     * Properties of a TEERequestMetadata.
+     * @deprecated Use proto.TEERequestMetadata.$Properties instead.
+     */
+    interface ITEERequestMetadata extends proto.TEERequestMetadata.$Properties {
+    }
+
+    /** Represents a TEERequestMetadata. */
+    class TEERequestMetadata {
+
+        /**
+         * Constructs a new TEERequestMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEERequestMetadata.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEERequestMetadata identifier. */
+        identifier?: (string|null);
+
+        /** TEERequestMetadata locale. */
+        locale?: (string|null);
+
+        /** TEERequestMetadata serializedClientPolicy. */
+        serializedClientPolicy?: (Uint8Array|null);
+
+        /** TEERequestMetadata enableTransparencyReporting. */
+        enableTransparencyReporting?: (boolean|null);
+
+        /** TEERequestMetadata timezoneOffsetHour. */
+        timezoneOffsetHour?: (number|null);
+
+        /** TEERequestMetadata timestampSeconds. */
+        timestampSeconds?: (number|null);
+
+        /** TEERequestMetadata phoneNumberCountryCode. */
+        phoneNumberCountryCode?: (string|null);
+
+        /** TEERequestMetadata clientSurface. */
+        clientSurface?: (proto.TEEClientSurface|null);
+
+        /** TEERequestMetadata requestFormatVersion. */
+        requestFormatVersion?: (number|null);
+
+        /** TEERequestMetadata violationState. */
+        violationState?: (proto.ViolationState.$Properties|null);
+
+        /** TEERequestMetadata ageStatus. */
+        ageStatus?: (proto.AgeStatus|null);
+
+        /** TEERequestMetadata userAccountCountryCode. */
+        userAccountCountryCode?: (string|null);
+
+        /** TEERequestMetadata kvStorageKeys. */
+        kvStorageKeys?: (proto.TEERequestKVStorageKeys.$Properties|null);
+
+        /** TEERequestMetadata timezoneName. */
+        timezoneName?: (string|null);
+
+        /**
+         * Creates a new TEERequestMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEERequestMetadata instance
+         */
+        static create(properties: proto.TEERequestMetadata.$Shape): proto.TEERequestMetadata & proto.TEERequestMetadata.$Shape;
+        static create(properties?: proto.TEERequestMetadata.$Properties): proto.TEERequestMetadata;
+
+        /**
+         * Encodes the specified TEERequestMetadata message. Does not implicitly {@link proto.TEERequestMetadata.verify|verify} messages.
+         * @param message TEERequestMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEERequestMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEERequestMetadata message, length delimited. Does not implicitly {@link proto.TEERequestMetadata.verify|verify} messages.
+         * @param message TEERequestMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEERequestMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEERequestMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEERequestMetadata & proto.TEERequestMetadata.$Shape} TEERequestMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEERequestMetadata & proto.TEERequestMetadata.$Shape;
+
+        /**
+         * Decodes a TEERequestMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEERequestMetadata & proto.TEERequestMetadata.$Shape} TEERequestMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEERequestMetadata & proto.TEERequestMetadata.$Shape;
+
+        /**
+         * Verifies a TEERequestMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEERequestMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEERequestMetadata
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEERequestMetadata;
+
+        /**
+         * Creates a plain object from a TEERequestMetadata message. Also converts values to other types if specified.
+         * @param message TEERequestMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEERequestMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEERequestMetadata to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEERequestMetadata
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEERequestMetadata {
+
+        /** Properties of a TEERequestMetadata. */
+        interface $Properties {
+
+            /** TEERequestMetadata identifier */
+            identifier?: (string|null);
+
+            /** TEERequestMetadata locale */
+            locale?: (string|null);
+
+            /** TEERequestMetadata serializedClientPolicy */
+            serializedClientPolicy?: (Uint8Array|null);
+
+            /** TEERequestMetadata enableTransparencyReporting */
+            enableTransparencyReporting?: (boolean|null);
+
+            /** TEERequestMetadata timezoneOffsetHour */
+            timezoneOffsetHour?: (number|null);
+
+            /** TEERequestMetadata timestampSeconds */
+            timestampSeconds?: (number|null);
+
+            /** TEERequestMetadata phoneNumberCountryCode */
+            phoneNumberCountryCode?: (string|null);
+
+            /** TEERequestMetadata clientSurface */
+            clientSurface?: (proto.TEEClientSurface|null);
+
+            /** TEERequestMetadata requestFormatVersion */
+            requestFormatVersion?: (number|null);
+
+            /** TEERequestMetadata violationState */
+            violationState?: (proto.ViolationState.$Properties|null);
+
+            /** TEERequestMetadata ageStatus */
+            ageStatus?: (proto.AgeStatus|null);
+
+            /** TEERequestMetadata userAccountCountryCode */
+            userAccountCountryCode?: (string|null);
+
+            /** TEERequestMetadata kvStorageKeys */
+            kvStorageKeys?: (proto.TEERequestKVStorageKeys.$Properties|null);
+
+            /** TEERequestMetadata timezoneName */
+            timezoneName?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEERequestMetadata. */
+        type $Shape = proto.TEERequestMetadata.$Properties;
+    }
+
+    /**
+     * Properties of a TEEResponse.
+     * @deprecated Use proto.TEEResponse.$Properties instead.
+     */
+    interface ITEEResponse extends proto.TEEResponse.$Properties {
+    }
+
+    /** Represents a TEEResponse. */
+    class TEEResponse {
+
+        /**
+         * Constructs a new TEEResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEResponse commonMetadata. */
+        commonMetadata?: (proto.TEEResponseMetadata.$Properties|null);
+
+        /** TEEResponse mediaDigestsResponse. */
+        mediaDigestsResponse?: (proto.MediaDigestsResponse.$Properties|null);
+
+        /** TEEResponse summaryResponse. */
+        summaryResponse?: (proto.SummaryResponse.$Properties|null);
+
+        /** TEEResponse chatResponse. */
+        chatResponse?: (proto.AIAgentsChatResponse.$Properties|null);
+
+        /** TEEResponse wwaiResponse. */
+        wwaiResponse?: (proto.WriteWithAIResponse.$Properties|null);
+
+        /** TEEResponse testResponse. */
+        testResponse?: (proto.TestResponse.$Properties|null);
+
+        /** TEEResponse voiceSessionResponse. */
+        voiceSessionResponse?: (proto.VoiceSessionResponse.$Properties|null);
+
+        /** TEEResponse actionSuggestionsResponse. */
+        actionSuggestionsResponse?: (proto.ActionSuggestionsResponse.$Properties|null);
+
+        /** TEEResponse checkIntegrityResponse. */
+        checkIntegrityResponse?: (proto.CheckIntegrityResponse.$Properties|null);
+
+        /** TEEResponse teeLabResponse. */
+        teeLabResponse?: (proto.TeeLabResponse.$Properties|null);
+
+        /** TEEResponse teeChatResponse. */
+        teeChatResponse?: (proto.TeeChatResponse.$Properties|null);
+
+        /** TEEResponse suggestedPromptsResponse. */
+        suggestedPromptsResponse?: (proto.AISuggestedPromptsResponse.$Properties|null);
+
+        /** TEEResponse groupParticipationResponse. */
+        groupParticipationResponse?: (proto.GroupParticipationResponse.$Properties|null);
+
+        /** TEEResponse groupParticipationInferenceResponse. */
+        groupParticipationInferenceResponse?: (proto.GroupParticipationInferenceResponse.$Properties|null);
+
+        /** TEEResponse aletheiaResponse. */
+        aletheiaResponse?: (proto.AletheiaResponse.$Properties|null);
+
+        /** TEEResponse userDataAccessProvisioningResponse. */
+        userDataAccessProvisioningResponse?: (proto.UserDataAccessProvisioningResponse.$Properties|null);
+
+        /** TEEResponse metadataSnapshotResponse. */
+        metadataSnapshotResponse?: (proto.MetadataSnapshotResponse.$Properties|null);
+
+        /** TEEResponse response. */
+        response?: ("summaryResponse"|"chatResponse"|"wwaiResponse"|"testResponse"|"voiceSessionResponse"|"actionSuggestionsResponse"|"checkIntegrityResponse"|"teeLabResponse"|"teeChatResponse"|"suggestedPromptsResponse"|"groupParticipationResponse"|"groupParticipationInferenceResponse"|"aletheiaResponse"|"userDataAccessProvisioningResponse"|"metadataSnapshotResponse");
+
+        /**
+         * Creates a new TEEResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEResponse instance
+         */
+        static create(properties: proto.TEEResponse.$Shape): proto.TEEResponse & proto.TEEResponse.$Shape;
+        static create(properties?: proto.TEEResponse.$Properties): proto.TEEResponse;
+
+        /**
+         * Encodes the specified TEEResponse message. Does not implicitly {@link proto.TEEResponse.verify|verify} messages.
+         * @param message TEEResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEResponse message, length delimited. Does not implicitly {@link proto.TEEResponse.verify|verify} messages.
+         * @param message TEEResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEResponse & proto.TEEResponse.$Shape} TEEResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEResponse & proto.TEEResponse.$Shape;
+
+        /**
+         * Decodes a TEEResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEResponse & proto.TEEResponse.$Shape} TEEResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEResponse & proto.TEEResponse.$Shape;
+
+        /**
+         * Verifies a TEEResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEResponse;
+
+        /**
+         * Creates a plain object from a TEEResponse message. Also converts values to other types if specified.
+         * @param message TEEResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEResponse {
+
+        /** Properties of a TEEResponse. */
+        interface $Properties {
+
+            /** TEEResponse commonMetadata */
+            commonMetadata?: (proto.TEEResponseMetadata.$Properties|null);
+
+            /** TEEResponse mediaDigestsResponse */
+            mediaDigestsResponse?: (proto.MediaDigestsResponse.$Properties|null);
+
+            /** TEEResponse summaryResponse */
+            summaryResponse?: (proto.SummaryResponse.$Properties|null);
+
+            /** TEEResponse chatResponse */
+            chatResponse?: (proto.AIAgentsChatResponse.$Properties|null);
+
+            /** TEEResponse wwaiResponse */
+            wwaiResponse?: (proto.WriteWithAIResponse.$Properties|null);
+
+            /** TEEResponse testResponse */
+            testResponse?: (proto.TestResponse.$Properties|null);
+
+            /** TEEResponse voiceSessionResponse */
+            voiceSessionResponse?: (proto.VoiceSessionResponse.$Properties|null);
+
+            /** TEEResponse actionSuggestionsResponse */
+            actionSuggestionsResponse?: (proto.ActionSuggestionsResponse.$Properties|null);
+
+            /** TEEResponse checkIntegrityResponse */
+            checkIntegrityResponse?: (proto.CheckIntegrityResponse.$Properties|null);
+
+            /** TEEResponse teeLabResponse */
+            teeLabResponse?: (proto.TeeLabResponse.$Properties|null);
+
+            /** TEEResponse teeChatResponse */
+            teeChatResponse?: (proto.TeeChatResponse.$Properties|null);
+
+            /** TEEResponse suggestedPromptsResponse */
+            suggestedPromptsResponse?: (proto.AISuggestedPromptsResponse.$Properties|null);
+
+            /** TEEResponse groupParticipationResponse */
+            groupParticipationResponse?: (proto.GroupParticipationResponse.$Properties|null);
+
+            /** TEEResponse groupParticipationInferenceResponse */
+            groupParticipationInferenceResponse?: (proto.GroupParticipationInferenceResponse.$Properties|null);
+
+            /** TEEResponse aletheiaResponse */
+            aletheiaResponse?: (proto.AletheiaResponse.$Properties|null);
+
+            /** TEEResponse userDataAccessProvisioningResponse */
+            userDataAccessProvisioningResponse?: (proto.UserDataAccessProvisioningResponse.$Properties|null);
+
+            /** TEEResponse metadataSnapshotResponse */
+            metadataSnapshotResponse?: (proto.MetadataSnapshotResponse.$Properties|null);
+
+            /** TEEResponse response */
+            response?: ("summaryResponse"|"chatResponse"|"wwaiResponse"|"testResponse"|"voiceSessionResponse"|"actionSuggestionsResponse"|"checkIntegrityResponse"|"teeLabResponse"|"teeChatResponse"|"suggestedPromptsResponse"|"groupParticipationResponse"|"groupParticipationInferenceResponse"|"aletheiaResponse"|"userDataAccessProvisioningResponse"|"metadataSnapshotResponse");
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TEEResponse. */
+        type $Shape = {
+          commonMetadata?: proto.TEEResponseMetadata.$Shape|null;
+          mediaDigestsResponse?: proto.MediaDigestsResponse.$Shape|null;
+          summaryResponse?: proto.SummaryResponse.$Shape|null;
+          chatResponse?: proto.AIAgentsChatResponse.$Shape|null;
+          wwaiResponse?: proto.WriteWithAIResponse.$Shape|null;
+          testResponse?: proto.TestResponse.$Shape|null;
+          voiceSessionResponse?: proto.VoiceSessionResponse.$Shape|null;
+          actionSuggestionsResponse?: proto.ActionSuggestionsResponse.$Shape|null;
+          checkIntegrityResponse?: proto.CheckIntegrityResponse.$Shape|null;
+          teeLabResponse?: proto.TeeLabResponse.$Shape|null;
+          teeChatResponse?: proto.TeeChatResponse.$Shape|null;
+          suggestedPromptsResponse?: proto.AISuggestedPromptsResponse.$Shape|null;
+          groupParticipationResponse?: proto.GroupParticipationResponse.$Shape|null;
+          groupParticipationInferenceResponse?: proto.GroupParticipationInferenceResponse.$Shape|null;
+          aletheiaResponse?: proto.AletheiaResponse.$Shape|null;
+          userDataAccessProvisioningResponse?: proto.UserDataAccessProvisioningResponse.$Shape|null;
+          metadataSnapshotResponse?: proto.MetadataSnapshotResponse.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ response?: undefined; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "summaryResponse"; summaryResponse: proto.SummaryResponse.$Shape; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "chatResponse"; summaryResponse?: null; chatResponse: proto.AIAgentsChatResponse.$Shape; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "wwaiResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse: proto.WriteWithAIResponse.$Shape; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "testResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse: proto.TestResponse.$Shape; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "voiceSessionResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse: proto.VoiceSessionResponse.$Shape; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "actionSuggestionsResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse: proto.ActionSuggestionsResponse.$Shape; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "checkIntegrityResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse: proto.CheckIntegrityResponse.$Shape; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "teeLabResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse: proto.TeeLabResponse.$Shape; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "teeChatResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse: proto.TeeChatResponse.$Shape; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "suggestedPromptsResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse: proto.AISuggestedPromptsResponse.$Shape; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "groupParticipationResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse: proto.GroupParticipationResponse.$Shape; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "groupParticipationInferenceResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse: proto.GroupParticipationInferenceResponse.$Shape; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "aletheiaResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse: proto.AletheiaResponse.$Shape; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse?: null }|{ response?: "userDataAccessProvisioningResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse: proto.UserDataAccessProvisioningResponse.$Shape; metadataSnapshotResponse?: null }|{ response?: "metadataSnapshotResponse"; summaryResponse?: null; chatResponse?: null; wwaiResponse?: null; testResponse?: null; voiceSessionResponse?: null; actionSuggestionsResponse?: null; checkIntegrityResponse?: null; teeLabResponse?: null; teeChatResponse?: null; suggestedPromptsResponse?: null; groupParticipationResponse?: null; groupParticipationInferenceResponse?: null; aletheiaResponse?: null; userDataAccessProvisioningResponse?: null; metadataSnapshotResponse: proto.MetadataSnapshotResponse.$Shape })
+        );
+    }
+
+    /**
+     * Properties of a TEEResponseMetadata.
+     * @deprecated Use proto.TEEResponseMetadata.$Properties instead.
+     */
+    interface ITEEResponseMetadata extends proto.TEEResponseMetadata.$Properties {
+    }
+
+    /** Represents a TEEResponseMetadata. */
+    class TEEResponseMetadata {
+
+        /**
+         * Constructs a new TEEResponseMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEResponseMetadata.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEResponseMetadata identifier. */
+        identifier?: (string|null);
+
+        /** TEEResponseMetadata attestationBundles. */
+        attestationBundles: Uint8Array[];
+
+        /** TEEResponseMetadata teeModelConfig. */
+        teeModelConfig?: (proto.TEEModelConfig.$Properties|null);
+
+        /** TEEResponseMetadata status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /** TEEResponseMetadata dynamicArtifactDigests. */
+        dynamicArtifactDigests: proto.DynamicArtifactDigest.$Properties[];
+
+        /** TEEResponseMetadata violationSignal. */
+        violationSignal?: (proto.ViolationSignal.$Properties|null);
+
+        /** TEEResponseMetadata telemetry. */
+        telemetry?: (proto.TEETelemetry.$Properties|null);
+
+        /** TEEResponseMetadata isLastChunk. */
+        isLastChunk?: (boolean|null);
+
+        /**
+         * Creates a new TEEResponseMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEResponseMetadata instance
+         */
+        static create(properties: proto.TEEResponseMetadata.$Shape): proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape;
+        static create(properties?: proto.TEEResponseMetadata.$Properties): proto.TEEResponseMetadata;
+
+        /**
+         * Encodes the specified TEEResponseMetadata message. Does not implicitly {@link proto.TEEResponseMetadata.verify|verify} messages.
+         * @param message TEEResponseMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEResponseMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEResponseMetadata message, length delimited. Does not implicitly {@link proto.TEEResponseMetadata.verify|verify} messages.
+         * @param message TEEResponseMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEResponseMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEResponseMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape} TEEResponseMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape;
+
+        /**
+         * Decodes a TEEResponseMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape} TEEResponseMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEResponseMetadata & proto.TEEResponseMetadata.$Shape;
+
+        /**
+         * Verifies a TEEResponseMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEResponseMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEResponseMetadata
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEResponseMetadata;
+
+        /**
+         * Creates a plain object from a TEEResponseMetadata message. Also converts values to other types if specified.
+         * @param message TEEResponseMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEResponseMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEResponseMetadata to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEResponseMetadata
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEResponseMetadata {
+
+        /** Properties of a TEEResponseMetadata. */
+        interface $Properties {
+
+            /** TEEResponseMetadata identifier */
+            identifier?: (string|null);
+
+            /** TEEResponseMetadata attestationBundles */
+            attestationBundles?: (Uint8Array[]|null);
+
+            /** TEEResponseMetadata teeModelConfig */
+            teeModelConfig?: (proto.TEEModelConfig.$Properties|null);
+
+            /** TEEResponseMetadata status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** TEEResponseMetadata dynamicArtifactDigests */
+            dynamicArtifactDigests?: (proto.DynamicArtifactDigest.$Properties[]|null);
+
+            /** TEEResponseMetadata violationSignal */
+            violationSignal?: (proto.ViolationSignal.$Properties|null);
+
+            /** TEEResponseMetadata telemetry */
+            telemetry?: (proto.TEETelemetry.$Properties|null);
+
+            /** TEEResponseMetadata isLastChunk */
+            isLastChunk?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEResponseMetadata. */
+        type $Shape = proto.TEEResponseMetadata.$Properties;
+    }
+
+    /** TEEResponseStatus enum. */
+    enum TEEResponseStatus {
+
+        /** SUCCESS value */
+        SUCCESS = 0,
+
+        /** FAILED_LOW_CONFIDENCE value */
+        FAILED_LOW_CONFIDENCE = 1,
+
+        /** FAILED_TOO_MANY_TOKENS value */
+        FAILED_TOO_MANY_TOKENS = 2,
+
+        /** IN_PROGRESS value */
+        IN_PROGRESS = 3,
+
+        /** FAILED_VIOLATION value */
+        FAILED_VIOLATION = 4,
+
+        /** FAILED_UNKNOWN value */
+        FAILED_UNKNOWN = 5,
+
+        /** SUCCESS_NO_RESPONSE value */
+        SUCCESS_NO_RESPONSE = 6,
+
+        /** SUCCESS_RATE_LIMITED value */
+        SUCCESS_RATE_LIMITED = 7,
+
+        /** FAILURE_NO_RESPONSE value */
+        FAILURE_NO_RESPONSE = 8,
+
+        /** FAILED_CANNED_RESPONSE value */
+        FAILED_CANNED_RESPONSE = 9,
+
+        /** IN_PROGRESS_REASONING value */
+        IN_PROGRESS_REASONING = 10,
+
+        /** FAILURE_INCOMPLETE_RESPONSE value */
+        FAILURE_INCOMPLETE_RESPONSE = 11
+    }
+
+    /**
+     * Properties of a TEERoutingRT2DispatchPayload.
+     * @deprecated Use proto.TEERoutingRT2DispatchPayload.$Properties instead.
+     */
+    interface ITEERoutingRT2DispatchPayload extends proto.TEERoutingRT2DispatchPayload.$Properties {
+    }
+
+    /** Represents a TEERoutingRT2DispatchPayload. */
+    class TEERoutingRT2DispatchPayload {
+
+        /**
+         * Constructs a new TEERoutingRT2DispatchPayload.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEERoutingRT2DispatchPayload.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEERoutingRT2DispatchPayload teeIkId. */
+        teeIkId?: (string|null);
+
+        /** TEERoutingRT2DispatchPayload pkmsg. */
+        pkmsg?: (Uint8Array|null);
+
+        /** TEERoutingRT2DispatchPayload messageId. */
+        messageId?: (string|null);
+
+        /** TEERoutingRT2DispatchPayload senderJid. */
+        senderJid?: (string|null);
+
+        /** TEERoutingRT2DispatchPayload senderDeviceId. */
+        senderDeviceId?: (number|null);
+
+        /** TEERoutingRT2DispatchPayload chatJid. */
+        chatJid?: (string|null);
+
+        /** TEERoutingRT2DispatchPayload botFbid. */
+        botFbid?: (string|null);
+
+        /** TEERoutingRT2DispatchPayload encCount. */
+        encCount?: (number|null);
+
+        /** TEERoutingRT2DispatchPayload threadKey. */
+        threadKey?: (string|null);
+
+        /**
+         * Creates a new TEERoutingRT2DispatchPayload instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEERoutingRT2DispatchPayload instance
+         */
+        static create(properties: proto.TEERoutingRT2DispatchPayload.$Shape): proto.TEERoutingRT2DispatchPayload & proto.TEERoutingRT2DispatchPayload.$Shape;
+        static create(properties?: proto.TEERoutingRT2DispatchPayload.$Properties): proto.TEERoutingRT2DispatchPayload;
+
+        /**
+         * Encodes the specified TEERoutingRT2DispatchPayload message. Does not implicitly {@link proto.TEERoutingRT2DispatchPayload.verify|verify} messages.
+         * @param message TEERoutingRT2DispatchPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEERoutingRT2DispatchPayload.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEERoutingRT2DispatchPayload message, length delimited. Does not implicitly {@link proto.TEERoutingRT2DispatchPayload.verify|verify} messages.
+         * @param message TEERoutingRT2DispatchPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEERoutingRT2DispatchPayload.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEERoutingRT2DispatchPayload message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEERoutingRT2DispatchPayload & proto.TEERoutingRT2DispatchPayload.$Shape} TEERoutingRT2DispatchPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEERoutingRT2DispatchPayload & proto.TEERoutingRT2DispatchPayload.$Shape;
+
+        /**
+         * Decodes a TEERoutingRT2DispatchPayload message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEERoutingRT2DispatchPayload & proto.TEERoutingRT2DispatchPayload.$Shape} TEERoutingRT2DispatchPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEERoutingRT2DispatchPayload & proto.TEERoutingRT2DispatchPayload.$Shape;
+
+        /**
+         * Verifies a TEERoutingRT2DispatchPayload message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEERoutingRT2DispatchPayload message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEERoutingRT2DispatchPayload
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEERoutingRT2DispatchPayload;
+
+        /**
+         * Creates a plain object from a TEERoutingRT2DispatchPayload message. Also converts values to other types if specified.
+         * @param message TEERoutingRT2DispatchPayload
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEERoutingRT2DispatchPayload, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEERoutingRT2DispatchPayload to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEERoutingRT2DispatchPayload
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEERoutingRT2DispatchPayload {
+
+        /** Properties of a TEERoutingRT2DispatchPayload. */
+        interface $Properties {
+
+            /** TEERoutingRT2DispatchPayload teeIkId */
+            teeIkId?: (string|null);
+
+            /** TEERoutingRT2DispatchPayload pkmsg */
+            pkmsg?: (Uint8Array|null);
+
+            /** TEERoutingRT2DispatchPayload messageId */
+            messageId?: (string|null);
+
+            /** TEERoutingRT2DispatchPayload senderJid */
+            senderJid?: (string|null);
+
+            /** TEERoutingRT2DispatchPayload senderDeviceId */
+            senderDeviceId?: (number|null);
+
+            /** TEERoutingRT2DispatchPayload chatJid */
+            chatJid?: (string|null);
+
+            /** TEERoutingRT2DispatchPayload botFbid */
+            botFbid?: (string|null);
+
+            /** TEERoutingRT2DispatchPayload encCount */
+            encCount?: (number|null);
+
+            /** TEERoutingRT2DispatchPayload threadKey */
+            threadKey?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEERoutingRT2DispatchPayload. */
+        type $Shape = proto.TEERoutingRT2DispatchPayload.$Properties;
+    }
+
+    /**
+     * Properties of a TEETelemetry.
+     * @deprecated Use proto.TEETelemetry.$Properties instead.
+     */
+    interface ITEETelemetry extends proto.TEETelemetry.$Properties {
+    }
+
+    /** Represents a TEETelemetry. */
+    class TEETelemetry {
+
+        /**
+         * Constructs a new TEETelemetry.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEETelemetry.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEETelemetry toolCalls. */
+        toolCalls: proto.TEEToolCallInfo.$Properties[];
+
+        /** TEETelemetry extraFields. */
+        extraFields: { [k: string]: string };
+
+        /**
+         * Creates a new TEETelemetry instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEETelemetry instance
+         */
+        static create(properties: proto.TEETelemetry.$Shape): proto.TEETelemetry & proto.TEETelemetry.$Shape;
+        static create(properties?: proto.TEETelemetry.$Properties): proto.TEETelemetry;
+
+        /**
+         * Encodes the specified TEETelemetry message. Does not implicitly {@link proto.TEETelemetry.verify|verify} messages.
+         * @param message TEETelemetry message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEETelemetry.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEETelemetry message, length delimited. Does not implicitly {@link proto.TEETelemetry.verify|verify} messages.
+         * @param message TEETelemetry message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEETelemetry.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEETelemetry message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEETelemetry & proto.TEETelemetry.$Shape} TEETelemetry
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEETelemetry & proto.TEETelemetry.$Shape;
+
+        /**
+         * Decodes a TEETelemetry message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEETelemetry & proto.TEETelemetry.$Shape} TEETelemetry
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEETelemetry & proto.TEETelemetry.$Shape;
+
+        /**
+         * Verifies a TEETelemetry message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEETelemetry message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEETelemetry
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEETelemetry;
+
+        /**
+         * Creates a plain object from a TEETelemetry message. Also converts values to other types if specified.
+         * @param message TEETelemetry
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEETelemetry, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEETelemetry to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEETelemetry
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEETelemetry {
+
+        /** Properties of a TEETelemetry. */
+        interface $Properties {
+
+            /** TEETelemetry toolCalls */
+            toolCalls?: (proto.TEEToolCallInfo.$Properties[]|null);
+
+            /** TEETelemetry extraFields */
+            extraFields?: ({ [k: string]: string }|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEETelemetry. */
+        type $Shape = proto.TEETelemetry.$Properties;
+    }
+
+    /**
+     * Properties of a TEEToolCallInfo.
+     * @deprecated Use proto.TEEToolCallInfo.$Properties instead.
+     */
+    interface ITEEToolCallInfo extends proto.TEEToolCallInfo.$Properties {
+    }
+
+    /** Represents a TEEToolCallInfo. */
+    class TEEToolCallInfo {
+
+        /**
+         * Constructs a new TEEToolCallInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TEEToolCallInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TEEToolCallInfo name. */
+        name?: (string|null);
+
+        /** TEEToolCallInfo extraFields. */
+        extraFields: { [k: string]: string };
+
+        /**
+         * Creates a new TEEToolCallInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TEEToolCallInfo instance
+         */
+        static create(properties: proto.TEEToolCallInfo.$Shape): proto.TEEToolCallInfo & proto.TEEToolCallInfo.$Shape;
+        static create(properties?: proto.TEEToolCallInfo.$Properties): proto.TEEToolCallInfo;
+
+        /**
+         * Encodes the specified TEEToolCallInfo message. Does not implicitly {@link proto.TEEToolCallInfo.verify|verify} messages.
+         * @param message TEEToolCallInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TEEToolCallInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TEEToolCallInfo message, length delimited. Does not implicitly {@link proto.TEEToolCallInfo.verify|verify} messages.
+         * @param message TEEToolCallInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TEEToolCallInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TEEToolCallInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TEEToolCallInfo & proto.TEEToolCallInfo.$Shape} TEEToolCallInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TEEToolCallInfo & proto.TEEToolCallInfo.$Shape;
+
+        /**
+         * Decodes a TEEToolCallInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TEEToolCallInfo & proto.TEEToolCallInfo.$Shape} TEEToolCallInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TEEToolCallInfo & proto.TEEToolCallInfo.$Shape;
+
+        /**
+         * Verifies a TEEToolCallInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TEEToolCallInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TEEToolCallInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.TEEToolCallInfo;
+
+        /**
+         * Creates a plain object from a TEEToolCallInfo message. Also converts values to other types if specified.
+         * @param message TEEToolCallInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TEEToolCallInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TEEToolCallInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TEEToolCallInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TEEToolCallInfo {
+
+        /** Properties of a TEEToolCallInfo. */
+        interface $Properties {
+
+            /** TEEToolCallInfo name */
+            name?: (string|null);
+
+            /** TEEToolCallInfo extraFields */
+            extraFields?: ({ [k: string]: string }|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TEEToolCallInfo. */
+        type $Shape = proto.TEEToolCallInfo.$Properties;
+    }
+
+    /**
      * Properties of a TapLinkAction.
      * @deprecated Use proto.TapLinkAction.$Properties instead.
      */
@@ -103837,6 +116078,1148 @@ export namespace proto {
 
         /** Shape of a TapLinkAction. */
         type $Shape = proto.TapLinkAction.$Properties;
+    }
+
+    /**
+     * Properties of a TeeChatContext.
+     * @deprecated Use proto.TeeChatContext.$Properties instead.
+     */
+    interface ITeeChatContext extends proto.TeeChatContext.$Properties {
+    }
+
+    /** Represents a TeeChatContext. */
+    class TeeChatContext {
+
+        /**
+         * Constructs a new TeeChatContext.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeChatContext.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeChatContext conversationContext. */
+        conversationContext: proto.ConversationContext.$Properties[];
+
+        /** TeeChatContext anchorMessageId. */
+        anchorMessageId?: (string|null);
+
+        /**
+         * Creates a new TeeChatContext instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeChatContext instance
+         */
+        static create(properties: proto.TeeChatContext.$Shape): proto.TeeChatContext & proto.TeeChatContext.$Shape;
+        static create(properties?: proto.TeeChatContext.$Properties): proto.TeeChatContext;
+
+        /**
+         * Encodes the specified TeeChatContext message. Does not implicitly {@link proto.TeeChatContext.verify|verify} messages.
+         * @param message TeeChatContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeChatContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeChatContext message, length delimited. Does not implicitly {@link proto.TeeChatContext.verify|verify} messages.
+         * @param message TeeChatContext message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeChatContext.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeChatContext message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeChatContext & proto.TeeChatContext.$Shape} TeeChatContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeChatContext & proto.TeeChatContext.$Shape;
+
+        /**
+         * Decodes a TeeChatContext message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeChatContext & proto.TeeChatContext.$Shape} TeeChatContext
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeChatContext & proto.TeeChatContext.$Shape;
+
+        /**
+         * Verifies a TeeChatContext message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeChatContext message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeChatContext
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeChatContext;
+
+        /**
+         * Creates a plain object from a TeeChatContext message. Also converts values to other types if specified.
+         * @param message TeeChatContext
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeChatContext, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeChatContext to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeChatContext
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeChatContext {
+
+        /** Properties of a TeeChatContext. */
+        interface $Properties {
+
+            /** TeeChatContext conversationContext */
+            conversationContext?: (proto.ConversationContext.$Properties[]|null);
+
+            /** TeeChatContext anchorMessageId */
+            anchorMessageId?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TeeChatContext. */
+        type $Shape = {
+          conversationContext?: proto.ConversationContext.$Shape[]|null;
+          anchorMessageId?: string|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a TeeChatReaction.
+     * @deprecated Use proto.TeeChatReaction.$Properties instead.
+     */
+    interface ITeeChatReaction extends proto.TeeChatReaction.$Properties {
+    }
+
+    /** Represents a TeeChatReaction. */
+    class TeeChatReaction {
+
+        /**
+         * Constructs a new TeeChatReaction.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeChatReaction.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeChatReaction reaction. */
+        reaction?: (string|null);
+
+        /** TeeChatReaction targetMessageId. */
+        targetMessageId?: (string|null);
+
+        /**
+         * Creates a new TeeChatReaction instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeChatReaction instance
+         */
+        static create(properties: proto.TeeChatReaction.$Shape): proto.TeeChatReaction & proto.TeeChatReaction.$Shape;
+        static create(properties?: proto.TeeChatReaction.$Properties): proto.TeeChatReaction;
+
+        /**
+         * Encodes the specified TeeChatReaction message. Does not implicitly {@link proto.TeeChatReaction.verify|verify} messages.
+         * @param message TeeChatReaction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeChatReaction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeChatReaction message, length delimited. Does not implicitly {@link proto.TeeChatReaction.verify|verify} messages.
+         * @param message TeeChatReaction message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeChatReaction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeChatReaction message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeChatReaction & proto.TeeChatReaction.$Shape} TeeChatReaction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeChatReaction & proto.TeeChatReaction.$Shape;
+
+        /**
+         * Decodes a TeeChatReaction message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeChatReaction & proto.TeeChatReaction.$Shape} TeeChatReaction
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeChatReaction & proto.TeeChatReaction.$Shape;
+
+        /**
+         * Verifies a TeeChatReaction message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeChatReaction message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeChatReaction
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeChatReaction;
+
+        /**
+         * Creates a plain object from a TeeChatReaction message. Also converts values to other types if specified.
+         * @param message TeeChatReaction
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeChatReaction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeChatReaction to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeChatReaction
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeChatReaction {
+
+        /** Properties of a TeeChatReaction. */
+        interface $Properties {
+
+            /** TeeChatReaction reaction */
+            reaction?: (string|null);
+
+            /** TeeChatReaction targetMessageId */
+            targetMessageId?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TeeChatReaction. */
+        type $Shape = proto.TeeChatReaction.$Properties;
+    }
+
+    /**
+     * Properties of a TeeChatRequest.
+     * @deprecated Use proto.TeeChatRequest.$Properties instead.
+     */
+    interface ITeeChatRequest extends proto.TeeChatRequest.$Properties {
+    }
+
+    /** Represents a TeeChatRequest. */
+    class TeeChatRequest {
+
+        /**
+         * Constructs a new TeeChatRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeChatRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeChatRequest message. */
+        message?: (proto.TEEMessage.$Properties|null);
+
+        /** TeeChatRequest conversationHistory. */
+        conversationHistory?: (proto.ConversationContext.$Properties|null);
+
+        /** TeeChatRequest additionalContext. */
+        additionalContext?: (proto.TeeChatContext.$Properties|null);
+
+        /** TeeChatRequest configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /** TeeChatRequest aiPersonaMetadata. */
+        aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+        /** TeeChatRequest clientToolSpecs. */
+        clientToolSpecs: proto.TEEClientToolSpec.$Properties[];
+
+        /** TeeChatRequest clientSkills. */
+        clientSkills: proto.TEEClientSkill.$Properties[];
+
+        /** TeeChatRequest clientToolResponses. */
+        clientToolResponses: proto.TEEClientToolResponse.$Properties[];
+
+        /** TeeChatRequest personalizationInfo. */
+        personalizationInfo?: (proto.PersonalizationInfo.$Properties|null);
+
+        /** TeeChatRequest prefixCacheContext. */
+        prefixCacheContext?: (proto.TEEPrefixCacheContext.$Properties|null);
+
+        /**
+         * Creates a new TeeChatRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeChatRequest instance
+         */
+        static create(properties: proto.TeeChatRequest.$Shape): proto.TeeChatRequest & proto.TeeChatRequest.$Shape;
+        static create(properties?: proto.TeeChatRequest.$Properties): proto.TeeChatRequest;
+
+        /**
+         * Encodes the specified TeeChatRequest message. Does not implicitly {@link proto.TeeChatRequest.verify|verify} messages.
+         * @param message TeeChatRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeChatRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeChatRequest message, length delimited. Does not implicitly {@link proto.TeeChatRequest.verify|verify} messages.
+         * @param message TeeChatRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeChatRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeChatRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeChatRequest & proto.TeeChatRequest.$Shape} TeeChatRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeChatRequest & proto.TeeChatRequest.$Shape;
+
+        /**
+         * Decodes a TeeChatRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeChatRequest & proto.TeeChatRequest.$Shape} TeeChatRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeChatRequest & proto.TeeChatRequest.$Shape;
+
+        /**
+         * Verifies a TeeChatRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeChatRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeChatRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeChatRequest;
+
+        /**
+         * Creates a plain object from a TeeChatRequest message. Also converts values to other types if specified.
+         * @param message TeeChatRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeChatRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeChatRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeChatRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeChatRequest {
+
+        /** Properties of a TeeChatRequest. */
+        interface $Properties {
+
+            /** TeeChatRequest message */
+            message?: (proto.TEEMessage.$Properties|null);
+
+            /** TeeChatRequest conversationHistory */
+            conversationHistory?: (proto.ConversationContext.$Properties|null);
+
+            /** TeeChatRequest additionalContext */
+            additionalContext?: (proto.TeeChatContext.$Properties|null);
+
+            /** TeeChatRequest configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** TeeChatRequest aiPersonaMetadata */
+            aiPersonaMetadata?: (proto.AIPersonaMetadata.$Properties|null);
+
+            /** TeeChatRequest clientToolSpecs */
+            clientToolSpecs?: (proto.TEEClientToolSpec.$Properties[]|null);
+
+            /** TeeChatRequest clientSkills */
+            clientSkills?: (proto.TEEClientSkill.$Properties[]|null);
+
+            /** TeeChatRequest clientToolResponses */
+            clientToolResponses?: (proto.TEEClientToolResponse.$Properties[]|null);
+
+            /** TeeChatRequest personalizationInfo */
+            personalizationInfo?: (proto.PersonalizationInfo.$Properties|null);
+
+            /** TeeChatRequest prefixCacheContext */
+            prefixCacheContext?: (proto.TEEPrefixCacheContext.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TeeChatRequest. */
+        type $Shape = {
+          message?: proto.TEEMessage.$Shape|null;
+          conversationHistory?: proto.ConversationContext.$Shape|null;
+          additionalContext?: proto.TeeChatContext.$Shape|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          aiPersonaMetadata?: proto.AIPersonaMetadata.$Shape|null;
+          clientToolSpecs?: proto.TEEClientToolSpec.$Shape[]|null;
+          clientSkills?: proto.TEEClientSkill.$Shape[]|null;
+          clientToolResponses?: proto.TEEClientToolResponse.$Shape[]|null;
+          personalizationInfo?: proto.PersonalizationInfo.$Shape|null;
+          prefixCacheContext?: proto.TEEPrefixCacheContext.$Shape|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a TeeChatResponse.
+     * @deprecated Use proto.TeeChatResponse.$Properties instead.
+     */
+    interface ITeeChatResponse extends proto.TeeChatResponse.$Properties {
+    }
+
+    /** Represents a TeeChatResponse. */
+    class TeeChatResponse {
+
+        /**
+         * Constructs a new TeeChatResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeChatResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeChatResponse response. */
+        response?: (string|null);
+
+        /** TeeChatResponse unifiedResponse. */
+        unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+        /** TeeChatResponse configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /** TeeChatResponse clientToolRequest. */
+        clientToolRequest?: (proto.TeeClientToolRequest.$Properties|null);
+
+        /** TeeChatResponse clientToolRequests. */
+        clientToolRequests: proto.TeeClientToolRequest.$Properties[];
+
+        /** TeeChatResponse messageId. */
+        messageId?: (string|null);
+
+        /** TeeChatResponse reaction. */
+        reaction?: (proto.TeeChatReaction.$Properties|null);
+
+        /** TeeChatResponse messageAddOns. */
+        messageAddOns: proto.TEEMessageAddon.$Properties[];
+
+        /** TeeChatResponse toolCalls. */
+        toolCalls: proto.TEEToolCallInfo.$Properties[];
+
+        /** TeeChatResponse skillUpdates. */
+        skillUpdates: proto.TEEClientSkill.$Properties[];
+
+        /**
+         * Creates a new TeeChatResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeChatResponse instance
+         */
+        static create(properties: proto.TeeChatResponse.$Shape): proto.TeeChatResponse & proto.TeeChatResponse.$Shape;
+        static create(properties?: proto.TeeChatResponse.$Properties): proto.TeeChatResponse;
+
+        /**
+         * Encodes the specified TeeChatResponse message. Does not implicitly {@link proto.TeeChatResponse.verify|verify} messages.
+         * @param message TeeChatResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeChatResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeChatResponse message, length delimited. Does not implicitly {@link proto.TeeChatResponse.verify|verify} messages.
+         * @param message TeeChatResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeChatResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeChatResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeChatResponse & proto.TeeChatResponse.$Shape} TeeChatResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeChatResponse & proto.TeeChatResponse.$Shape;
+
+        /**
+         * Decodes a TeeChatResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeChatResponse & proto.TeeChatResponse.$Shape} TeeChatResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeChatResponse & proto.TeeChatResponse.$Shape;
+
+        /**
+         * Verifies a TeeChatResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeChatResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeChatResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeChatResponse;
+
+        /**
+         * Creates a plain object from a TeeChatResponse message. Also converts values to other types if specified.
+         * @param message TeeChatResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeChatResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeChatResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeChatResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeChatResponse {
+
+        /** Properties of a TeeChatResponse. */
+        interface $Properties {
+
+            /** TeeChatResponse response */
+            response?: (string|null);
+
+            /** TeeChatResponse unifiedResponse */
+            unifiedResponse?: (proto.AIRichResponseUnifiedResponse.$Properties|null);
+
+            /** TeeChatResponse configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** TeeChatResponse clientToolRequest */
+            clientToolRequest?: (proto.TeeClientToolRequest.$Properties|null);
+
+            /** TeeChatResponse clientToolRequests */
+            clientToolRequests?: (proto.TeeClientToolRequest.$Properties[]|null);
+
+            /** TeeChatResponse messageId */
+            messageId?: (string|null);
+
+            /** TeeChatResponse reaction */
+            reaction?: (proto.TeeChatReaction.$Properties|null);
+
+            /** TeeChatResponse messageAddOns */
+            messageAddOns?: (proto.TEEMessageAddon.$Properties[]|null);
+
+            /** TeeChatResponse toolCalls */
+            toolCalls?: (proto.TEEToolCallInfo.$Properties[]|null);
+
+            /** TeeChatResponse skillUpdates */
+            skillUpdates?: (proto.TEEClientSkill.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TeeChatResponse. */
+        type $Shape = {
+          response?: string|null;
+          unifiedResponse?: proto.AIRichResponseUnifiedResponse.$Shape|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          clientToolRequest?: proto.TeeClientToolRequest.$Shape|null;
+          clientToolRequests?: proto.TeeClientToolRequest.$Shape[]|null;
+          messageId?: string|null;
+          reaction?: proto.TeeChatReaction.$Shape|null;
+          messageAddOns?: proto.TEEMessageAddon.$Shape[]|null;
+          toolCalls?: proto.TEEToolCallInfo.$Shape[]|null;
+          skillUpdates?: proto.TEEClientSkill.$Shape[]|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a TeeClientToolRequest.
+     * @deprecated Use proto.TeeClientToolRequest.$Properties instead.
+     */
+    interface ITeeClientToolRequest extends proto.TeeClientToolRequest.$Properties {
+    }
+
+    /** Represents a TeeClientToolRequest. */
+    class TeeClientToolRequest {
+
+        /**
+         * Constructs a new TeeClientToolRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeClientToolRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeClientToolRequest psiRequest. */
+        psiRequest?: (proto.PSIToolRequest.$Properties|null);
+
+        /** TeeClientToolRequest toolName. */
+        toolName?: (string|null);
+
+        /** TeeClientToolRequest toolCallId. */
+        toolCallId?: (string|null);
+
+        /** TeeClientToolRequest argumentsJson. */
+        argumentsJson?: (string|null);
+
+        /**
+         * Creates a new TeeClientToolRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeClientToolRequest instance
+         */
+        static create(properties: proto.TeeClientToolRequest.$Shape): proto.TeeClientToolRequest & proto.TeeClientToolRequest.$Shape;
+        static create(properties?: proto.TeeClientToolRequest.$Properties): proto.TeeClientToolRequest;
+
+        /**
+         * Encodes the specified TeeClientToolRequest message. Does not implicitly {@link proto.TeeClientToolRequest.verify|verify} messages.
+         * @param message TeeClientToolRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeClientToolRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeClientToolRequest message, length delimited. Does not implicitly {@link proto.TeeClientToolRequest.verify|verify} messages.
+         * @param message TeeClientToolRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeClientToolRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeClientToolRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeClientToolRequest & proto.TeeClientToolRequest.$Shape} TeeClientToolRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeClientToolRequest & proto.TeeClientToolRequest.$Shape;
+
+        /**
+         * Decodes a TeeClientToolRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeClientToolRequest & proto.TeeClientToolRequest.$Shape} TeeClientToolRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeClientToolRequest & proto.TeeClientToolRequest.$Shape;
+
+        /**
+         * Verifies a TeeClientToolRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeClientToolRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeClientToolRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeClientToolRequest;
+
+        /**
+         * Creates a plain object from a TeeClientToolRequest message. Also converts values to other types if specified.
+         * @param message TeeClientToolRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeClientToolRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeClientToolRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeClientToolRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeClientToolRequest {
+
+        /** Properties of a TeeClientToolRequest. */
+        interface $Properties {
+
+            /** TeeClientToolRequest psiRequest */
+            psiRequest?: (proto.PSIToolRequest.$Properties|null);
+
+            /** TeeClientToolRequest toolName */
+            toolName?: (string|null);
+
+            /** TeeClientToolRequest toolCallId */
+            toolCallId?: (string|null);
+
+            /** TeeClientToolRequest argumentsJson */
+            argumentsJson?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TeeClientToolRequest. */
+        type $Shape = proto.TeeClientToolRequest.$Properties;
+    }
+
+    /**
+     * Properties of a TeeLabRequest.
+     * @deprecated Use proto.TeeLabRequest.$Properties instead.
+     */
+    interface ITeeLabRequest extends proto.TeeLabRequest.$Properties {
+    }
+
+    /** Represents a TeeLabRequest. */
+    class TeeLabRequest {
+
+        /**
+         * Constructs a new TeeLabRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeLabRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeLabRequest genericRequest. */
+        genericRequest?: (proto.GenericRequest.$Properties|null);
+
+        /** TeeLabRequest aggregationRequest. */
+        aggregationRequest?: (proto.AggregationRequest.$Properties|null);
+
+        /** TeeLabRequest request. */
+        request?: ("genericRequest"|"aggregationRequest");
+
+        /**
+         * Creates a new TeeLabRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeLabRequest instance
+         */
+        static create(properties: proto.TeeLabRequest.$Shape): proto.TeeLabRequest & proto.TeeLabRequest.$Shape;
+        static create(properties?: proto.TeeLabRequest.$Properties): proto.TeeLabRequest;
+
+        /**
+         * Encodes the specified TeeLabRequest message. Does not implicitly {@link proto.TeeLabRequest.verify|verify} messages.
+         * @param message TeeLabRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeLabRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeLabRequest message, length delimited. Does not implicitly {@link proto.TeeLabRequest.verify|verify} messages.
+         * @param message TeeLabRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeLabRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeLabRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeLabRequest & proto.TeeLabRequest.$Shape} TeeLabRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeLabRequest & proto.TeeLabRequest.$Shape;
+
+        /**
+         * Decodes a TeeLabRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeLabRequest & proto.TeeLabRequest.$Shape} TeeLabRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeLabRequest & proto.TeeLabRequest.$Shape;
+
+        /**
+         * Verifies a TeeLabRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeLabRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeLabRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeLabRequest;
+
+        /**
+         * Creates a plain object from a TeeLabRequest message. Also converts values to other types if specified.
+         * @param message TeeLabRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeLabRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeLabRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeLabRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeLabRequest {
+
+        /** Properties of a TeeLabRequest. */
+        interface $Properties {
+
+            /** TeeLabRequest genericRequest */
+            genericRequest?: (proto.GenericRequest.$Properties|null);
+
+            /** TeeLabRequest aggregationRequest */
+            aggregationRequest?: (proto.AggregationRequest.$Properties|null);
+
+            /** TeeLabRequest request */
+            request?: ("genericRequest"|"aggregationRequest");
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TeeLabRequest. */
+        type $Shape = {
+          genericRequest?: proto.GenericRequest.$Shape|null;
+          aggregationRequest?: proto.AggregationRequest.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ request?: undefined; genericRequest?: null; aggregationRequest?: null }|{ request?: "genericRequest"; genericRequest: proto.GenericRequest.$Shape; aggregationRequest?: null }|{ request?: "aggregationRequest"; genericRequest?: null; aggregationRequest: proto.AggregationRequest.$Shape })
+        );
+    }
+
+    /**
+     * Properties of a TeeLabResponse.
+     * @deprecated Use proto.TeeLabResponse.$Properties instead.
+     */
+    interface ITeeLabResponse extends proto.TeeLabResponse.$Properties {
+    }
+
+    /** Represents a TeeLabResponse. */
+    class TeeLabResponse {
+
+        /**
+         * Constructs a new TeeLabResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeeLabResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeeLabResponse genericResponse. */
+        genericResponse?: (proto.GenericResponse.$Properties|null);
+
+        /** TeeLabResponse response. */
+        response?: "genericResponse";
+
+        /**
+         * Creates a new TeeLabResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeeLabResponse instance
+         */
+        static create(properties: proto.TeeLabResponse.$Shape): proto.TeeLabResponse & proto.TeeLabResponse.$Shape;
+        static create(properties?: proto.TeeLabResponse.$Properties): proto.TeeLabResponse;
+
+        /**
+         * Encodes the specified TeeLabResponse message. Does not implicitly {@link proto.TeeLabResponse.verify|verify} messages.
+         * @param message TeeLabResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeeLabResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeeLabResponse message, length delimited. Does not implicitly {@link proto.TeeLabResponse.verify|verify} messages.
+         * @param message TeeLabResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeeLabResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeeLabResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeeLabResponse & proto.TeeLabResponse.$Shape} TeeLabResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeeLabResponse & proto.TeeLabResponse.$Shape;
+
+        /**
+         * Decodes a TeeLabResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeeLabResponse & proto.TeeLabResponse.$Shape} TeeLabResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeeLabResponse & proto.TeeLabResponse.$Shape;
+
+        /**
+         * Verifies a TeeLabResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeeLabResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeeLabResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeeLabResponse;
+
+        /**
+         * Creates a plain object from a TeeLabResponse message. Also converts values to other types if specified.
+         * @param message TeeLabResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeeLabResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeeLabResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeeLabResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeeLabResponse {
+
+        /** Properties of a TeeLabResponse. */
+        interface $Properties {
+
+            /** TeeLabResponse genericResponse */
+            genericResponse?: (proto.GenericResponse.$Properties|null);
+
+            /** TeeLabResponse response */
+            response?: "genericResponse";
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TeeLabResponse. */
+        type $Shape = {
+          genericResponse?: proto.GenericResponse.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ response?: undefined; genericResponse?: null }|{ response?: "genericResponse"; genericResponse: proto.GenericResponse.$Shape })
+        );
+    }
+
+    /**
+     * Properties of a TeePlatformTcb.
+     * @deprecated Use proto.TeePlatformTcb.$Properties instead.
+     */
+    interface ITeePlatformTcb extends proto.TeePlatformTcb.$Properties {
+    }
+
+    /** Represents a TeePlatformTcb. */
+    class TeePlatformTcb {
+
+        /**
+         * Constructs a new TeePlatformTcb.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeePlatformTcb.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeePlatformTcb amdSevSnp. */
+        amdSevSnp?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+        /** TeePlatformTcb tcb. */
+        tcb?: "amdSevSnp";
+
+        /**
+         * Creates a new TeePlatformTcb instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeePlatformTcb instance
+         */
+        static create(properties: proto.TeePlatformTcb.$Shape): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+        static create(properties?: proto.TeePlatformTcb.$Properties): proto.TeePlatformTcb;
+
+        /**
+         * Encodes the specified TeePlatformTcb message. Does not implicitly {@link proto.TeePlatformTcb.verify|verify} messages.
+         * @param message TeePlatformTcb message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeePlatformTcb.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeePlatformTcb message, length delimited. Does not implicitly {@link proto.TeePlatformTcb.verify|verify} messages.
+         * @param message TeePlatformTcb message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeePlatformTcb.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+
+        /**
+         * Verifies a TeePlatformTcb message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeePlatformTcb message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeePlatformTcb
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeePlatformTcb;
+
+        /**
+         * Creates a plain object from a TeePlatformTcb message. Also converts values to other types if specified.
+         * @param message TeePlatformTcb
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeePlatformTcb, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeePlatformTcb to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeePlatformTcb
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeePlatformTcb {
+
+        /** Properties of a TeePlatformTcb. */
+        interface $Properties {
+
+            /** TeePlatformTcb amdSevSnp */
+            amdSevSnp?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+            /** TeePlatformTcb tcb */
+            tcb?: "amdSevSnp";
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TeePlatformTcb. */
+        type $Shape = {
+          amdSevSnp?: proto.AmdSevSnpPolicy.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ tcb?: undefined; amdSevSnp?: null }|{ tcb?: "amdSevSnp"; amdSevSnp: proto.AmdSevSnpPolicy.$Shape })
+        );
     }
 
     /**
@@ -104370,6 +117753,263 @@ export namespace proto {
     }
 
     /**
+     * Properties of a TestRequest.
+     * @deprecated Use proto.TestRequest.$Properties instead.
+     */
+    interface ITestRequest extends proto.TestRequest.$Properties {
+    }
+
+    /** Represents a TestRequest. */
+    class TestRequest {
+
+        /**
+         * Constructs a new TestRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TestRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TestRequest message. */
+        message?: (string|null);
+
+        /** TestRequest maxTokens. */
+        maxTokens?: (number|null);
+
+        /** TestRequest configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /**
+         * Creates a new TestRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TestRequest instance
+         */
+        static create(properties: proto.TestRequest.$Shape): proto.TestRequest & proto.TestRequest.$Shape;
+        static create(properties?: proto.TestRequest.$Properties): proto.TestRequest;
+
+        /**
+         * Encodes the specified TestRequest message. Does not implicitly {@link proto.TestRequest.verify|verify} messages.
+         * @param message TestRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TestRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TestRequest message, length delimited. Does not implicitly {@link proto.TestRequest.verify|verify} messages.
+         * @param message TestRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TestRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TestRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TestRequest & proto.TestRequest.$Shape} TestRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TestRequest & proto.TestRequest.$Shape;
+
+        /**
+         * Decodes a TestRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TestRequest & proto.TestRequest.$Shape} TestRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TestRequest & proto.TestRequest.$Shape;
+
+        /**
+         * Verifies a TestRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TestRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TestRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.TestRequest;
+
+        /**
+         * Creates a plain object from a TestRequest message. Also converts values to other types if specified.
+         * @param message TestRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TestRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TestRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TestRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TestRequest {
+
+        /** Properties of a TestRequest. */
+        interface $Properties {
+
+            /** TestRequest message */
+            message?: (string|null);
+
+            /** TestRequest maxTokens */
+            maxTokens?: (number|null);
+
+            /** TestRequest configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TestRequest. */
+        type $Shape = {
+          message?: string|null;
+          maxTokens?: number|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a TestResponse.
+     * @deprecated Use proto.TestResponse.$Properties instead.
+     */
+    interface ITestResponse extends proto.TestResponse.$Properties {
+    }
+
+    /** Represents a TestResponse. */
+    class TestResponse {
+
+        /**
+         * Constructs a new TestResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TestResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TestResponse response. */
+        response?: (string|null);
+
+        /** TestResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /**
+         * Creates a new TestResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TestResponse instance
+         */
+        static create(properties: proto.TestResponse.$Shape): proto.TestResponse & proto.TestResponse.$Shape;
+        static create(properties?: proto.TestResponse.$Properties): proto.TestResponse;
+
+        /**
+         * Encodes the specified TestResponse message. Does not implicitly {@link proto.TestResponse.verify|verify} messages.
+         * @param message TestResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TestResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TestResponse message, length delimited. Does not implicitly {@link proto.TestResponse.verify|verify} messages.
+         * @param message TestResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TestResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TestResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TestResponse & proto.TestResponse.$Shape} TestResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TestResponse & proto.TestResponse.$Shape;
+
+        /**
+         * Decodes a TestResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TestResponse & proto.TestResponse.$Shape} TestResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TestResponse & proto.TestResponse.$Shape;
+
+        /**
+         * Verifies a TestResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TestResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TestResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.TestResponse;
+
+        /**
+         * Creates a plain object from a TestResponse message. Also converts values to other types if specified.
+         * @param message TestResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TestResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TestResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TestResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TestResponse {
+
+        /** Properties of a TestResponse. */
+        interface $Properties {
+
+            /** TestResponse response */
+            response?: (string|null);
+
+            /** TestResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TestResponse. */
+        type $Shape = proto.TestResponse.$Properties;
+    }
+
+    /**
      * Properties of a ThreadID.
      * @deprecated Use proto.ThreadID.$Properties instead.
      */
@@ -104503,6 +118143,504 @@ export namespace proto {
             /** AI_THREAD value */
             AI_THREAD = 2
         }
+    }
+
+    /**
+     * Properties of a TransparencyPolicy.
+     * @deprecated Use proto.TransparencyPolicy.$Properties instead.
+     */
+    interface ITransparencyPolicy extends proto.TransparencyPolicy.$Properties {
+    }
+
+    /** Represents a TransparencyPolicy. */
+    class TransparencyPolicy {
+
+        /**
+         * Constructs a new TransparencyPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TransparencyPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TransparencyPolicy trustedKeys. */
+        trustedKeys: Uint8Array[];
+
+        /**
+         * Creates a new TransparencyPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TransparencyPolicy instance
+         */
+        static create(properties: proto.TransparencyPolicy.$Shape): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+        static create(properties?: proto.TransparencyPolicy.$Properties): proto.TransparencyPolicy;
+
+        /**
+         * Encodes the specified TransparencyPolicy message. Does not implicitly {@link proto.TransparencyPolicy.verify|verify} messages.
+         * @param message TransparencyPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TransparencyPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TransparencyPolicy message, length delimited. Does not implicitly {@link proto.TransparencyPolicy.verify|verify} messages.
+         * @param message TransparencyPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TransparencyPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+
+        /**
+         * Verifies a TransparencyPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TransparencyPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TransparencyPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.TransparencyPolicy;
+
+        /**
+         * Creates a plain object from a TransparencyPolicy message. Also converts values to other types if specified.
+         * @param message TransparencyPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TransparencyPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TransparencyPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TransparencyPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyPolicy {
+
+        /** Properties of a TransparencyPolicy. */
+        interface $Properties {
+
+            /** TransparencyPolicy trustedKeys */
+            trustedKeys?: (Uint8Array[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TransparencyPolicy. */
+        type $Shape = proto.TransparencyPolicy.$Properties;
+    }
+
+    /**
+     * Properties of a TransparencyReport.
+     * @deprecated Use proto.TransparencyReport.$Properties instead.
+     */
+    interface ITransparencyReport extends proto.TransparencyReport.$Properties {
+    }
+
+    /** Represents a TransparencyReport. */
+    class TransparencyReport {
+
+        /**
+         * Constructs a new TransparencyReport.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TransparencyReport.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TransparencyReport attestationBundles. */
+        attestationBundles: Uint8Array[];
+
+        /** TransparencyReport localServiceStreams. */
+        localServiceStreams: proto.LocalServiceStream.$Properties[];
+
+        /**
+         * Creates a new TransparencyReport instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TransparencyReport instance
+         */
+        static create(properties: proto.TransparencyReport.$Shape): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+        static create(properties?: proto.TransparencyReport.$Properties): proto.TransparencyReport;
+
+        /**
+         * Encodes the specified TransparencyReport message. Does not implicitly {@link proto.TransparencyReport.verify|verify} messages.
+         * @param message TransparencyReport message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TransparencyReport.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TransparencyReport message, length delimited. Does not implicitly {@link proto.TransparencyReport.verify|verify} messages.
+         * @param message TransparencyReport message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TransparencyReport.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TransparencyReport & proto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TransparencyReport & proto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+
+        /**
+         * Verifies a TransparencyReport message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TransparencyReport message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TransparencyReport
+         */
+        static fromObject(object: { [k: string]: any }): proto.TransparencyReport;
+
+        /**
+         * Creates a plain object from a TransparencyReport message. Also converts values to other types if specified.
+         * @param message TransparencyReport
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TransparencyReport, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TransparencyReport to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TransparencyReport
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyReport {
+
+        /** Properties of a TransparencyReport. */
+        interface $Properties {
+
+            /** TransparencyReport attestationBundles */
+            attestationBundles?: (Uint8Array[]|null);
+
+            /** TransparencyReport localServiceStreams */
+            localServiceStreams?: (proto.LocalServiceStream.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TransparencyReport. */
+        type $Shape = proto.TransparencyReport.$Properties;
+    }
+
+    /**
+     * Properties of a TrustedNode.
+     * @deprecated Use proto.TrustedNode.$Properties instead.
+     */
+    interface ITrustedNode extends proto.TrustedNode.$Properties {
+    }
+
+    /** Represents a TrustedNode. */
+    class TrustedNode {
+
+        /**
+         * Constructs a new TrustedNode.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TrustedNode.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TrustedNode nodeServiceName. */
+        nodeServiceName?: (string|null);
+
+        /** TrustedNode nodeIdentity. */
+        nodeIdentity?: (proto.NodeIdentity.$Properties|null);
+
+        /** TrustedNode nodeToken. */
+        nodeToken?: (proto.NodeToken.$Properties|null);
+
+        /** TrustedNode trustedNodes. */
+        trustedNodes: proto.TrustedNode.$Properties[];
+
+        /**
+         * Creates a new TrustedNode instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TrustedNode instance
+         */
+        static create(properties: proto.TrustedNode.$Shape): proto.TrustedNode & proto.TrustedNode.$Shape;
+        static create(properties?: proto.TrustedNode.$Properties): proto.TrustedNode;
+
+        /**
+         * Encodes the specified TrustedNode message. Does not implicitly {@link proto.TrustedNode.verify|verify} messages.
+         * @param message TrustedNode message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TrustedNode.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TrustedNode message, length delimited. Does not implicitly {@link proto.TrustedNode.verify|verify} messages.
+         * @param message TrustedNode message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TrustedNode.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TrustedNode & proto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TrustedNode & proto.TrustedNode.$Shape;
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TrustedNode & proto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TrustedNode & proto.TrustedNode.$Shape;
+
+        /**
+         * Verifies a TrustedNode message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TrustedNode message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TrustedNode
+         */
+        static fromObject(object: { [k: string]: any }): proto.TrustedNode;
+
+        /**
+         * Creates a plain object from a TrustedNode message. Also converts values to other types if specified.
+         * @param message TrustedNode
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TrustedNode, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TrustedNode to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TrustedNode
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNode {
+
+        /** Properties of a TrustedNode. */
+        interface $Properties {
+
+            /** TrustedNode nodeServiceName */
+            nodeServiceName?: (string|null);
+
+            /** TrustedNode nodeIdentity */
+            nodeIdentity?: (proto.NodeIdentity.$Properties|null);
+
+            /** TrustedNode nodeToken */
+            nodeToken?: (proto.NodeToken.$Properties|null);
+
+            /** TrustedNode trustedNodes */
+            trustedNodes?: (proto.TrustedNode.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TrustedNode. */
+        type $Shape = proto.TrustedNode.$Properties;
+    }
+
+    /**
+     * Properties of a TrustedNodePolicy.
+     * @deprecated Use proto.TrustedNodePolicy.$Properties instead.
+     */
+    interface ITrustedNodePolicy extends proto.TrustedNodePolicy.$Properties {
+    }
+
+    /** Represents a TrustedNodePolicy. */
+    class TrustedNodePolicy {
+
+        /**
+         * Constructs a new TrustedNodePolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TrustedNodePolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TrustedNodePolicy requestName. */
+        requestName?: (string|null);
+
+        /** TrustedNodePolicy trustedNodes. */
+        trustedNodes: proto.TrustedNode.$Properties[];
+
+        /**
+         * Creates a new TrustedNodePolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TrustedNodePolicy instance
+         */
+        static create(properties: proto.TrustedNodePolicy.$Shape): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+        static create(properties?: proto.TrustedNodePolicy.$Properties): proto.TrustedNodePolicy;
+
+        /**
+         * Encodes the specified TrustedNodePolicy message. Does not implicitly {@link proto.TrustedNodePolicy.verify|verify} messages.
+         * @param message TrustedNodePolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TrustedNodePolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TrustedNodePolicy message, length delimited. Does not implicitly {@link proto.TrustedNodePolicy.verify|verify} messages.
+         * @param message TrustedNodePolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TrustedNodePolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+
+        /**
+         * Verifies a TrustedNodePolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TrustedNodePolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TrustedNodePolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.TrustedNodePolicy;
+
+        /**
+         * Creates a plain object from a TrustedNodePolicy message. Also converts values to other types if specified.
+         * @param message TrustedNodePolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TrustedNodePolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TrustedNodePolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TrustedNodePolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNodePolicy {
+
+        /** Properties of a TrustedNodePolicy. */
+        interface $Properties {
+
+            /** TrustedNodePolicy requestName */
+            requestName?: (string|null);
+
+            /** TrustedNodePolicy trustedNodes */
+            trustedNodes?: (proto.TrustedNode.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TrustedNodePolicy. */
+        type $Shape = proto.TrustedNodePolicy.$Properties;
     }
 
     /**
@@ -105011,6 +119149,271 @@ export namespace proto {
 
             /** Shape of an UrlTrackingMapElement. */
             type $Shape = proto.UrlTrackingMap.UrlTrackingMapElement.$Properties;
+        }
+    }
+
+    /**
+     * Properties of a UserDataAccessProvisioningRequest.
+     * @deprecated Use proto.UserDataAccessProvisioningRequest.$Properties instead.
+     */
+    interface IUserDataAccessProvisioningRequest extends proto.UserDataAccessProvisioningRequest.$Properties {
+    }
+
+    /** Represents a UserDataAccessProvisioningRequest. */
+    class UserDataAccessProvisioningRequest {
+
+        /**
+         * Constructs a new UserDataAccessProvisioningRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.UserDataAccessProvisioningRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** UserDataAccessProvisioningRequest userJid. */
+        userJid?: (string|null);
+
+        /** UserDataAccessProvisioningRequest labyrinthReadBundle. */
+        labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
+
+        /** UserDataAccessProvisioningRequest userRootKey. */
+        userRootKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new UserDataAccessProvisioningRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns UserDataAccessProvisioningRequest instance
+         */
+        static create(properties: proto.UserDataAccessProvisioningRequest.$Shape): proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape;
+        static create(properties?: proto.UserDataAccessProvisioningRequest.$Properties): proto.UserDataAccessProvisioningRequest;
+
+        /**
+         * Encodes the specified UserDataAccessProvisioningRequest message. Does not implicitly {@link proto.UserDataAccessProvisioningRequest.verify|verify} messages.
+         * @param message UserDataAccessProvisioningRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.UserDataAccessProvisioningRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified UserDataAccessProvisioningRequest message, length delimited. Does not implicitly {@link proto.UserDataAccessProvisioningRequest.verify|verify} messages.
+         * @param message UserDataAccessProvisioningRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.UserDataAccessProvisioningRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a UserDataAccessProvisioningRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape} UserDataAccessProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape;
+
+        /**
+         * Decodes a UserDataAccessProvisioningRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape} UserDataAccessProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.UserDataAccessProvisioningRequest & proto.UserDataAccessProvisioningRequest.$Shape;
+
+        /**
+         * Verifies a UserDataAccessProvisioningRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a UserDataAccessProvisioningRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns UserDataAccessProvisioningRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.UserDataAccessProvisioningRequest;
+
+        /**
+         * Creates a plain object from a UserDataAccessProvisioningRequest message. Also converts values to other types if specified.
+         * @param message UserDataAccessProvisioningRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.UserDataAccessProvisioningRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this UserDataAccessProvisioningRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for UserDataAccessProvisioningRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace UserDataAccessProvisioningRequest {
+
+        /** Properties of a UserDataAccessProvisioningRequest. */
+        interface $Properties {
+
+            /** UserDataAccessProvisioningRequest userJid */
+            userJid?: (string|null);
+
+            /** UserDataAccessProvisioningRequest labyrinthReadBundle */
+            labyrinthReadBundle?: (proto.TEELabyrinthReadBundle.$Properties|null);
+
+            /** UserDataAccessProvisioningRequest userRootKey */
+            userRootKey?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a UserDataAccessProvisioningRequest. */
+        type $Shape = proto.UserDataAccessProvisioningRequest.$Properties;
+    }
+
+    /**
+     * Properties of a UserDataAccessProvisioningResponse.
+     * @deprecated Use proto.UserDataAccessProvisioningResponse.$Properties instead.
+     */
+    interface IUserDataAccessProvisioningResponse extends proto.UserDataAccessProvisioningResponse.$Properties {
+    }
+
+    /** Represents a UserDataAccessProvisioningResponse. */
+    class UserDataAccessProvisioningResponse {
+
+        /**
+         * Constructs a new UserDataAccessProvisioningResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.UserDataAccessProvisioningResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** UserDataAccessProvisioningResponse status. */
+        status?: (proto.UserDataAccessProvisioningResponse.Status|null);
+
+        /**
+         * Creates a new UserDataAccessProvisioningResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns UserDataAccessProvisioningResponse instance
+         */
+        static create(properties: proto.UserDataAccessProvisioningResponse.$Shape): proto.UserDataAccessProvisioningResponse & proto.UserDataAccessProvisioningResponse.$Shape;
+        static create(properties?: proto.UserDataAccessProvisioningResponse.$Properties): proto.UserDataAccessProvisioningResponse;
+
+        /**
+         * Encodes the specified UserDataAccessProvisioningResponse message. Does not implicitly {@link proto.UserDataAccessProvisioningResponse.verify|verify} messages.
+         * @param message UserDataAccessProvisioningResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.UserDataAccessProvisioningResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified UserDataAccessProvisioningResponse message, length delimited. Does not implicitly {@link proto.UserDataAccessProvisioningResponse.verify|verify} messages.
+         * @param message UserDataAccessProvisioningResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.UserDataAccessProvisioningResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a UserDataAccessProvisioningResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.UserDataAccessProvisioningResponse & proto.UserDataAccessProvisioningResponse.$Shape} UserDataAccessProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.UserDataAccessProvisioningResponse & proto.UserDataAccessProvisioningResponse.$Shape;
+
+        /**
+         * Decodes a UserDataAccessProvisioningResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.UserDataAccessProvisioningResponse & proto.UserDataAccessProvisioningResponse.$Shape} UserDataAccessProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.UserDataAccessProvisioningResponse & proto.UserDataAccessProvisioningResponse.$Shape;
+
+        /**
+         * Verifies a UserDataAccessProvisioningResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a UserDataAccessProvisioningResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns UserDataAccessProvisioningResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.UserDataAccessProvisioningResponse;
+
+        /**
+         * Creates a plain object from a UserDataAccessProvisioningResponse message. Also converts values to other types if specified.
+         * @param message UserDataAccessProvisioningResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.UserDataAccessProvisioningResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this UserDataAccessProvisioningResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for UserDataAccessProvisioningResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace UserDataAccessProvisioningResponse {
+
+        /** Properties of a UserDataAccessProvisioningResponse. */
+        interface $Properties {
+
+            /** UserDataAccessProvisioningResponse status */
+            status?: (proto.UserDataAccessProvisioningResponse.Status|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a UserDataAccessProvisioningResponse. */
+        type $Shape = proto.UserDataAccessProvisioningResponse.$Properties;
+
+        /** Status enum. */
+        enum Status {
+
+            /** STATUS_UNKNOWN value */
+            STATUS_UNKNOWN = 0,
+
+            /** STORED value */
+            STORED = 1,
+
+            /** INVALID value */
+            INVALID = 2,
+
+            /** AUTH_REQUIRED value */
+            AUTH_REQUIRED = 3,
+
+            /** RETRY value */
+            RETRY = 4
         }
     }
 
@@ -105858,6 +120261,379 @@ export namespace proto {
     }
 
     /**
+     * Properties of a ViolationRecord.
+     * @deprecated Use proto.ViolationRecord.$Properties instead.
+     */
+    interface IViolationRecord extends proto.ViolationRecord.$Properties {
+    }
+
+    /** Represents a ViolationRecord. */
+    class ViolationRecord {
+
+        /**
+         * Constructs a new ViolationRecord.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ViolationRecord.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ViolationRecord violationTsMs. */
+        violationTsMs?: (number|Long|null);
+
+        /** ViolationRecord status. */
+        status?: (proto.ViolationStatus|null);
+
+        /**
+         * Creates a new ViolationRecord instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ViolationRecord instance
+         */
+        static create(properties: proto.ViolationRecord.$Shape): proto.ViolationRecord & proto.ViolationRecord.$Shape;
+        static create(properties?: proto.ViolationRecord.$Properties): proto.ViolationRecord;
+
+        /**
+         * Encodes the specified ViolationRecord message. Does not implicitly {@link proto.ViolationRecord.verify|verify} messages.
+         * @param message ViolationRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ViolationRecord.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ViolationRecord message, length delimited. Does not implicitly {@link proto.ViolationRecord.verify|verify} messages.
+         * @param message ViolationRecord message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ViolationRecord.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ViolationRecord message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ViolationRecord & proto.ViolationRecord.$Shape} ViolationRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ViolationRecord & proto.ViolationRecord.$Shape;
+
+        /**
+         * Decodes a ViolationRecord message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ViolationRecord & proto.ViolationRecord.$Shape} ViolationRecord
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ViolationRecord & proto.ViolationRecord.$Shape;
+
+        /**
+         * Verifies a ViolationRecord message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ViolationRecord message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ViolationRecord
+         */
+        static fromObject(object: { [k: string]: any }): proto.ViolationRecord;
+
+        /**
+         * Creates a plain object from a ViolationRecord message. Also converts values to other types if specified.
+         * @param message ViolationRecord
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ViolationRecord, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ViolationRecord to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ViolationRecord
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ViolationRecord {
+
+        /** Properties of a ViolationRecord. */
+        interface $Properties {
+
+            /** ViolationRecord violationTsMs */
+            violationTsMs?: (number|Long|null);
+
+            /** ViolationRecord status */
+            status?: (proto.ViolationStatus|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a ViolationRecord. */
+        type $Shape = proto.ViolationRecord.$Properties;
+    }
+
+    /**
+     * Properties of a ViolationSignal.
+     * @deprecated Use proto.ViolationSignal.$Properties instead.
+     */
+    interface IViolationSignal extends proto.ViolationSignal.$Properties {
+    }
+
+    /** Represents a ViolationSignal. */
+    class ViolationSignal {
+
+        /**
+         * Constructs a new ViolationSignal.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ViolationSignal.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ViolationSignal status. */
+        status?: (proto.ViolationStatus|null);
+
+        /**
+         * Creates a new ViolationSignal instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ViolationSignal instance
+         */
+        static create(properties: proto.ViolationSignal.$Shape): proto.ViolationSignal & proto.ViolationSignal.$Shape;
+        static create(properties?: proto.ViolationSignal.$Properties): proto.ViolationSignal;
+
+        /**
+         * Encodes the specified ViolationSignal message. Does not implicitly {@link proto.ViolationSignal.verify|verify} messages.
+         * @param message ViolationSignal message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ViolationSignal.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ViolationSignal message, length delimited. Does not implicitly {@link proto.ViolationSignal.verify|verify} messages.
+         * @param message ViolationSignal message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ViolationSignal.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ViolationSignal message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ViolationSignal & proto.ViolationSignal.$Shape} ViolationSignal
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ViolationSignal & proto.ViolationSignal.$Shape;
+
+        /**
+         * Decodes a ViolationSignal message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ViolationSignal & proto.ViolationSignal.$Shape} ViolationSignal
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ViolationSignal & proto.ViolationSignal.$Shape;
+
+        /**
+         * Verifies a ViolationSignal message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ViolationSignal message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ViolationSignal
+         */
+        static fromObject(object: { [k: string]: any }): proto.ViolationSignal;
+
+        /**
+         * Creates a plain object from a ViolationSignal message. Also converts values to other types if specified.
+         * @param message ViolationSignal
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ViolationSignal, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ViolationSignal to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ViolationSignal
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ViolationSignal {
+
+        /** Properties of a ViolationSignal. */
+        interface $Properties {
+
+            /** ViolationSignal status */
+            status?: (proto.ViolationStatus|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a ViolationSignal. */
+        type $Shape = proto.ViolationSignal.$Properties;
+    }
+
+    /**
+     * Properties of a ViolationState.
+     * @deprecated Use proto.ViolationState.$Properties instead.
+     */
+    interface IViolationState extends proto.ViolationState.$Properties {
+    }
+
+    /** Represents a ViolationState. */
+    class ViolationState {
+
+        /**
+         * Constructs a new ViolationState.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ViolationState.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ViolationState violations. */
+        violations: proto.ViolationRecord.$Properties[];
+
+        /**
+         * Creates a new ViolationState instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ViolationState instance
+         */
+        static create(properties: proto.ViolationState.$Shape): proto.ViolationState & proto.ViolationState.$Shape;
+        static create(properties?: proto.ViolationState.$Properties): proto.ViolationState;
+
+        /**
+         * Encodes the specified ViolationState message. Does not implicitly {@link proto.ViolationState.verify|verify} messages.
+         * @param message ViolationState message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ViolationState.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ViolationState message, length delimited. Does not implicitly {@link proto.ViolationState.verify|verify} messages.
+         * @param message ViolationState message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ViolationState.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ViolationState message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ViolationState & proto.ViolationState.$Shape} ViolationState
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ViolationState & proto.ViolationState.$Shape;
+
+        /**
+         * Decodes a ViolationState message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ViolationState & proto.ViolationState.$Shape} ViolationState
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ViolationState & proto.ViolationState.$Shape;
+
+        /**
+         * Verifies a ViolationState message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ViolationState message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ViolationState
+         */
+        static fromObject(object: { [k: string]: any }): proto.ViolationState;
+
+        /**
+         * Creates a plain object from a ViolationState message. Also converts values to other types if specified.
+         * @param message ViolationState
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ViolationState, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ViolationState to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ViolationState
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ViolationState {
+
+        /** Properties of a ViolationState. */
+        interface $Properties {
+
+            /** ViolationState violations */
+            violations?: (proto.ViolationRecord.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a ViolationState. */
+        type $Shape = proto.ViolationState.$Properties;
+    }
+
+    /** ViolationStatus enum. */
+    enum ViolationStatus {
+
+        /** VIOLATION_STATUS_UNKNOWN value */
+        VIOLATION_STATUS_UNKNOWN = 0,
+
+        /** NO_VIOLATION value */
+        NO_VIOLATION = 1,
+
+        /** VIOLATION value */
+        VIOLATION = 2,
+
+        /** VIOLATION_CYS value */
+        VIOLATION_CYS = 3
+    }
+
+    /**
      * Properties of a VirtualDeviceOutput.
      * @deprecated Use proto.VirtualDeviceOutput.$Properties instead.
      */
@@ -106008,6 +120784,706 @@ export namespace proto {
 
         /** Shape of a VirtualDeviceOutput. */
         type $Shape = proto.VirtualDeviceOutput.$Properties;
+    }
+
+    /**
+     * Properties of a VoiceSessionRequest.
+     * @deprecated Use proto.VoiceSessionRequest.$Properties instead.
+     */
+    interface IVoiceSessionRequest extends proto.VoiceSessionRequest.$Properties {
+    }
+
+    /** Represents a VoiceSessionRequest. */
+    class VoiceSessionRequest {
+
+        /**
+         * Constructs a new VoiceSessionRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.VoiceSessionRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** VoiceSessionRequest requestBytes. */
+        requestBytes?: (Uint8Array|null);
+
+        /**
+         * Creates a new VoiceSessionRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns VoiceSessionRequest instance
+         */
+        static create(properties: proto.VoiceSessionRequest.$Shape): proto.VoiceSessionRequest & proto.VoiceSessionRequest.$Shape;
+        static create(properties?: proto.VoiceSessionRequest.$Properties): proto.VoiceSessionRequest;
+
+        /**
+         * Encodes the specified VoiceSessionRequest message. Does not implicitly {@link proto.VoiceSessionRequest.verify|verify} messages.
+         * @param message VoiceSessionRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.VoiceSessionRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified VoiceSessionRequest message, length delimited. Does not implicitly {@link proto.VoiceSessionRequest.verify|verify} messages.
+         * @param message VoiceSessionRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.VoiceSessionRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a VoiceSessionRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.VoiceSessionRequest & proto.VoiceSessionRequest.$Shape} VoiceSessionRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.VoiceSessionRequest & proto.VoiceSessionRequest.$Shape;
+
+        /**
+         * Decodes a VoiceSessionRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.VoiceSessionRequest & proto.VoiceSessionRequest.$Shape} VoiceSessionRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.VoiceSessionRequest & proto.VoiceSessionRequest.$Shape;
+
+        /**
+         * Verifies a VoiceSessionRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a VoiceSessionRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns VoiceSessionRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.VoiceSessionRequest;
+
+        /**
+         * Creates a plain object from a VoiceSessionRequest message. Also converts values to other types if specified.
+         * @param message VoiceSessionRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.VoiceSessionRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this VoiceSessionRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for VoiceSessionRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace VoiceSessionRequest {
+
+        /** Properties of a VoiceSessionRequest. */
+        interface $Properties {
+
+            /** VoiceSessionRequest requestBytes */
+            requestBytes?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a VoiceSessionRequest. */
+        type $Shape = proto.VoiceSessionRequest.$Properties;
+    }
+
+    /**
+     * Properties of a VoiceSessionResponse.
+     * @deprecated Use proto.VoiceSessionResponse.$Properties instead.
+     */
+    interface IVoiceSessionResponse extends proto.VoiceSessionResponse.$Properties {
+    }
+
+    /** Represents a VoiceSessionResponse. */
+    class VoiceSessionResponse {
+
+        /**
+         * Constructs a new VoiceSessionResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.VoiceSessionResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** VoiceSessionResponse responseBytes. */
+        responseBytes?: (Uint8Array|null);
+
+        /**
+         * Creates a new VoiceSessionResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns VoiceSessionResponse instance
+         */
+        static create(properties: proto.VoiceSessionResponse.$Shape): proto.VoiceSessionResponse & proto.VoiceSessionResponse.$Shape;
+        static create(properties?: proto.VoiceSessionResponse.$Properties): proto.VoiceSessionResponse;
+
+        /**
+         * Encodes the specified VoiceSessionResponse message. Does not implicitly {@link proto.VoiceSessionResponse.verify|verify} messages.
+         * @param message VoiceSessionResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.VoiceSessionResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified VoiceSessionResponse message, length delimited. Does not implicitly {@link proto.VoiceSessionResponse.verify|verify} messages.
+         * @param message VoiceSessionResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.VoiceSessionResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a VoiceSessionResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.VoiceSessionResponse & proto.VoiceSessionResponse.$Shape} VoiceSessionResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.VoiceSessionResponse & proto.VoiceSessionResponse.$Shape;
+
+        /**
+         * Decodes a VoiceSessionResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.VoiceSessionResponse & proto.VoiceSessionResponse.$Shape} VoiceSessionResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.VoiceSessionResponse & proto.VoiceSessionResponse.$Shape;
+
+        /**
+         * Verifies a VoiceSessionResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a VoiceSessionResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns VoiceSessionResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.VoiceSessionResponse;
+
+        /**
+         * Creates a plain object from a VoiceSessionResponse message. Also converts values to other types if specified.
+         * @param message VoiceSessionResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.VoiceSessionResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this VoiceSessionResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for VoiceSessionResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace VoiceSessionResponse {
+
+        /** Properties of a VoiceSessionResponse. */
+        interface $Properties {
+
+            /** VoiceSessionResponse responseBytes */
+            responseBytes?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a VoiceSessionResponse. */
+        type $Shape = proto.VoiceSessionResponse.$Properties;
+    }
+
+    /**
+     * Properties of a WAConversation.
+     * @deprecated Use proto.WAConversation.$Properties instead.
+     */
+    interface IWAConversation extends proto.WAConversation.$Properties {
+    }
+
+    /** Represents a WAConversation. */
+    class WAConversation {
+
+        /**
+         * Constructs a new WAConversation.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.WAConversation.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** WAConversation type. */
+        type?: (proto.ConversationType|null);
+
+        /** WAConversation conversationName. */
+        conversationName?: (string|null);
+
+        /** WAConversation isAgentConversation. */
+        isAgentConversation?: (boolean|null);
+
+        /** WAConversation chatJid. */
+        chatJid?: (string|null);
+
+        /** WAConversation chatInfo. */
+        chatInfo?: (proto.TEEChatInfo.$Properties|null);
+
+        /** WAConversation messages. */
+        messages: proto.WAMessage.$Properties[];
+
+        /**
+         * Creates a new WAConversation instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WAConversation instance
+         */
+        static create(properties: proto.WAConversation.$Shape): proto.WAConversation & proto.WAConversation.$Shape;
+        static create(properties?: proto.WAConversation.$Properties): proto.WAConversation;
+
+        /**
+         * Encodes the specified WAConversation message. Does not implicitly {@link proto.WAConversation.verify|verify} messages.
+         * @param message WAConversation message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.WAConversation.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WAConversation message, length delimited. Does not implicitly {@link proto.WAConversation.verify|verify} messages.
+         * @param message WAConversation message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.WAConversation.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WAConversation message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.WAConversation & proto.WAConversation.$Shape} WAConversation
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.WAConversation & proto.WAConversation.$Shape;
+
+        /**
+         * Decodes a WAConversation message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.WAConversation & proto.WAConversation.$Shape} WAConversation
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.WAConversation & proto.WAConversation.$Shape;
+
+        /**
+         * Verifies a WAConversation message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WAConversation message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WAConversation
+         */
+        static fromObject(object: { [k: string]: any }): proto.WAConversation;
+
+        /**
+         * Creates a plain object from a WAConversation message. Also converts values to other types if specified.
+         * @param message WAConversation
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.WAConversation, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WAConversation to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for WAConversation
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace WAConversation {
+
+        /** Properties of a WAConversation. */
+        interface $Properties {
+
+            /** WAConversation type */
+            type?: (proto.ConversationType|null);
+
+            /** WAConversation conversationName */
+            conversationName?: (string|null);
+
+            /** WAConversation isAgentConversation */
+            isAgentConversation?: (boolean|null);
+
+            /** WAConversation chatJid */
+            chatJid?: (string|null);
+
+            /** WAConversation chatInfo */
+            chatInfo?: (proto.TEEChatInfo.$Properties|null);
+
+            /** WAConversation messages */
+            messages?: (proto.WAMessage.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a WAConversation. */
+        type $Shape = proto.WAConversation.$Properties;
+    }
+
+    /**
+     * Properties of a WAMessage.
+     * @deprecated Use proto.WAMessage.$Properties instead.
+     */
+    interface IWAMessage extends proto.WAMessage.$Properties {
+    }
+
+    /** Represents a WAMessage. */
+    class WAMessage {
+
+        /**
+         * Constructs a new WAMessage.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.WAMessage.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** WAMessage webMessageInfo. */
+        webMessageInfo?: (Uint8Array|null);
+
+        /** WAMessage additionalInfo. */
+        additionalInfo?: (proto.WAMessageAdditionalInfo.$Properties|null);
+
+        /**
+         * Creates a new WAMessage instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WAMessage instance
+         */
+        static create(properties: proto.WAMessage.$Shape): proto.WAMessage & proto.WAMessage.$Shape;
+        static create(properties?: proto.WAMessage.$Properties): proto.WAMessage;
+
+        /**
+         * Encodes the specified WAMessage message. Does not implicitly {@link proto.WAMessage.verify|verify} messages.
+         * @param message WAMessage message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.WAMessage.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WAMessage message, length delimited. Does not implicitly {@link proto.WAMessage.verify|verify} messages.
+         * @param message WAMessage message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.WAMessage.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WAMessage message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.WAMessage & proto.WAMessage.$Shape} WAMessage
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.WAMessage & proto.WAMessage.$Shape;
+
+        /**
+         * Decodes a WAMessage message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.WAMessage & proto.WAMessage.$Shape} WAMessage
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.WAMessage & proto.WAMessage.$Shape;
+
+        /**
+         * Verifies a WAMessage message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WAMessage message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WAMessage
+         */
+        static fromObject(object: { [k: string]: any }): proto.WAMessage;
+
+        /**
+         * Creates a plain object from a WAMessage message. Also converts values to other types if specified.
+         * @param message WAMessage
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.WAMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WAMessage to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for WAMessage
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace WAMessage {
+
+        /** Properties of a WAMessage. */
+        interface $Properties {
+
+            /** WAMessage webMessageInfo */
+            webMessageInfo?: (Uint8Array|null);
+
+            /** WAMessage additionalInfo */
+            additionalInfo?: (proto.WAMessageAdditionalInfo.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a WAMessage. */
+        type $Shape = proto.WAMessage.$Properties;
+    }
+
+    /**
+     * Properties of a WAMessageAdditionalInfo.
+     * @deprecated Use proto.WAMessageAdditionalInfo.$Properties instead.
+     */
+    interface IWAMessageAdditionalInfo extends proto.WAMessageAdditionalInfo.$Properties {
+    }
+
+    /** Represents a WAMessageAdditionalInfo. */
+    class WAMessageAdditionalInfo {
+
+        /**
+         * Constructs a new WAMessageAdditionalInfo.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.WAMessageAdditionalInfo.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** WAMessageAdditionalInfo messageId. */
+        messageId?: (string|null);
+
+        /** WAMessageAdditionalInfo senderJid. */
+        senderJid?: (string|null);
+
+        /** WAMessageAdditionalInfo senderDeviceId. */
+        senderDeviceId?: (number|null);
+
+        /** WAMessageAdditionalInfo timestampSeconds. */
+        timestampSeconds?: (number|Long|null);
+
+        /** WAMessageAdditionalInfo isUnreadMessage. */
+        isUnreadMessage?: (boolean|null);
+
+        /** WAMessageAdditionalInfo distances. */
+        distances: number[];
+
+        /** WAMessageAdditionalInfo expandedFromMessageIds. */
+        expandedFromMessageIds: string[];
+
+        /** WAMessageAdditionalInfo toolCallInfo. */
+        toolCallInfo: proto.TEEToolCallInfo.$Properties[];
+
+        /** WAMessageAdditionalInfo mediaDigest. */
+        mediaDigest?: (Uint8Array|null);
+
+        /** WAMessageAdditionalInfo role. */
+        role?: (proto.ChatRole|null);
+
+        /** WAMessageAdditionalInfo retrievalRank. */
+        retrievalRank?: (number|null);
+
+        /** WAMessageAdditionalInfo mediaDigestSource. */
+        mediaDigestSource?: (proto.WAMessageAdditionalInfo.MediaDigestSource|null);
+
+        /**
+         * Creates a new WAMessageAdditionalInfo instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WAMessageAdditionalInfo instance
+         */
+        static create(properties: proto.WAMessageAdditionalInfo.$Shape): proto.WAMessageAdditionalInfo & proto.WAMessageAdditionalInfo.$Shape;
+        static create(properties?: proto.WAMessageAdditionalInfo.$Properties): proto.WAMessageAdditionalInfo;
+
+        /**
+         * Encodes the specified WAMessageAdditionalInfo message. Does not implicitly {@link proto.WAMessageAdditionalInfo.verify|verify} messages.
+         * @param message WAMessageAdditionalInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.WAMessageAdditionalInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WAMessageAdditionalInfo message, length delimited. Does not implicitly {@link proto.WAMessageAdditionalInfo.verify|verify} messages.
+         * @param message WAMessageAdditionalInfo message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.WAMessageAdditionalInfo.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WAMessageAdditionalInfo message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.WAMessageAdditionalInfo & proto.WAMessageAdditionalInfo.$Shape} WAMessageAdditionalInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.WAMessageAdditionalInfo & proto.WAMessageAdditionalInfo.$Shape;
+
+        /**
+         * Decodes a WAMessageAdditionalInfo message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.WAMessageAdditionalInfo & proto.WAMessageAdditionalInfo.$Shape} WAMessageAdditionalInfo
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.WAMessageAdditionalInfo & proto.WAMessageAdditionalInfo.$Shape;
+
+        /**
+         * Verifies a WAMessageAdditionalInfo message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WAMessageAdditionalInfo message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WAMessageAdditionalInfo
+         */
+        static fromObject(object: { [k: string]: any }): proto.WAMessageAdditionalInfo;
+
+        /**
+         * Creates a plain object from a WAMessageAdditionalInfo message. Also converts values to other types if specified.
+         * @param message WAMessageAdditionalInfo
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.WAMessageAdditionalInfo, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WAMessageAdditionalInfo to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for WAMessageAdditionalInfo
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace WAMessageAdditionalInfo {
+
+        /** Properties of a WAMessageAdditionalInfo. */
+        interface $Properties {
+
+            /** WAMessageAdditionalInfo messageId */
+            messageId?: (string|null);
+
+            /** WAMessageAdditionalInfo senderJid */
+            senderJid?: (string|null);
+
+            /** WAMessageAdditionalInfo senderDeviceId */
+            senderDeviceId?: (number|null);
+
+            /** WAMessageAdditionalInfo timestampSeconds */
+            timestampSeconds?: (number|Long|null);
+
+            /** WAMessageAdditionalInfo isUnreadMessage */
+            isUnreadMessage?: (boolean|null);
+
+            /** WAMessageAdditionalInfo distances */
+            distances?: (number[]|null);
+
+            /** WAMessageAdditionalInfo expandedFromMessageIds */
+            expandedFromMessageIds?: (string[]|null);
+
+            /** WAMessageAdditionalInfo toolCallInfo */
+            toolCallInfo?: (proto.TEEToolCallInfo.$Properties[]|null);
+
+            /** WAMessageAdditionalInfo mediaDigest */
+            mediaDigest?: (Uint8Array|null);
+
+            /** WAMessageAdditionalInfo role */
+            role?: (proto.ChatRole|null);
+
+            /** WAMessageAdditionalInfo retrievalRank */
+            retrievalRank?: (number|null);
+
+            /** WAMessageAdditionalInfo mediaDigestSource */
+            mediaDigestSource?: (proto.WAMessageAdditionalInfo.MediaDigestSource|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a WAMessageAdditionalInfo. */
+        type $Shape = proto.WAMessageAdditionalInfo.$Properties;
+
+        /** MediaDigestSource enum. */
+        enum MediaDigestSource {
+
+            /** MEDIA_DIGEST_SOURCE_UNSPECIFIED value */
+            MEDIA_DIGEST_SOURCE_UNSPECIFIED = 0,
+
+            /** SERVER value */
+            SERVER = 1,
+
+            /** CLIENT_TRANSCRIPT value */
+            CLIENT_TRANSCRIPT = 2
+        }
     }
 
     /**
@@ -108291,5 +123767,283 @@ export namespace proto {
           notifyMessages?: proto.WebMessageInfo.$Shape[]|null;
           $unknowns?: Uint8Array[];
         };
+    }
+
+    /**
+     * Properties of a WriteWithAIRequest.
+     * @deprecated Use proto.WriteWithAIRequest.$Properties instead.
+     */
+    interface IWriteWithAIRequest extends proto.WriteWithAIRequest.$Properties {
+    }
+
+    /** Represents a WriteWithAIRequest. */
+    class WriteWithAIRequest {
+
+        /**
+         * Constructs a new WriteWithAIRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.WriteWithAIRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** WriteWithAIRequest text. */
+        text?: (string|null);
+
+        /** WriteWithAIRequest tone. */
+        tone?: (string|null);
+
+        /** WriteWithAIRequest numSuggestions. */
+        numSuggestions?: (number|null);
+
+        /** WriteWithAIRequest quotedMessage. */
+        quotedMessage?: (proto.TEEMessage.$Properties|null);
+
+        /** WriteWithAIRequest conversationContext. */
+        conversationContext?: (proto.ConversationContext.$Properties|null);
+
+        /** WriteWithAIRequest configOverrides. */
+        configOverrides: { [k: string]: proto.ConfigOverrideValue.$Properties };
+
+        /**
+         * Creates a new WriteWithAIRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WriteWithAIRequest instance
+         */
+        static create(properties: proto.WriteWithAIRequest.$Shape): proto.WriteWithAIRequest & proto.WriteWithAIRequest.$Shape;
+        static create(properties?: proto.WriteWithAIRequest.$Properties): proto.WriteWithAIRequest;
+
+        /**
+         * Encodes the specified WriteWithAIRequest message. Does not implicitly {@link proto.WriteWithAIRequest.verify|verify} messages.
+         * @param message WriteWithAIRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.WriteWithAIRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WriteWithAIRequest message, length delimited. Does not implicitly {@link proto.WriteWithAIRequest.verify|verify} messages.
+         * @param message WriteWithAIRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.WriteWithAIRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WriteWithAIRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.WriteWithAIRequest & proto.WriteWithAIRequest.$Shape} WriteWithAIRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.WriteWithAIRequest & proto.WriteWithAIRequest.$Shape;
+
+        /**
+         * Decodes a WriteWithAIRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.WriteWithAIRequest & proto.WriteWithAIRequest.$Shape} WriteWithAIRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.WriteWithAIRequest & proto.WriteWithAIRequest.$Shape;
+
+        /**
+         * Verifies a WriteWithAIRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WriteWithAIRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WriteWithAIRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.WriteWithAIRequest;
+
+        /**
+         * Creates a plain object from a WriteWithAIRequest message. Also converts values to other types if specified.
+         * @param message WriteWithAIRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.WriteWithAIRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WriteWithAIRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for WriteWithAIRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace WriteWithAIRequest {
+
+        /** Properties of a WriteWithAIRequest. */
+        interface $Properties {
+
+            /** WriteWithAIRequest text */
+            text?: (string|null);
+
+            /** WriteWithAIRequest tone */
+            tone?: (string|null);
+
+            /** WriteWithAIRequest numSuggestions */
+            numSuggestions?: (number|null);
+
+            /** WriteWithAIRequest quotedMessage */
+            quotedMessage?: (proto.TEEMessage.$Properties|null);
+
+            /** WriteWithAIRequest conversationContext */
+            conversationContext?: (proto.ConversationContext.$Properties|null);
+
+            /** WriteWithAIRequest configOverrides */
+            configOverrides?: ({ [k: string]: proto.ConfigOverrideValue.$Properties }|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a WriteWithAIRequest. */
+        type $Shape = {
+          text?: string|null;
+          tone?: string|null;
+          numSuggestions?: number|null;
+          quotedMessage?: proto.TEEMessage.$Shape|null;
+          conversationContext?: proto.ConversationContext.$Shape|null;
+          configOverrides?: { [k: string]: proto.ConfigOverrideValue.$Shape }|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of a WriteWithAIResponse.
+     * @deprecated Use proto.WriteWithAIResponse.$Properties instead.
+     */
+    interface IWriteWithAIResponse extends proto.WriteWithAIResponse.$Properties {
+    }
+
+    /** Represents a WriteWithAIResponse. */
+    class WriteWithAIResponse {
+
+        /**
+         * Constructs a new WriteWithAIResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.WriteWithAIResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** WriteWithAIResponse suggestions. */
+        suggestions: string[];
+
+        /** WriteWithAIResponse status. */
+        status?: (proto.TEEResponseStatus|null);
+
+        /**
+         * Creates a new WriteWithAIResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns WriteWithAIResponse instance
+         */
+        static create(properties: proto.WriteWithAIResponse.$Shape): proto.WriteWithAIResponse & proto.WriteWithAIResponse.$Shape;
+        static create(properties?: proto.WriteWithAIResponse.$Properties): proto.WriteWithAIResponse;
+
+        /**
+         * Encodes the specified WriteWithAIResponse message. Does not implicitly {@link proto.WriteWithAIResponse.verify|verify} messages.
+         * @param message WriteWithAIResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.WriteWithAIResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified WriteWithAIResponse message, length delimited. Does not implicitly {@link proto.WriteWithAIResponse.verify|verify} messages.
+         * @param message WriteWithAIResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.WriteWithAIResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a WriteWithAIResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.WriteWithAIResponse & proto.WriteWithAIResponse.$Shape} WriteWithAIResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.WriteWithAIResponse & proto.WriteWithAIResponse.$Shape;
+
+        /**
+         * Decodes a WriteWithAIResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.WriteWithAIResponse & proto.WriteWithAIResponse.$Shape} WriteWithAIResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.WriteWithAIResponse & proto.WriteWithAIResponse.$Shape;
+
+        /**
+         * Verifies a WriteWithAIResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a WriteWithAIResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns WriteWithAIResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.WriteWithAIResponse;
+
+        /**
+         * Creates a plain object from a WriteWithAIResponse message. Also converts values to other types if specified.
+         * @param message WriteWithAIResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.WriteWithAIResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this WriteWithAIResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for WriteWithAIResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace WriteWithAIResponse {
+
+        /** Properties of a WriteWithAIResponse. */
+        interface $Properties {
+
+            /** WriteWithAIResponse suggestions */
+            suggestions?: (string[]|null);
+
+            /** WriteWithAIResponse status */
+            status?: (proto.TEEResponseStatus|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a WriteWithAIResponse. */
+        type $Shape = proto.WriteWithAIResponse.$Properties;
     }
 }
