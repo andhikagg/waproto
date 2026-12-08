@@ -122199,6 +122199,8 @@ export const proto = $root.proto = (() => {
          * @property {string|null} [keyId] GroupRootKey keyId
          * @property {Uint8Array|null} [rootKey] GroupRootKey rootKey
          * @property {boolean|null} [isCurrent] GroupRootKey isCurrent
+         * @property {number|Long|null} [createdTimestampMs] GroupRootKey createdTimestampMs
+         * @property {proto.GroupRootKey.KeySource|null} [keySource] GroupRootKey keySource
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -122254,6 +122256,22 @@ export const proto = $root.proto = (() => {
          */
         GroupRootKey.prototype.isCurrent = null;
 
+        /**
+         * GroupRootKey createdTimestampMs.
+         * @member {number|Long|null|undefined} createdTimestampMs
+         * @memberof proto.GroupRootKey
+         * @instance
+         */
+        GroupRootKey.prototype.createdTimestampMs = null;
+
+        /**
+         * GroupRootKey keySource.
+         * @member {proto.GroupRootKey.KeySource|null|undefined} keySource
+         * @memberof proto.GroupRootKey
+         * @instance
+         */
+        GroupRootKey.prototype.keySource = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -122272,6 +122290,18 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(GroupRootKey.prototype, "_isCurrent", {
             get: $util.oneOfGetter($oneOfFields = ["isCurrent"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GroupRootKey.prototype, "_createdTimestampMs", {
+            get: $util.oneOfGetter($oneOfFields = ["createdTimestampMs"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GroupRootKey.prototype, "_keySource", {
+            get: $util.oneOfGetter($oneOfFields = ["keySource"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -122313,6 +122343,10 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.rootKey);
             if (message.isCurrent != null && $Object.hasOwnProperty.call(message, "isCurrent"))
                 writer.uint32(/* id 3, wireType 0 =*/24).bool(message.isCurrent);
+            if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
+                writer.uint32(/* id 4, wireType 0 =*/32).int64(message.createdTimestampMs);
+            if (message.keySource != null && $Object.hasOwnProperty.call(message, "keySource"))
+                writer.uint32(/* id 5, wireType 0 =*/40).int32(message.keySource);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -122350,7 +122384,7 @@ export const proto = $root.proto = (() => {
                 _depth = 0;
             if (_depth > $Reader.recursionLimit)
                 throw $Error("max depth exceeded");
-            let end, message;
+            let end, message, value;
             if (length === $undefined)
                 end = reader.len;
             else {
@@ -122389,6 +122423,20 @@ export const proto = $root.proto = (() => {
                             break;
                         message.isCurrent = reader.bool();
                         message._isCurrent = "isCurrent";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.createdTimestampMs = reader.int64();
+                        message._createdTimestampMs = "createdTimestampMs";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.keySource = reader.int32();
+                        message._keySource = "keySource";
                         continue;
                     }
                 }
@@ -122455,6 +122503,16 @@ export const proto = $root.proto = (() => {
                 if (typeof message.isCurrent !== "boolean")
                     return "isCurrent: boolean expected";
             }
+            if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs")) {
+                properties._createdTimestampMs = 1;
+                if (!$util.isInteger(message.createdTimestampMs) && !(message.createdTimestampMs && $util.isInteger(message.createdTimestampMs.low) && $util.isInteger(message.createdTimestampMs.high)))
+                    return "createdTimestampMs: integer|Long expected";
+            }
+            if (message.keySource != null && $Object.hasOwnProperty.call(message, "keySource")) {
+                properties._keySource = 1;
+                if (typeof message.keySource !== "number" || (message.keySource | 0) !== message.keySource)
+                    return "keySource: enum value expected";
+            }
             return null;
         };
 
@@ -122485,6 +122543,32 @@ export const proto = $root.proto = (() => {
                     message.rootKey = object.rootKey;
             if (object.isCurrent != null)
                 message.isCurrent = $Boolean(object.isCurrent);
+            if (object.createdTimestampMs != null)
+                if ($util.Long)
+                    message.createdTimestampMs = $util.Long.fromValue(object.createdTimestampMs, false);
+                else if (typeof object.createdTimestampMs === "string")
+                    message.createdTimestampMs = $parseInt(object.createdTimestampMs, 10);
+                else if (typeof object.createdTimestampMs === "number")
+                    message.createdTimestampMs = object.createdTimestampMs;
+                else if (typeof object.createdTimestampMs === "object")
+                    message.createdTimestampMs = new $util.LongBits(object.createdTimestampMs.low >>> 0, object.createdTimestampMs.high >>> 0).toNumber();
+            switch (object.keySource) {
+            case "UNKNOWN":
+            case 0:
+                message.keySource = 0;
+                break;
+            case "TRUSTED":
+            case 1:
+                message.keySource = 1;
+                break;
+            case "MEMBER":
+            case 2:
+                message.keySource = 2;
+                break;
+            default:
+                if (typeof object.keySource === "number" && (object.keySource | 0) === object.keySource)
+                    message.keySource = object.keySource;
+            }
             return message;
         };
 
@@ -122511,6 +122595,15 @@ export const proto = $root.proto = (() => {
                 object.rootKey = options.bytes === $String ? $util.base64.encode(message.rootKey, 0, message.rootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.rootKey) : message.rootKey;
             if (message.isCurrent != null && $Object.hasOwnProperty.call(message, "isCurrent"))
                 object.isCurrent = message.isCurrent;
+            if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.createdTimestampMs = typeof message.createdTimestampMs === "number" ? $BigInt(message.createdTimestampMs) : $util.Long.fromBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0, false).toBigInt();
+                else if (typeof message.createdTimestampMs === "number")
+                    object.createdTimestampMs = options.longs === $String ? $String(message.createdTimestampMs) : message.createdTimestampMs;
+                else
+                    object.createdTimestampMs = options.longs === $String ? $util.Long.prototype.toString.call(message.createdTimestampMs) : options.longs === $Number ? new $util.LongBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0).toNumber() : message.createdTimestampMs;
+            if (message.keySource != null && $Object.hasOwnProperty.call(message, "keySource"))
+                object.keySource = options.enums === $String ? $root.proto.GroupRootKey.KeySource[message.keySource] === $undefined ? message.keySource : $root.proto.GroupRootKey.KeySource[message.keySource] : message.keySource;
             return object;
         };
 
@@ -122538,6 +122631,22 @@ export const proto = $root.proto = (() => {
                 prefix = "type.googleapis.com";
             return prefix + "/proto.GroupRootKey";
         };
+
+        /**
+         * KeySource enum.
+         * @name proto.GroupRootKey.KeySource
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} TRUSTED=1 TRUSTED value
+         * @property {number} MEMBER=2 MEMBER value
+         */
+        GroupRootKey.KeySource = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "TRUSTED"] = 1;
+            values[valuesById[2] = "MEMBER"] = 2;
+            return values;
+        })();
 
         return GroupRootKey;
     })();
@@ -123123,7 +123232,6 @@ export const proto = $root.proto = (() => {
          * @typedef {Object} proto.GroupRootKeyShareEntry.$Properties
          * @property {Uint8Array|null} [groupRootKey] GroupRootKeyShareEntry groupRootKey
          * @property {string|null} [keyId] GroupRootKeyShareEntry keyId
-         * @property {number|Long|null} [expiryTimestampMs] GroupRootKeyShareEntry expiryTimestampMs
          * @property {number|Long|null} [createdTimestampMs] GroupRootKeyShareEntry createdTimestampMs
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
@@ -123173,14 +123281,6 @@ export const proto = $root.proto = (() => {
         GroupRootKeyShareEntry.prototype.keyId = null;
 
         /**
-         * GroupRootKeyShareEntry expiryTimestampMs.
-         * @member {number|Long|null|undefined} expiryTimestampMs
-         * @memberof proto.GroupRootKeyShareEntry
-         * @instance
-         */
-        GroupRootKeyShareEntry.prototype.expiryTimestampMs = null;
-
-        /**
          * GroupRootKeyShareEntry createdTimestampMs.
          * @member {number|Long|null|undefined} createdTimestampMs
          * @memberof proto.GroupRootKeyShareEntry
@@ -123200,12 +123300,6 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(GroupRootKeyShareEntry.prototype, "_keyId", {
             get: $util.oneOfGetter($oneOfFields = ["keyId"]),
-            set: $util.oneOfSetter($oneOfFields)
-        });
-
-        // Virtual OneOf for proto3 optional field
-        $Object.defineProperty(GroupRootKeyShareEntry.prototype, "_expiryTimestampMs", {
-            get: $util.oneOfGetter($oneOfFields = ["expiryTimestampMs"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -123251,8 +123345,6 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.groupRootKey);
             if (message.keyId != null && $Object.hasOwnProperty.call(message, "keyId"))
                 writer.uint32(/* id 2, wireType 2 =*/18).string(message.keyId);
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                writer.uint32(/* id 3, wireType 0 =*/24).int64(message.expiryTimestampMs);
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 writer.uint32(/* id 4, wireType 0 =*/32).int64(message.createdTimestampMs);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
@@ -123326,13 +123418,6 @@ export const proto = $root.proto = (() => {
                         message._keyId = "keyId";
                         continue;
                     }
-                case 3: {
-                        if (wireType !== 0)
-                            break;
-                        message.expiryTimestampMs = reader.int64();
-                        message._expiryTimestampMs = "expiryTimestampMs";
-                        continue;
-                    }
                 case 4: {
                         if (wireType !== 0)
                             break;
@@ -123399,11 +123484,6 @@ export const proto = $root.proto = (() => {
                 if (!$util.isString(message.keyId))
                     return "keyId: string expected";
             }
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs")) {
-                properties._expiryTimestampMs = 1;
-                if (!$util.isInteger(message.expiryTimestampMs) && !(message.expiryTimestampMs && $util.isInteger(message.expiryTimestampMs.low) && $util.isInteger(message.expiryTimestampMs.high)))
-                    return "expiryTimestampMs: integer|Long expected";
-            }
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs")) {
                 properties._createdTimestampMs = 1;
                 if (!$util.isInteger(message.createdTimestampMs) && !(message.createdTimestampMs && $util.isInteger(message.createdTimestampMs.low) && $util.isInteger(message.createdTimestampMs.high)))
@@ -123437,15 +123517,6 @@ export const proto = $root.proto = (() => {
                     message.groupRootKey = object.groupRootKey;
             if (object.keyId != null)
                 message.keyId = $String(object.keyId);
-            if (object.expiryTimestampMs != null)
-                if ($util.Long)
-                    message.expiryTimestampMs = $util.Long.fromValue(object.expiryTimestampMs, false);
-                else if (typeof object.expiryTimestampMs === "string")
-                    message.expiryTimestampMs = $parseInt(object.expiryTimestampMs, 10);
-                else if (typeof object.expiryTimestampMs === "number")
-                    message.expiryTimestampMs = object.expiryTimestampMs;
-                else if (typeof object.expiryTimestampMs === "object")
-                    message.expiryTimestampMs = new $util.LongBits(object.expiryTimestampMs.low >>> 0, object.expiryTimestampMs.high >>> 0).toNumber();
             if (object.createdTimestampMs != null)
                 if ($util.Long)
                     message.createdTimestampMs = $util.Long.fromValue(object.createdTimestampMs, false);
@@ -123479,13 +123550,6 @@ export const proto = $root.proto = (() => {
                 object.groupRootKey = options.bytes === $String ? $util.base64.encode(message.groupRootKey, 0, message.groupRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.groupRootKey) : message.groupRootKey;
             if (message.keyId != null && $Object.hasOwnProperty.call(message, "keyId"))
                 object.keyId = message.keyId;
-            if (message.expiryTimestampMs != null && $Object.hasOwnProperty.call(message, "expiryTimestampMs"))
-                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
-                    object.expiryTimestampMs = typeof message.expiryTimestampMs === "number" ? $BigInt(message.expiryTimestampMs) : $util.Long.fromBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0, false).toBigInt();
-                else if (typeof message.expiryTimestampMs === "number")
-                    object.expiryTimestampMs = options.longs === $String ? $String(message.expiryTimestampMs) : message.expiryTimestampMs;
-                else
-                    object.expiryTimestampMs = options.longs === $String ? $util.Long.prototype.toString.call(message.expiryTimestampMs) : options.longs === $Number ? new $util.LongBits(message.expiryTimestampMs.low >>> 0, message.expiryTimestampMs.high >>> 0).toNumber() : message.expiryTimestampMs;
             if (message.createdTimestampMs != null && $Object.hasOwnProperty.call(message, "createdTimestampMs"))
                 if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
                     object.createdTimestampMs = typeof message.createdTimestampMs === "number" ? $BigInt(message.createdTimestampMs) : $util.Long.fromBits(message.createdTimestampMs.low >>> 0, message.createdTimestampMs.high >>> 0, false).toBigInt();
@@ -237147,6 +237211,7 @@ export const proto = $root.proto = (() => {
          * @property {number|Long|null} [sharableEventInviteLastUpdatedTsUsec] MsgOpaqueData sharableEventInviteLastUpdatedTsUsec
          * @property {proto.MsgOpaqueData.ReportingTokenContentInfo.$Properties|null} [reportingTokenContentInfo] MsgOpaqueData reportingTokenContentInfo
          * @property {boolean|null} [pollShuffleOptions] MsgOpaqueData pollShuffleOptions
+         * @property {proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null} [openingEncryptionNoticeOrigin] MsgOpaqueData openingEncryptionNoticeOrigin
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -237699,6 +237764,14 @@ export const proto = $root.proto = (() => {
          */
         MsgOpaqueData.prototype.pollShuffleOptions = null;
 
+        /**
+         * MsgOpaqueData openingEncryptionNoticeOrigin.
+         * @member {proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null|undefined} openingEncryptionNoticeOrigin
+         * @memberof proto.MsgOpaqueData
+         * @instance
+         */
+        MsgOpaqueData.prototype.openingEncryptionNoticeOrigin = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -238086,6 +238159,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MsgOpaqueData.prototype, "_openingEncryptionNoticeOrigin", {
+            get: $util.oneOfGetter($oneOfFields = ["openingEncryptionNoticeOrigin"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @function create
@@ -238249,6 +238328,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.MsgOpaqueData.ReportingTokenContentInfo.encode(message.reportingTokenContentInfo, writer.uint32(/* id 69, wireType 2 =*/554).fork(), _depth + 1).ldelim();
             if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
                 writer.uint32(/* id 70, wireType 0 =*/560).bool(message.pollShuffleOptions);
+            if (message.openingEncryptionNoticeOrigin != null && $Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin"))
+                writer.uint32(/* id 71, wireType 0 =*/568).int32(message.openingEncryptionNoticeOrigin);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -238762,6 +238843,13 @@ export const proto = $root.proto = (() => {
                         message._pollShuffleOptions = "pollShuffleOptions";
                         continue;
                     }
+                case 71: {
+                        if (wireType !== 0)
+                            break;
+                        message.openingEncryptionNoticeOrigin = reader.int32();
+                        message._openingEncryptionNoticeOrigin = "openingEncryptionNoticeOrigin";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -239155,6 +239243,11 @@ export const proto = $root.proto = (() => {
                 if (typeof message.pollShuffleOptions !== "boolean")
                     return "pollShuffleOptions: boolean expected";
             }
+            if (message.openingEncryptionNoticeOrigin != null && $Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin")) {
+                properties._openingEncryptionNoticeOrigin = 1;
+                if (typeof message.openingEncryptionNoticeOrigin !== "number" || (message.openingEncryptionNoticeOrigin | 0) !== message.openingEncryptionNoticeOrigin)
+                    return "openingEncryptionNoticeOrigin: enum value expected";
+            }
             return null;
         };
 
@@ -239431,6 +239524,23 @@ export const proto = $root.proto = (() => {
             }
             if (object.pollShuffleOptions != null)
                 message.pollShuffleOptions = $Boolean(object.pollShuffleOptions);
+            switch (object.openingEncryptionNoticeOrigin) {
+            case "UNKNOWN":
+            case 0:
+                message.openingEncryptionNoticeOrigin = 0;
+                break;
+            case "WEB":
+            case 1:
+                message.openingEncryptionNoticeOrigin = 1;
+                break;
+            case "OMITTED_HISTORY":
+            case 2:
+                message.openingEncryptionNoticeOrigin = 2;
+                break;
+            default:
+                if (typeof object.openingEncryptionNoticeOrigin === "number" && (object.openingEncryptionNoticeOrigin | 0) === object.openingEncryptionNoticeOrigin)
+                    message.openingEncryptionNoticeOrigin = object.openingEncryptionNoticeOrigin;
+            }
             return message;
         };
 
@@ -239621,6 +239731,8 @@ export const proto = $root.proto = (() => {
                 object.reportingTokenContentInfo = $root.proto.MsgOpaqueData.ReportingTokenContentInfo.toObject(message.reportingTokenContentInfo, options, _depth + 1);
             if (message.pollShuffleOptions != null && $Object.hasOwnProperty.call(message, "pollShuffleOptions"))
                 object.pollShuffleOptions = message.pollShuffleOptions;
+            if (message.openingEncryptionNoticeOrigin != null && $Object.hasOwnProperty.call(message, "openingEncryptionNoticeOrigin"))
+                object.openingEncryptionNoticeOrigin = options.enums === $String ? $root.proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin[message.openingEncryptionNoticeOrigin] === $undefined ? message.openingEncryptionNoticeOrigin : $root.proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin[message.openingEncryptionNoticeOrigin] : message.openingEncryptionNoticeOrigin;
             return object;
         };
 
@@ -241832,6 +241944,22 @@ export const proto = $root.proto = (() => {
             })();
 
             return MusicData;
+        })();
+
+        /**
+         * OpeningEncryptionNoticeOrigin enum.
+         * @name proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin
+         * @enum {number}
+         * @property {number} UNKNOWN=0 UNKNOWN value
+         * @property {number} WEB=1 WEB value
+         * @property {number} OMITTED_HISTORY=2 OMITTED_HISTORY value
+         */
+        MsgOpaqueData.OpeningEncryptionNoticeOrigin = (function() {
+            const valuesById = $Object.create(null), values = $Object.create(valuesById);
+            values[valuesById[0] = "UNKNOWN"] = 0;
+            values[valuesById[1] = "WEB"] = 1;
+            values[valuesById[2] = "OMITTED_HISTORY"] = 2;
+            return values;
         })();
 
         /**

@@ -41657,6 +41657,12 @@ export namespace proto {
         /** GroupRootKey isCurrent. */
         isCurrent?: (boolean|null);
 
+        /** GroupRootKey createdTimestampMs. */
+        createdTimestampMs?: (number|Long|null);
+
+        /** GroupRootKey keySource. */
+        keySource?: (proto.GroupRootKey.KeySource|null);
+
         /**
          * Creates a new GroupRootKey instance using the specified properties.
          * @param [properties] Properties to set
@@ -41750,12 +41756,31 @@ export namespace proto {
             /** GroupRootKey isCurrent */
             isCurrent?: (boolean|null);
 
+            /** GroupRootKey createdTimestampMs */
+            createdTimestampMs?: (number|Long|null);
+
+            /** GroupRootKey keySource */
+            keySource?: (proto.GroupRootKey.KeySource|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
 
         /** Shape of a GroupRootKey. */
         type $Shape = proto.GroupRootKey.$Properties;
+
+        /** KeySource enum. */
+        enum KeySource {
+
+            /** UNKNOWN value */
+            UNKNOWN = 0,
+
+            /** TRUSTED value */
+            TRUSTED = 1,
+
+            /** MEMBER value */
+            MEMBER = 2
+        }
     }
 
     /**
@@ -42017,9 +42042,6 @@ export namespace proto {
         /** GroupRootKeyShareEntry keyId. */
         keyId?: (string|null);
 
-        /** GroupRootKeyShareEntry expiryTimestampMs. */
-        expiryTimestampMs?: (number|Long|null);
-
         /** GroupRootKeyShareEntry createdTimestampMs. */
         createdTimestampMs?: (number|Long|null);
 
@@ -42112,9 +42134,6 @@ export namespace proto {
 
             /** GroupRootKeyShareEntry keyId */
             keyId?: (string|null);
-
-            /** GroupRootKeyShareEntry expiryTimestampMs */
-            expiryTimestampMs?: (number|Long|null);
 
             /** GroupRootKeyShareEntry createdTimestampMs */
             createdTimestampMs?: (number|Long|null);
@@ -79676,6 +79695,9 @@ export namespace proto {
         /** MsgOpaqueData pollShuffleOptions. */
         pollShuffleOptions?: (boolean|null);
 
+        /** MsgOpaqueData openingEncryptionNoticeOrigin. */
+        openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
+
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
          * @param [properties] Properties to set
@@ -79954,6 +79976,9 @@ export namespace proto {
 
             /** MsgOpaqueData pollShuffleOptions */
             pollShuffleOptions?: (boolean|null);
+
+            /** MsgOpaqueData openingEncryptionNoticeOrigin */
+            openingEncryptionNoticeOrigin?: (proto.MsgOpaqueData.OpeningEncryptionNoticeOrigin|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -80608,6 +80633,19 @@ export namespace proto {
                     type $Shape = proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.$Properties;
                 }
             }
+        }
+
+        /** OpeningEncryptionNoticeOrigin enum. */
+        enum OpeningEncryptionNoticeOrigin {
+
+            /** UNKNOWN value */
+            UNKNOWN = 0,
+
+            /** WEB value */
+            WEB = 1,
+
+            /** OMITTED_HISTORY value */
+            OMITTED_HISTORY = 2
         }
 
         /** PollContentType enum. */
