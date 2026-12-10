@@ -295669,7 +295669,7 @@ export const proto = $root.proto = (() => {
                 case 0:
                     message.preference = 0;
                     break;
-                case "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC":
+                case "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE":
                 case 1:
                     message.preference = 1;
                     break;
@@ -295740,14 +295740,14 @@ export const proto = $root.proto = (() => {
              * @name proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference
              * @enum {number}
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN=0 BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN value
-             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC=1 BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC value
+             * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_NONE=1 BUSINESS_FOLDER_CHAT_PREFERENCE_NONE value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX=2 BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX value
              * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS=3 BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS value
              */
             BusinessFolderChatPreferenceAction.BusinessFolderChatPreference = (function() {
                 const valuesById = $Object.create(null), values = $Object.create(valuesById);
                 values[valuesById[0] = "BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN"] = 0;
-                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC"] = 1;
+                values[valuesById[1] = "BUSINESS_FOLDER_CHAT_PREFERENCE_NONE"] = 1;
                 values[valuesById[2] = "BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX"] = 2;
                 values[valuesById[3] = "BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS"] = 3;
                 return values;
@@ -348623,6 +348623,7 @@ export const proto = $root.proto = (() => {
          * @property {string|null} [userJid] UserDataAccessProvisioningRequest userJid
          * @property {proto.TEELabyrinthReadBundle.$Properties|null} [labyrinthReadBundle] UserDataAccessProvisioningRequest labyrinthReadBundle
          * @property {Uint8Array|null} [userRootKey] UserDataAccessProvisioningRequest userRootKey
+         * @property {proto.IdentityToken.$Properties|null} [identityToken] UserDataAccessProvisioningRequest identityToken
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -348678,6 +348679,14 @@ export const proto = $root.proto = (() => {
          */
         UserDataAccessProvisioningRequest.prototype.userRootKey = null;
 
+        /**
+         * UserDataAccessProvisioningRequest identityToken.
+         * @member {proto.IdentityToken.$Properties|null|undefined} identityToken
+         * @memberof proto.UserDataAccessProvisioningRequest
+         * @instance
+         */
+        UserDataAccessProvisioningRequest.prototype.identityToken = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -348696,6 +348705,12 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_userRootKey", {
             get: $util.oneOfGetter($oneOfFields = ["userRootKey"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(UserDataAccessProvisioningRequest.prototype, "_identityToken", {
+            get: $util.oneOfGetter($oneOfFields = ["identityToken"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -348737,6 +348752,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.TEELabyrinthReadBundle.encode(message.labyrinthReadBundle, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
             if (message.userRootKey != null && $Object.hasOwnProperty.call(message, "userRootKey"))
                 writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.userRootKey);
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
+                $root.proto.IdentityToken.encode(message.identityToken, writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -348815,6 +348832,13 @@ export const proto = $root.proto = (() => {
                         message._userRootKey = "userRootKey";
                         continue;
                     }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.identityToken = $root.proto.IdentityToken.decode(reader, reader.size(), $undefined, _depth + 1, message.identityToken);
+                        message._identityToken = "identityToken";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -348882,6 +348906,14 @@ export const proto = $root.proto = (() => {
                 if (!(message.userRootKey && typeof message.userRootKey.length === "number" || $util.isString(message.userRootKey)))
                     return "userRootKey: buffer expected";
             }
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken")) {
+                properties._identityToken = 1;
+                {
+                    let error = $root.proto.IdentityToken.verify(message.identityToken, _depth + 1);
+                    if (error)
+                        return "identityToken." + error;
+                }
+            }
             return null;
         };
 
@@ -348915,6 +348947,11 @@ export const proto = $root.proto = (() => {
                     $util.base64.decode(object.userRootKey, message.userRootKey = $util.newBuffer($util.base64.length(object.userRootKey)), 0);
                 else if (object.userRootKey.length >= 0)
                     message.userRootKey = object.userRootKey;
+            if (object.identityToken != null) {
+                if (!$util.isObject(object.identityToken))
+                    throw $TypeError(".proto.UserDataAccessProvisioningRequest.identityToken: object expected");
+                message.identityToken = $root.proto.IdentityToken.fromObject(object.identityToken, _depth + 1);
+            }
             return message;
         };
 
@@ -348941,6 +348978,8 @@ export const proto = $root.proto = (() => {
                 object.labyrinthReadBundle = $root.proto.TEELabyrinthReadBundle.toObject(message.labyrinthReadBundle, options, _depth + 1);
             if (message.userRootKey != null && $Object.hasOwnProperty.call(message, "userRootKey"))
                 object.userRootKey = options.bytes === $String ? $util.base64.encode(message.userRootKey, 0, message.userRootKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.userRootKey) : message.userRootKey;
+            if (message.identityToken != null && $Object.hasOwnProperty.call(message, "identityToken"))
+                object.identityToken = $root.proto.IdentityToken.toObject(message.identityToken, options, _depth + 1);
             return object;
         };
 
