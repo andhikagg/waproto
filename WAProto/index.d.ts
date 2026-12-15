@@ -6924,6 +6924,274 @@ export namespace proto {
     }
 
     /**
+     * Properties of an AgentStateRootProvisioningRequest.
+     * @deprecated Use proto.AgentStateRootProvisioningRequest.$Properties instead.
+     */
+    interface IAgentStateRootProvisioningRequest extends proto.AgentStateRootProvisioningRequest.$Properties {
+    }
+
+    /** Represents an AgentStateRootProvisioningRequest. */
+    class AgentStateRootProvisioningRequest {
+
+        /**
+         * Constructs a new AgentStateRootProvisioningRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AgentStateRootProvisioningRequest.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AgentStateRootProvisioningRequest agentStateRootKey. */
+        agentStateRootKey?: (Uint8Array|null);
+
+        /** AgentStateRootProvisioningRequest identityToken. */
+        identityToken?: (proto.IdentityToken.$Properties|null);
+
+        /**
+         * Creates a new AgentStateRootProvisioningRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AgentStateRootProvisioningRequest instance
+         */
+        static create(properties: proto.AgentStateRootProvisioningRequest.$Shape): proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape;
+        static create(properties?: proto.AgentStateRootProvisioningRequest.$Properties): proto.AgentStateRootProvisioningRequest;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningRequest message. Does not implicitly {@link proto.AgentStateRootProvisioningRequest.verify|verify} messages.
+         * @param message AgentStateRootProvisioningRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AgentStateRootProvisioningRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningRequest message, length delimited. Does not implicitly {@link proto.AgentStateRootProvisioningRequest.verify|verify} messages.
+         * @param message AgentStateRootProvisioningRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AgentStateRootProvisioningRequest.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AgentStateRootProvisioningRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape} AgentStateRootProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape;
+
+        /**
+         * Decodes an AgentStateRootProvisioningRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape} AgentStateRootProvisioningRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AgentStateRootProvisioningRequest & proto.AgentStateRootProvisioningRequest.$Shape;
+
+        /**
+         * Verifies an AgentStateRootProvisioningRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AgentStateRootProvisioningRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AgentStateRootProvisioningRequest
+         */
+        static fromObject(object: { [k: string]: any }): proto.AgentStateRootProvisioningRequest;
+
+        /**
+         * Creates a plain object from an AgentStateRootProvisioningRequest message. Also converts values to other types if specified.
+         * @param message AgentStateRootProvisioningRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AgentStateRootProvisioningRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AgentStateRootProvisioningRequest to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AgentStateRootProvisioningRequest
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AgentStateRootProvisioningRequest {
+
+        /** Properties of an AgentStateRootProvisioningRequest. */
+        interface $Properties {
+
+            /** AgentStateRootProvisioningRequest agentStateRootKey */
+            agentStateRootKey?: (Uint8Array|null);
+
+            /** AgentStateRootProvisioningRequest identityToken */
+            identityToken?: (proto.IdentityToken.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AgentStateRootProvisioningRequest. */
+        type $Shape = proto.AgentStateRootProvisioningRequest.$Properties;
+    }
+
+    /**
+     * Properties of an AgentStateRootProvisioningResponse.
+     * @deprecated Use proto.AgentStateRootProvisioningResponse.$Properties instead.
+     */
+    interface IAgentStateRootProvisioningResponse extends proto.AgentStateRootProvisioningResponse.$Properties {
+    }
+
+    /** Represents an AgentStateRootProvisioningResponse. */
+    class AgentStateRootProvisioningResponse {
+
+        /**
+         * Constructs a new AgentStateRootProvisioningResponse.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AgentStateRootProvisioningResponse.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AgentStateRootProvisioningResponse status. */
+        status?: (proto.AgentStateRootProvisioningResponse.Status|null);
+
+        /**
+         * Creates a new AgentStateRootProvisioningResponse instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AgentStateRootProvisioningResponse instance
+         */
+        static create(properties: proto.AgentStateRootProvisioningResponse.$Shape): proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape;
+        static create(properties?: proto.AgentStateRootProvisioningResponse.$Properties): proto.AgentStateRootProvisioningResponse;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningResponse message. Does not implicitly {@link proto.AgentStateRootProvisioningResponse.verify|verify} messages.
+         * @param message AgentStateRootProvisioningResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AgentStateRootProvisioningResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AgentStateRootProvisioningResponse message, length delimited. Does not implicitly {@link proto.AgentStateRootProvisioningResponse.verify|verify} messages.
+         * @param message AgentStateRootProvisioningResponse message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AgentStateRootProvisioningResponse.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AgentStateRootProvisioningResponse message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape} AgentStateRootProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape;
+
+        /**
+         * Decodes an AgentStateRootProvisioningResponse message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape} AgentStateRootProvisioningResponse
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AgentStateRootProvisioningResponse & proto.AgentStateRootProvisioningResponse.$Shape;
+
+        /**
+         * Verifies an AgentStateRootProvisioningResponse message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AgentStateRootProvisioningResponse message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AgentStateRootProvisioningResponse
+         */
+        static fromObject(object: { [k: string]: any }): proto.AgentStateRootProvisioningResponse;
+
+        /**
+         * Creates a plain object from an AgentStateRootProvisioningResponse message. Also converts values to other types if specified.
+         * @param message AgentStateRootProvisioningResponse
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AgentStateRootProvisioningResponse, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AgentStateRootProvisioningResponse to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AgentStateRootProvisioningResponse
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AgentStateRootProvisioningResponse {
+
+        /** Properties of an AgentStateRootProvisioningResponse. */
+        interface $Properties {
+
+            /** AgentStateRootProvisioningResponse status */
+            status?: (proto.AgentStateRootProvisioningResponse.Status|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AgentStateRootProvisioningResponse. */
+        type $Shape = proto.AgentStateRootProvisioningResponse.$Properties;
+
+        /** Status enum. */
+        enum Status {
+
+            /** STATUS_UNSPECIFIED value */
+            STATUS_UNSPECIFIED = 0,
+
+            /** STATUS_STORED value */
+            STATUS_STORED = 2,
+
+            /** STATUS_INVALID_REQUEST value */
+            STATUS_INVALID_REQUEST = 3,
+
+            /** STATUS_AUTH_REQUIRED value */
+            STATUS_AUTH_REQUIRED = 4,
+
+            /** STATUS_INVALID_PROOF value */
+            STATUS_INVALID_PROOF = 6,
+
+            /** STATUS_NO_CLUSTER value */
+            STATUS_NO_CLUSTER = 8,
+
+            /** STATUS_CONFLICT value */
+            STATUS_CONFLICT = 9,
+
+            /** STATUS_RETRY value */
+            STATUS_RETRY = 10
+        }
+    }
+
+    /**
      * Properties of an AggregationData.
      * @deprecated Use proto.AggregationData.$Properties instead.
      */
@@ -13524,6 +13792,9 @@ export namespace proto {
         /** BotMetadata responsePartMetadata. */
         responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
 
+        /** BotMetadata promptTemplateMetadata. */
+        promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
+
         /** BotMetadata internalMetadata. */
         internalMetadata?: (Uint8Array|null);
 
@@ -13745,6 +14016,9 @@ export namespace proto {
 
             /** BotMetadata responsePartMetadata */
             responsePartMetadata?: (proto.BotResponsePartMetadata.$Properties|null);
+
+            /** BotMetadata promptTemplateMetadata */
+            promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
 
             /** BotMetadata internalMetadata */
             internalMetadata?: (Uint8Array|null);
@@ -15662,6 +15936,123 @@ export namespace proto {
 
         /** Shape of a BotPromptSuggestions. */
         type $Shape = proto.BotPromptSuggestions.$Properties;
+    }
+
+    /**
+     * Properties of a BotPromptTemplateMetadata.
+     * @deprecated Use proto.BotPromptTemplateMetadata.$Properties instead.
+     */
+    interface IBotPromptTemplateMetadata extends proto.BotPromptTemplateMetadata.$Properties {
+    }
+
+    /** Represents a BotPromptTemplateMetadata. */
+    class BotPromptTemplateMetadata {
+
+        /**
+         * Constructs a new BotPromptTemplateMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.BotPromptTemplateMetadata.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** BotPromptTemplateMetadata promptKey. */
+        promptKey?: (string|null);
+
+        /**
+         * Creates a new BotPromptTemplateMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotPromptTemplateMetadata instance
+         */
+        static create(properties: proto.BotPromptTemplateMetadata.$Shape): proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape;
+        static create(properties?: proto.BotPromptTemplateMetadata.$Properties): proto.BotPromptTemplateMetadata;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message. Does not implicitly {@link proto.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.BotPromptTemplateMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotPromptTemplateMetadata message, length delimited. Does not implicitly {@link proto.BotPromptTemplateMetadata.verify|verify} messages.
+         * @param message BotPromptTemplateMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.BotPromptTemplateMetadata.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape;
+
+        /**
+         * Decodes a BotPromptTemplateMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape} BotPromptTemplateMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.BotPromptTemplateMetadata & proto.BotPromptTemplateMetadata.$Shape;
+
+        /**
+         * Verifies a BotPromptTemplateMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotPromptTemplateMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotPromptTemplateMetadata
+         */
+        static fromObject(object: { [k: string]: any }): proto.BotPromptTemplateMetadata;
+
+        /**
+         * Creates a plain object from a BotPromptTemplateMetadata message. Also converts values to other types if specified.
+         * @param message BotPromptTemplateMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.BotPromptTemplateMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotPromptTemplateMetadata to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for BotPromptTemplateMetadata
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace BotPromptTemplateMetadata {
+
+        /** Properties of a BotPromptTemplateMetadata. */
+        interface $Properties {
+
+            /** BotPromptTemplateMetadata promptKey */
+            promptKey?: (string|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a BotPromptTemplateMetadata. */
+        type $Shape = proto.BotPromptTemplateMetadata.$Properties;
     }
 
     /**
@@ -111910,6 +112301,16 @@ export namespace proto {
         type $Shape = proto.SyncdVersion.$Properties;
     }
 
+    /** TEEAdmissionRefusalReason enum. */
+    enum TEEAdmissionRefusalReason {
+
+        /** TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED value */
+        TEE_ADMISSION_REFUSAL_REASON_UNSPECIFIED = 0,
+
+        /** TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED value */
+        TEE_ADMISSION_REFUSAL_REASON_ROOT_NOT_PROVISIONED = 1
+    }
+
     /**
      * Properties of a TEEChatInfo.
      * @deprecated Use proto.TEEChatInfo.$Properties instead.
@@ -115173,6 +115574,9 @@ export namespace proto {
         /** TEEResponseMetadata isLastChunk. */
         isLastChunk?: (boolean|null);
 
+        /** TEEResponseMetadata admissionRefusalReason. */
+        admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
+
         /**
          * Creates a new TEEResponseMetadata instance using the specified properties.
          * @param [properties] Properties to set
@@ -115280,6 +115684,9 @@ export namespace proto {
 
             /** TEEResponseMetadata isLastChunk */
             isLastChunk?: (boolean|null);
+
+            /** TEEResponseMetadata admissionRefusalReason */
+            admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -118778,6 +119185,9 @@ export namespace proto {
         /** UserDataAccessProvisioningRequest identityToken. */
         identityToken?: (proto.IdentityToken.$Properties|null);
 
+        /** UserDataAccessProvisioningRequest agentStateRootEnrollment. */
+        agentStateRootEnrollment?: (proto.AgentStateRootProvisioningRequest.$Properties|null);
+
         /**
          * Creates a new UserDataAccessProvisioningRequest instance using the specified properties.
          * @param [properties] Properties to set
@@ -118874,6 +119284,9 @@ export namespace proto {
             /** UserDataAccessProvisioningRequest identityToken */
             identityToken?: (proto.IdentityToken.$Properties|null);
 
+            /** UserDataAccessProvisioningRequest agentStateRootEnrollment */
+            agentStateRootEnrollment?: (proto.AgentStateRootProvisioningRequest.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -118903,6 +119316,9 @@ export namespace proto {
 
         /** UserDataAccessProvisioningResponse status. */
         status?: (proto.UserDataAccessProvisioningResponse.Status|null);
+
+        /** UserDataAccessProvisioningResponse agentStateRootEnrollment. */
+        agentStateRootEnrollment?: (proto.AgentStateRootProvisioningResponse.$Properties|null);
 
         /**
          * Creates a new UserDataAccessProvisioningResponse instance using the specified properties.
@@ -118990,6 +119406,9 @@ export namespace proto {
 
             /** UserDataAccessProvisioningResponse status */
             status?: (proto.UserDataAccessProvisioningResponse.Status|null);
+
+            /** UserDataAccessProvisioningResponse agentStateRootEnrollment */
+            agentStateRootEnrollment?: (proto.AgentStateRootProvisioningResponse.$Properties|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
