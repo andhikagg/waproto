@@ -33193,6 +33193,9 @@ export namespace proto {
             /** NewsletterChatsMigration rolledBack. */
             rolledBack?: (boolean|null);
 
+            /** NewsletterChatsMigration channelsFolder. */
+            channelsFolder?: (boolean|null);
+
             /**
              * Creates a new NewsletterChatsMigration instance using the specified properties.
              * @param [properties] Properties to set
@@ -33285,6 +33288,9 @@ export namespace proto {
 
                 /** NewsletterChatsMigration rolledBack */
                 rolledBack?: (boolean|null);
+
+                /** NewsletterChatsMigration channelsFolder */
+                channelsFolder?: (boolean|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
@@ -47118,489 +47124,6 @@ export namespace proto {
 
         /** Shape of a MediaDomainInfo. */
         type $Shape = proto.MediaDomainInfo.$Properties;
-    }
-
-    /**
-     * Properties of a MediaEntry.
-     * @deprecated Use proto.MediaEntry.$Properties instead.
-     */
-    interface IMediaEntry extends proto.MediaEntry.$Properties {
-    }
-
-    /** Represents a MediaEntry. */
-    class MediaEntry {
-
-        /**
-         * Constructs a new MediaEntry.
-         * @param [properties] Properties to set
-         */
-        constructor(properties?: proto.MediaEntry.$Properties);
-
-        /** Unknown fields preserved while decoding when enabled */
-        $unknowns?: Uint8Array[];
-
-        /** MediaEntry fileSha256. */
-        fileSha256?: (Uint8Array|null);
-
-        /** MediaEntry mediaKey. */
-        mediaKey?: (Uint8Array|null);
-
-        /** MediaEntry fileEncSha256. */
-        fileEncSha256?: (Uint8Array|null);
-
-        /** MediaEntry directPath. */
-        directPath?: (string|null);
-
-        /** MediaEntry mediaKeyTimestamp. */
-        mediaKeyTimestamp?: (number|Long|null);
-
-        /** MediaEntry serverMediaType. */
-        serverMediaType?: (string|null);
-
-        /** MediaEntry uploadToken. */
-        uploadToken?: (Uint8Array|null);
-
-        /** MediaEntry validatedTimestamp. */
-        validatedTimestamp?: (Uint8Array|null);
-
-        /** MediaEntry sidecar. */
-        sidecar?: (Uint8Array|null);
-
-        /** MediaEntry objectId. */
-        objectId?: (string|null);
-
-        /** MediaEntry fbid. */
-        fbid?: (string|null);
-
-        /** MediaEntry downloadableThumbnail. */
-        downloadableThumbnail?: (proto.MediaEntry.DownloadableThumbnail.$Properties|null);
-
-        /** MediaEntry handle. */
-        handle?: (string|null);
-
-        /** MediaEntry filename. */
-        filename?: (string|null);
-
-        /** MediaEntry progressiveJpegDetails. */
-        progressiveJpegDetails?: (proto.MediaEntry.ProgressiveJpegDetails.$Properties|null);
-
-        /** MediaEntry size. */
-        size?: (number|Long|null);
-
-        /** MediaEntry lastDownloadAttemptTimestamp. */
-        lastDownloadAttemptTimestamp?: (number|Long|null);
-
-        /**
-         * Creates a new MediaEntry instance using the specified properties.
-         * @param [properties] Properties to set
-         * @returns MediaEntry instance
-         */
-        static create(properties: proto.MediaEntry.$Shape): proto.MediaEntry & proto.MediaEntry.$Shape;
-        static create(properties?: proto.MediaEntry.$Properties): proto.MediaEntry;
-
-        /**
-         * Encodes the specified MediaEntry message. Does not implicitly {@link proto.MediaEntry.verify|verify} messages.
-         * @param message MediaEntry message or plain object to encode
-         * @param [writer] Writer to encode to
-         * @returns Writer
-         */
-        static encode(message: proto.MediaEntry.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-        /**
-         * Encodes the specified MediaEntry message, length delimited. Does not implicitly {@link proto.MediaEntry.verify|verify} messages.
-         * @param message MediaEntry message or plain object to encode
-         * @param [writer] Writer to encode to
-         * @returns Writer
-         */
-        static encodeDelimited(message: proto.MediaEntry.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-        /**
-         * Decodes a MediaEntry message from the specified reader or buffer.
-         * @param reader Reader or buffer to decode from
-         * @param [length] Message length if known beforehand
-         * @returns {proto.MediaEntry & proto.MediaEntry.$Shape} MediaEntry
-         * @throws {Error} If the payload is not a reader or valid buffer
-         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-         */
-        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MediaEntry & proto.MediaEntry.$Shape;
-
-        /**
-         * Decodes a MediaEntry message from the specified reader or buffer, length delimited.
-         * @param reader Reader or buffer to decode from
-         * @returns {proto.MediaEntry & proto.MediaEntry.$Shape} MediaEntry
-         * @throws {Error} If the payload is not a reader or valid buffer
-         * @throws {$protobuf.util.ProtocolError} If required fields are missing
-         */
-        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MediaEntry & proto.MediaEntry.$Shape;
-
-        /**
-         * Verifies a MediaEntry message.
-         * @param message Plain object to verify
-         * @returns `null` if valid, otherwise the reason why it is not
-         */
-        static verify(message: { [k: string]: any }): (string|null);
-
-        /**
-         * Creates a MediaEntry message from a plain object. Also converts values to their respective internal types.
-         * @param object Plain object
-         * @returns MediaEntry
-         */
-        static fromObject(object: { [k: string]: any }): proto.MediaEntry;
-
-        /**
-         * Creates a plain object from a MediaEntry message. Also converts values to other types if specified.
-         * @param message MediaEntry
-         * @param [options] Conversion options
-         * @returns Plain object
-         */
-        static toObject(message: proto.MediaEntry, options?: $protobuf.IConversionOptions): { [k: string]: any };
-
-        /**
-         * Converts this MediaEntry to JSON.
-         * @returns JSON object
-         */
-        toJSON(): { [k: string]: any };
-
-        /**
-         * Gets the type url for MediaEntry
-         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-         * @returns The type url
-         */
-        static getTypeUrl(prefix?: string): string;
-    }
-
-    namespace MediaEntry {
-
-        /** Properties of a MediaEntry. */
-        interface $Properties {
-
-            /** MediaEntry fileSha256 */
-            fileSha256?: (Uint8Array|null);
-
-            /** MediaEntry mediaKey */
-            mediaKey?: (Uint8Array|null);
-
-            /** MediaEntry fileEncSha256 */
-            fileEncSha256?: (Uint8Array|null);
-
-            /** MediaEntry directPath */
-            directPath?: (string|null);
-
-            /** MediaEntry mediaKeyTimestamp */
-            mediaKeyTimestamp?: (number|Long|null);
-
-            /** MediaEntry serverMediaType */
-            serverMediaType?: (string|null);
-
-            /** MediaEntry uploadToken */
-            uploadToken?: (Uint8Array|null);
-
-            /** MediaEntry validatedTimestamp */
-            validatedTimestamp?: (Uint8Array|null);
-
-            /** MediaEntry sidecar */
-            sidecar?: (Uint8Array|null);
-
-            /** MediaEntry objectId */
-            objectId?: (string|null);
-
-            /** MediaEntry fbid */
-            fbid?: (string|null);
-
-            /** MediaEntry downloadableThumbnail */
-            downloadableThumbnail?: (proto.MediaEntry.DownloadableThumbnail.$Properties|null);
-
-            /** MediaEntry handle */
-            handle?: (string|null);
-
-            /** MediaEntry filename */
-            filename?: (string|null);
-
-            /** MediaEntry progressiveJpegDetails */
-            progressiveJpegDetails?: (proto.MediaEntry.ProgressiveJpegDetails.$Properties|null);
-
-            /** MediaEntry size */
-            size?: (number|Long|null);
-
-            /** MediaEntry lastDownloadAttemptTimestamp */
-            lastDownloadAttemptTimestamp?: (number|Long|null);
-
-            /** Unknown fields preserved while decoding when enabled */
-            $unknowns?: Uint8Array[];
-        }
-
-        /** Shape of a MediaEntry. */
-        type $Shape = proto.MediaEntry.$Properties;
-
-        /**
-         * Properties of a DownloadableThumbnail.
-         * @deprecated Use proto.MediaEntry.DownloadableThumbnail.$Properties instead.
-         */
-        interface IDownloadableThumbnail extends proto.MediaEntry.DownloadableThumbnail.$Properties {
-        }
-
-        /** Represents a DownloadableThumbnail. */
-        class DownloadableThumbnail {
-
-            /**
-             * Constructs a new DownloadableThumbnail.
-             * @param [properties] Properties to set
-             */
-            constructor(properties?: proto.MediaEntry.DownloadableThumbnail.$Properties);
-
-            /** Unknown fields preserved while decoding when enabled */
-            $unknowns?: Uint8Array[];
-
-            /** DownloadableThumbnail fileSha256. */
-            fileSha256?: (Uint8Array|null);
-
-            /** DownloadableThumbnail fileEncSha256. */
-            fileEncSha256?: (Uint8Array|null);
-
-            /** DownloadableThumbnail directPath. */
-            directPath?: (string|null);
-
-            /** DownloadableThumbnail mediaKey. */
-            mediaKey?: (Uint8Array|null);
-
-            /** DownloadableThumbnail mediaKeyTimestamp. */
-            mediaKeyTimestamp?: (number|Long|null);
-
-            /** DownloadableThumbnail objectId. */
-            objectId?: (string|null);
-
-            /**
-             * Creates a new DownloadableThumbnail instance using the specified properties.
-             * @param [properties] Properties to set
-             * @returns DownloadableThumbnail instance
-             */
-            static create(properties: proto.MediaEntry.DownloadableThumbnail.$Shape): proto.MediaEntry.DownloadableThumbnail & proto.MediaEntry.DownloadableThumbnail.$Shape;
-            static create(properties?: proto.MediaEntry.DownloadableThumbnail.$Properties): proto.MediaEntry.DownloadableThumbnail;
-
-            /**
-             * Encodes the specified DownloadableThumbnail message. Does not implicitly {@link proto.MediaEntry.DownloadableThumbnail.verify|verify} messages.
-             * @param message DownloadableThumbnail message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encode(message: proto.MediaEntry.DownloadableThumbnail.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Encodes the specified DownloadableThumbnail message, length delimited. Does not implicitly {@link proto.MediaEntry.DownloadableThumbnail.verify|verify} messages.
-             * @param message DownloadableThumbnail message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encodeDelimited(message: proto.MediaEntry.DownloadableThumbnail.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Decodes a DownloadableThumbnail message from the specified reader or buffer.
-             * @param reader Reader or buffer to decode from
-             * @param [length] Message length if known beforehand
-             * @returns {proto.MediaEntry.DownloadableThumbnail & proto.MediaEntry.DownloadableThumbnail.$Shape} DownloadableThumbnail
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MediaEntry.DownloadableThumbnail & proto.MediaEntry.DownloadableThumbnail.$Shape;
-
-            /**
-             * Decodes a DownloadableThumbnail message from the specified reader or buffer, length delimited.
-             * @param reader Reader or buffer to decode from
-             * @returns {proto.MediaEntry.DownloadableThumbnail & proto.MediaEntry.DownloadableThumbnail.$Shape} DownloadableThumbnail
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MediaEntry.DownloadableThumbnail & proto.MediaEntry.DownloadableThumbnail.$Shape;
-
-            /**
-             * Verifies a DownloadableThumbnail message.
-             * @param message Plain object to verify
-             * @returns `null` if valid, otherwise the reason why it is not
-             */
-            static verify(message: { [k: string]: any }): (string|null);
-
-            /**
-             * Creates a DownloadableThumbnail message from a plain object. Also converts values to their respective internal types.
-             * @param object Plain object
-             * @returns DownloadableThumbnail
-             */
-            static fromObject(object: { [k: string]: any }): proto.MediaEntry.DownloadableThumbnail;
-
-            /**
-             * Creates a plain object from a DownloadableThumbnail message. Also converts values to other types if specified.
-             * @param message DownloadableThumbnail
-             * @param [options] Conversion options
-             * @returns Plain object
-             */
-            static toObject(message: proto.MediaEntry.DownloadableThumbnail, options?: $protobuf.IConversionOptions): { [k: string]: any };
-
-            /**
-             * Converts this DownloadableThumbnail to JSON.
-             * @returns JSON object
-             */
-            toJSON(): { [k: string]: any };
-
-            /**
-             * Gets the type url for DownloadableThumbnail
-             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-             * @returns The type url
-             */
-            static getTypeUrl(prefix?: string): string;
-        }
-
-        namespace DownloadableThumbnail {
-
-            /** Properties of a DownloadableThumbnail. */
-            interface $Properties {
-
-                /** DownloadableThumbnail fileSha256 */
-                fileSha256?: (Uint8Array|null);
-
-                /** DownloadableThumbnail fileEncSha256 */
-                fileEncSha256?: (Uint8Array|null);
-
-                /** DownloadableThumbnail directPath */
-                directPath?: (string|null);
-
-                /** DownloadableThumbnail mediaKey */
-                mediaKey?: (Uint8Array|null);
-
-                /** DownloadableThumbnail mediaKeyTimestamp */
-                mediaKeyTimestamp?: (number|Long|null);
-
-                /** DownloadableThumbnail objectId */
-                objectId?: (string|null);
-
-                /** Unknown fields preserved while decoding when enabled */
-                $unknowns?: Uint8Array[];
-            }
-
-            /** Shape of a DownloadableThumbnail. */
-            type $Shape = proto.MediaEntry.DownloadableThumbnail.$Properties;
-        }
-
-        /**
-         * Properties of a ProgressiveJpegDetails.
-         * @deprecated Use proto.MediaEntry.ProgressiveJpegDetails.$Properties instead.
-         */
-        interface IProgressiveJpegDetails extends proto.MediaEntry.ProgressiveJpegDetails.$Properties {
-        }
-
-        /** Represents a ProgressiveJpegDetails. */
-        class ProgressiveJpegDetails {
-
-            /**
-             * Constructs a new ProgressiveJpegDetails.
-             * @param [properties] Properties to set
-             */
-            constructor(properties?: proto.MediaEntry.ProgressiveJpegDetails.$Properties);
-
-            /** Unknown fields preserved while decoding when enabled */
-            $unknowns?: Uint8Array[];
-
-            /** ProgressiveJpegDetails scanLengths. */
-            scanLengths: number[];
-
-            /** ProgressiveJpegDetails sidecar. */
-            sidecar?: (Uint8Array|null);
-
-            /**
-             * Creates a new ProgressiveJpegDetails instance using the specified properties.
-             * @param [properties] Properties to set
-             * @returns ProgressiveJpegDetails instance
-             */
-            static create(properties: proto.MediaEntry.ProgressiveJpegDetails.$Shape): proto.MediaEntry.ProgressiveJpegDetails & proto.MediaEntry.ProgressiveJpegDetails.$Shape;
-            static create(properties?: proto.MediaEntry.ProgressiveJpegDetails.$Properties): proto.MediaEntry.ProgressiveJpegDetails;
-
-            /**
-             * Encodes the specified ProgressiveJpegDetails message. Does not implicitly {@link proto.MediaEntry.ProgressiveJpegDetails.verify|verify} messages.
-             * @param message ProgressiveJpegDetails message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encode(message: proto.MediaEntry.ProgressiveJpegDetails.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Encodes the specified ProgressiveJpegDetails message, length delimited. Does not implicitly {@link proto.MediaEntry.ProgressiveJpegDetails.verify|verify} messages.
-             * @param message ProgressiveJpegDetails message or plain object to encode
-             * @param [writer] Writer to encode to
-             * @returns Writer
-             */
-            static encodeDelimited(message: proto.MediaEntry.ProgressiveJpegDetails.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
-
-            /**
-             * Decodes a ProgressiveJpegDetails message from the specified reader or buffer.
-             * @param reader Reader or buffer to decode from
-             * @param [length] Message length if known beforehand
-             * @returns {proto.MediaEntry.ProgressiveJpegDetails & proto.MediaEntry.ProgressiveJpegDetails.$Shape} ProgressiveJpegDetails
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MediaEntry.ProgressiveJpegDetails & proto.MediaEntry.ProgressiveJpegDetails.$Shape;
-
-            /**
-             * Decodes a ProgressiveJpegDetails message from the specified reader or buffer, length delimited.
-             * @param reader Reader or buffer to decode from
-             * @returns {proto.MediaEntry.ProgressiveJpegDetails & proto.MediaEntry.ProgressiveJpegDetails.$Shape} ProgressiveJpegDetails
-             * @throws {Error} If the payload is not a reader or valid buffer
-             * @throws {$protobuf.util.ProtocolError} If required fields are missing
-             */
-            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MediaEntry.ProgressiveJpegDetails & proto.MediaEntry.ProgressiveJpegDetails.$Shape;
-
-            /**
-             * Verifies a ProgressiveJpegDetails message.
-             * @param message Plain object to verify
-             * @returns `null` if valid, otherwise the reason why it is not
-             */
-            static verify(message: { [k: string]: any }): (string|null);
-
-            /**
-             * Creates a ProgressiveJpegDetails message from a plain object. Also converts values to their respective internal types.
-             * @param object Plain object
-             * @returns ProgressiveJpegDetails
-             */
-            static fromObject(object: { [k: string]: any }): proto.MediaEntry.ProgressiveJpegDetails;
-
-            /**
-             * Creates a plain object from a ProgressiveJpegDetails message. Also converts values to other types if specified.
-             * @param message ProgressiveJpegDetails
-             * @param [options] Conversion options
-             * @returns Plain object
-             */
-            static toObject(message: proto.MediaEntry.ProgressiveJpegDetails, options?: $protobuf.IConversionOptions): { [k: string]: any };
-
-            /**
-             * Converts this ProgressiveJpegDetails to JSON.
-             * @returns JSON object
-             */
-            toJSON(): { [k: string]: any };
-
-            /**
-             * Gets the type url for ProgressiveJpegDetails
-             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
-             * @returns The type url
-             */
-            static getTypeUrl(prefix?: string): string;
-        }
-
-        namespace ProgressiveJpegDetails {
-
-            /** Properties of a ProgressiveJpegDetails. */
-            interface $Properties {
-
-                /** ProgressiveJpegDetails scanLengths */
-                scanLengths?: (number[]|null);
-
-                /** ProgressiveJpegDetails sidecar */
-                sidecar?: (Uint8Array|null);
-
-                /** Unknown fields preserved while decoding when enabled */
-                $unknowns?: Uint8Array[];
-            }
-
-            /** Shape of a ProgressiveJpegDetails. */
-            type $Shape = proto.MediaEntry.ProgressiveJpegDetails.$Properties;
-        }
     }
 
     /** MediaKeyDomain enum. */
@@ -81473,6 +80996,9 @@ export namespace proto {
         /** TEE_CLUSTER_ASSIGNMENT_ACTION value */
         TEE_CLUSTER_ASSIGNMENT_ACTION = 103,
 
+        /** CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value */
+        CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104,
+
         /** SHARE_OWN_PN value */
         SHARE_OWN_PN = 10001,
 
@@ -97171,6 +96697,9 @@ export namespace proto {
         /** SyncActionValue teeClusterAssignmentAction. */
         teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
 
+        /** SyncActionValue channelsFolderChatPreferenceAction. */
+        channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @param [properties] Properties to set
@@ -97537,6 +97066,9 @@ export namespace proto {
             /** SyncActionValue teeClusterAssignmentAction */
             teeClusterAssignmentAction?: (proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null);
 
+            /** SyncActionValue channelsFolderChatPreferenceAction */
+            channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -97637,6 +97169,7 @@ export namespace proto {
           hatchCvmSecretAction?: proto.SyncActionValue.HatchCVMSecretAction.$Shape|null;
           businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
           teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
+          channelsFolderChatPreferenceAction?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -100007,6 +99540,136 @@ export namespace proto {
 
             /** Shape of a CallLogAction. */
             type $Shape = proto.SyncActionValue.CallLogAction.$Properties;
+        }
+
+        /**
+         * Properties of a ChannelsFolderChatPreferenceAction.
+         * @deprecated Use proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties instead.
+         */
+        interface IChannelsFolderChatPreferenceAction extends proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties {
+        }
+
+        /** Represents a ChannelsFolderChatPreferenceAction. */
+        class ChannelsFolderChatPreferenceAction {
+
+            /**
+             * Constructs a new ChannelsFolderChatPreferenceAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** ChannelsFolderChatPreferenceAction preference. */
+            preference?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+
+            /**
+             * Creates a new ChannelsFolderChatPreferenceAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns ChannelsFolderChatPreferenceAction instance
+             */
+            static create(properties: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape): proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+            static create(properties?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties): proto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message. Does not implicitly {@link proto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @param message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified ChannelsFolderChatPreferenceAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.ChannelsFolderChatPreferenceAction.verify|verify} messages.
+             * @param message ChannelsFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+
+            /**
+             * Decodes a ChannelsFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape} ChannelsFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.ChannelsFolderChatPreferenceAction & proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape;
+
+            /**
+             * Verifies a ChannelsFolderChatPreferenceAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a ChannelsFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns ChannelsFolderChatPreferenceAction
+             */
+            static fromObject(object: { [k: string]: any }): proto.SyncActionValue.ChannelsFolderChatPreferenceAction;
+
+            /**
+             * Creates a plain object from a ChannelsFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @param message ChannelsFolderChatPreferenceAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: proto.SyncActionValue.ChannelsFolderChatPreferenceAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this ChannelsFolderChatPreferenceAction to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for ChannelsFolderChatPreferenceAction
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace ChannelsFolderChatPreferenceAction {
+
+            /** Properties of a ChannelsFolderChatPreferenceAction. */
+            interface $Properties {
+
+                /** ChannelsFolderChatPreferenceAction preference */
+                preference?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a ChannelsFolderChatPreferenceAction. */
+            type $Shape = proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties;
+
+            /** ChannelsFolderChatPreference enum. */
+            enum ChannelsFolderChatPreference {
+
+                /** CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN value */
+                CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
+
+                /** CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY value */
+                CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY = 1,
+
+                /** CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS value */
+                CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS = 2
+            }
         }
 
         /**
@@ -115577,6 +115240,9 @@ export namespace proto {
         /** TEEResponseMetadata admissionRefusalReason. */
         admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
 
+        /** TEEResponseMetadata agentStateRootStatus. */
+        agentStateRootStatus?: (proto.AgentStateRootProvisioningResponse.Status|null);
+
         /**
          * Creates a new TEEResponseMetadata instance using the specified properties.
          * @param [properties] Properties to set
@@ -115687,6 +115353,9 @@ export namespace proto {
 
             /** TEEResponseMetadata admissionRefusalReason */
             admissionRefusalReason?: (proto.TEEAdmissionRefusalReason|null);
+
+            /** TEEResponseMetadata agentStateRootStatus */
+            agentStateRootStatus?: (proto.AgentStateRootProvisioningResponse.Status|null);
 
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
@@ -117007,6 +116676,9 @@ export namespace proto {
         /** TeeChatRequest prefixCacheContext. */
         prefixCacheContext?: (proto.TEEPrefixCacheContext.$Properties|null);
 
+        /** TeeChatRequest agentStateRootKey. */
+        agentStateRootKey?: (Uint8Array|null);
+
         /**
          * Creates a new TeeChatRequest instance using the specified properties.
          * @param [properties] Properties to set
@@ -117121,6 +116793,9 @@ export namespace proto {
             /** TeeChatRequest prefixCacheContext */
             prefixCacheContext?: (proto.TEEPrefixCacheContext.$Properties|null);
 
+            /** TeeChatRequest agentStateRootKey */
+            agentStateRootKey?: (Uint8Array|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -117137,6 +116812,7 @@ export namespace proto {
           clientToolResponses?: proto.TEEClientToolResponse.$Shape[]|null;
           personalizationInfo?: proto.PersonalizationInfo.$Shape|null;
           prefixCacheContext?: proto.TEEPrefixCacheContext.$Shape|null;
+          agentStateRootKey?: Uint8Array|null;
           $unknowns?: Uint8Array[];
         };
     }
