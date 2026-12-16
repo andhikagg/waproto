@@ -241555,6 +241555,7 @@ export const proto = $root.proto = (() => {
      * @property {number} BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION=102 BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION value
      * @property {number} TEE_CLUSTER_ASSIGNMENT_ACTION=103 TEE_CLUSTER_ASSIGNMENT_ACTION value
      * @property {number} CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION=104 CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value
+     * @property {number} LABEL_SCHEDULE_ACTION=105 LABEL_SCHEDULE_ACTION value
      * @property {number} SHARE_OWN_PN=10001 SHARE_OWN_PN value
      * @property {number} BUSINESS_BROADCAST_ACTION=10002 BUSINESS_BROADCAST_ACTION value
      * @property {number} AI_THREAD_DELETE_ACTION=10003 AI_THREAD_DELETE_ACTION value
@@ -241659,6 +241660,7 @@ export const proto = $root.proto = (() => {
         values[valuesById[102] = "BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION"] = 102;
         values[valuesById[103] = "TEE_CLUSTER_ASSIGNMENT_ACTION"] = 103;
         values[valuesById[104] = "CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION"] = 104;
+        values[valuesById[105] = "LABEL_SCHEDULE_ACTION"] = 105;
         values[valuesById[10001] = "SHARE_OWN_PN"] = 10001;
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
@@ -286127,6 +286129,7 @@ export const proto = $root.proto = (() => {
          * @property {proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Properties|null} [businessFolderChatPreferenceAction] SyncActionValue businessFolderChatPreferenceAction
          * @property {proto.SyncActionValue.TeeClusterAssignmentAction.$Properties|null} [teeClusterAssignmentAction] SyncActionValue teeClusterAssignmentAction
          * @property {proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null} [channelsFolderChatPreferenceAction] SyncActionValue channelsFolderChatPreferenceAction
+         * @property {proto.SyncActionValue.LabelScheduleAction.$Properties|null} [labelScheduleAction] SyncActionValue labelScheduleAction
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -286236,6 +286239,7 @@ export const proto = $root.proto = (() => {
          *   businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
          *   teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
          *   channelsFolderChatPreferenceAction?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
+         *   labelScheduleAction?: proto.SyncActionValue.LabelScheduleAction.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} proto.SyncActionValue.$Shape
          */
@@ -287015,6 +287019,14 @@ export const proto = $root.proto = (() => {
          */
         SyncActionValue.prototype.channelsFolderChatPreferenceAction = null;
 
+        /**
+         * SyncActionValue labelScheduleAction.
+         * @member {proto.SyncActionValue.LabelScheduleAction.$Properties|null|undefined} labelScheduleAction
+         * @memberof proto.SyncActionValue
+         * @instance
+         */
+        SyncActionValue.prototype.labelScheduleAction = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -287588,6 +287600,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(SyncActionValue.prototype, "_labelScheduleAction", {
+            get: $util.oneOfGetter($oneOfFields = ["labelScheduleAction"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @function create
@@ -287810,6 +287828,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.SyncActionValue.TeeClusterAssignmentAction.encode(message.teeClusterAssignmentAction, writer.uint32(/* id 103, wireType 2 =*/826).fork(), _depth + 1).ldelim();
             if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
                 $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.encode(message.channelsFolderChatPreferenceAction, writer.uint32(/* id 104, wireType 2 =*/834).fork(), _depth + 1).ldelim();
+            if (message.labelScheduleAction != null && $Object.hasOwnProperty.call(message, "labelScheduleAction"))
+                $root.proto.SyncActionValue.LabelScheduleAction.encode(message.labelScheduleAction, writer.uint32(/* id 105, wireType 2 =*/842).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -288530,6 +288550,13 @@ export const proto = $root.proto = (() => {
                             break;
                         message.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.decode(reader, reader.size(), $undefined, _depth + 1, message.channelsFolderChatPreferenceAction);
                         message._channelsFolderChatPreferenceAction = "channelsFolderChatPreferenceAction";
+                        continue;
+                    }
+                case 105: {
+                        if (wireType !== 2)
+                            break;
+                        message.labelScheduleAction = $root.proto.SyncActionValue.LabelScheduleAction.decode(reader, reader.size(), $undefined, _depth + 1, message.labelScheduleAction);
+                        message._labelScheduleAction = "labelScheduleAction";
                         continue;
                     }
                 }
@@ -289338,6 +289365,14 @@ export const proto = $root.proto = (() => {
                         return "channelsFolderChatPreferenceAction." + error;
                 }
             }
+            if (message.labelScheduleAction != null && $Object.hasOwnProperty.call(message, "labelScheduleAction")) {
+                properties._labelScheduleAction = 1;
+                {
+                    let error = $root.proto.SyncActionValue.LabelScheduleAction.verify(message.labelScheduleAction, _depth + 1);
+                    if (error)
+                        return "labelScheduleAction." + error;
+                }
+            }
             return null;
         };
 
@@ -289838,6 +289873,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.SyncActionValue.channelsFolderChatPreferenceAction: object expected");
                 message.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.fromObject(object.channelsFolderChatPreferenceAction, _depth + 1);
             }
+            if (object.labelScheduleAction != null) {
+                if (!$util.isObject(object.labelScheduleAction))
+                    throw $TypeError(".proto.SyncActionValue.labelScheduleAction: object expected");
+                message.labelScheduleAction = $root.proto.SyncActionValue.LabelScheduleAction.fromObject(object.labelScheduleAction, _depth + 1);
+            }
             return message;
         };
 
@@ -290053,6 +290093,8 @@ export const proto = $root.proto = (() => {
                 object.teeClusterAssignmentAction = $root.proto.SyncActionValue.TeeClusterAssignmentAction.toObject(message.teeClusterAssignmentAction, options, _depth + 1);
             if (message.channelsFolderChatPreferenceAction != null && $Object.hasOwnProperty.call(message, "channelsFolderChatPreferenceAction"))
                 object.channelsFolderChatPreferenceAction = $root.proto.SyncActionValue.ChannelsFolderChatPreferenceAction.toObject(message.channelsFolderChatPreferenceAction, options, _depth + 1);
+            if (message.labelScheduleAction != null && $Object.hasOwnProperty.call(message, "labelScheduleAction"))
+                object.labelScheduleAction = $root.proto.SyncActionValue.LabelScheduleAction.toObject(message.labelScheduleAction, options, _depth + 1);
             return object;
         };
 
@@ -305773,6 +305815,839 @@ export const proto = $root.proto = (() => {
             };
 
             return LabelReorderingAction;
+        })();
+
+        SyncActionValue.LabelScheduleAction = (function() {
+
+            /**
+             * Properties of a LabelScheduleAction.
+             * @typedef {Object} proto.SyncActionValue.LabelScheduleAction.$Properties
+             * @property {boolean|null} [notificationScheduleEnabled] LabelScheduleAction notificationScheduleEnabled
+             * @property {Array.<proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties>|null} [windows] LabelScheduleAction windows
+             * @property {boolean|null} [muteOutside] LabelScheduleAction muteOutside
+             * @property {boolean|null} [hideOutside] LabelScheduleAction hideOutside
+             * @property {number|Long|null} [unmutedUntilMs] LabelScheduleAction unmutedUntilMs
+             * @property {number|Long|null} [unhiddenUntilMs] LabelScheduleAction unhiddenUntilMs
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+
+            /**
+             * Properties of a LabelScheduleAction.
+             * @memberof proto.SyncActionValue
+             * @interface ILabelScheduleAction
+             * @augments proto.SyncActionValue.LabelScheduleAction.$Properties
+             * @deprecated Use proto.SyncActionValue.LabelScheduleAction.$Properties instead.
+             */
+
+            /**
+             * Shape of a LabelScheduleAction.
+             * @typedef {proto.SyncActionValue.LabelScheduleAction.$Properties} proto.SyncActionValue.LabelScheduleAction.$Shape
+             */
+
+            /**
+             * Constructs a new LabelScheduleAction.
+             * @memberof proto.SyncActionValue
+             * @classdesc Represents a LabelScheduleAction.
+             * @constructor
+             * @param {proto.SyncActionValue.LabelScheduleAction.$Properties=} [properties] Properties to set
+             * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+             */
+            const LabelScheduleAction = function (properties) {
+                this.windows = [];
+                if (properties)
+                    for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                        if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                            this[keys[i]] = properties[keys[i]];
+            };
+
+            /**
+             * LabelScheduleAction notificationScheduleEnabled.
+             * @member {boolean|null|undefined} notificationScheduleEnabled
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             */
+            LabelScheduleAction.prototype.notificationScheduleEnabled = null;
+
+            /**
+             * LabelScheduleAction windows.
+             * @member {Array.<proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties>} windows
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             */
+            LabelScheduleAction.prototype.windows = $util.emptyArray;
+
+            /**
+             * LabelScheduleAction muteOutside.
+             * @member {boolean|null|undefined} muteOutside
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             */
+            LabelScheduleAction.prototype.muteOutside = null;
+
+            /**
+             * LabelScheduleAction hideOutside.
+             * @member {boolean|null|undefined} hideOutside
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             */
+            LabelScheduleAction.prototype.hideOutside = null;
+
+            /**
+             * LabelScheduleAction unmutedUntilMs.
+             * @member {number|Long|null|undefined} unmutedUntilMs
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             */
+            LabelScheduleAction.prototype.unmutedUntilMs = null;
+
+            /**
+             * LabelScheduleAction unhiddenUntilMs.
+             * @member {number|Long|null|undefined} unhiddenUntilMs
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             */
+            LabelScheduleAction.prototype.unhiddenUntilMs = null;
+
+            // OneOf field names bound to virtual getters and setters
+            let $oneOfFields;
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_notificationScheduleEnabled", {
+                get: $util.oneOfGetter($oneOfFields = ["notificationScheduleEnabled"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_muteOutside", {
+                get: $util.oneOfGetter($oneOfFields = ["muteOutside"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_hideOutside", {
+                get: $util.oneOfGetter($oneOfFields = ["hideOutside"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_unmutedUntilMs", {
+                get: $util.oneOfGetter($oneOfFields = ["unmutedUntilMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(LabelScheduleAction.prototype, "_unhiddenUntilMs", {
+                get: $util.oneOfGetter($oneOfFields = ["unhiddenUntilMs"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            /**
+             * Creates a new LabelScheduleAction instance using the specified properties.
+             * @function create
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {proto.SyncActionValue.LabelScheduleAction.$Properties=} [properties] Properties to set
+             * @returns {proto.SyncActionValue.LabelScheduleAction} LabelScheduleAction instance
+             * @type {{
+             *   (properties: proto.SyncActionValue.LabelScheduleAction.$Shape): proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape;
+             *   (properties?: proto.SyncActionValue.LabelScheduleAction.$Properties): proto.SyncActionValue.LabelScheduleAction;
+             * }}
+             */
+            LabelScheduleAction.create = function(properties) {
+                return new LabelScheduleAction(properties);
+            };
+
+            /**
+             * Encodes the specified LabelScheduleAction message. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.verify|verify} messages.
+             * @function encode
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {proto.SyncActionValue.LabelScheduleAction.$Properties} message LabelScheduleAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            LabelScheduleAction.encode = function (message, writer, _depth) {
+                if (!writer)
+                    writer = $Writer.create();
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                if (message.notificationScheduleEnabled != null && $Object.hasOwnProperty.call(message, "notificationScheduleEnabled"))
+                    writer.uint32(/* id 1, wireType 0 =*/8).bool(message.notificationScheduleEnabled);
+                if (message.windows != null && message.windows.length)
+                    for (let i = 0; i < message.windows.length; ++i)
+                        $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.encode(message.windows[i], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+                if (message.muteOutside != null && $Object.hasOwnProperty.call(message, "muteOutside"))
+                    writer.uint32(/* id 3, wireType 0 =*/24).bool(message.muteOutside);
+                if (message.hideOutside != null && $Object.hasOwnProperty.call(message, "hideOutside"))
+                    writer.uint32(/* id 4, wireType 0 =*/32).bool(message.hideOutside);
+                if (message.unmutedUntilMs != null && $Object.hasOwnProperty.call(message, "unmutedUntilMs"))
+                    writer.uint32(/* id 5, wireType 0 =*/40).int64(message.unmutedUntilMs);
+                if (message.unhiddenUntilMs != null && $Object.hasOwnProperty.call(message, "unhiddenUntilMs"))
+                    writer.uint32(/* id 6, wireType 0 =*/48).int64(message.unhiddenUntilMs);
+                if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                    for (let i = 0; i < message.$unknowns.length; ++i)
+                        writer.raw(message.$unknowns[i]);
+                return writer;
+            };
+
+            /**
+             * Encodes the specified LabelScheduleAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.verify|verify} messages.
+             * @function encodeDelimited
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {proto.SyncActionValue.LabelScheduleAction.$Properties} message LabelScheduleAction message or plain object to encode
+             * @param {$protobuf.Writer} [writer] Writer to encode to
+             * @returns {$protobuf.Writer} Writer
+             */
+            LabelScheduleAction.encodeDelimited = function(message, writer) {
+                return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+            };
+
+            /**
+             * Decodes a LabelScheduleAction message from the specified reader or buffer.
+             * @function decode
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @param {number} [length] Message length if known beforehand
+             * @returns {proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape} LabelScheduleAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            LabelScheduleAction.decode = function (reader, length, _end, _depth, _target) {
+                if (!(reader instanceof $Reader))
+                    reader = $Reader.create(reader);
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $Reader.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let end, message;
+                if (length === $undefined)
+                    end = reader.len;
+                else {
+                    end = reader.pos + length;
+                    if (end > reader.len)
+                        throw $RangeError("index out of range");
+                    length = reader.len;
+                    reader.len = end;
+                }
+                message = _target || new $root.proto.SyncActionValue.LabelScheduleAction();
+                while (reader.pos < end) {
+                    let start = reader.pos;
+                    let tag = reader.tag();
+                    if (tag === _end) {
+                        _end = $undefined;
+                        break;
+                    }
+                    let wireType = tag & 7;
+                    switch (tag >>>= 3) {
+                    case 1: {
+                            if (wireType !== 0)
+                                break;
+                            message.notificationScheduleEnabled = reader.bool();
+                            message._notificationScheduleEnabled = "notificationScheduleEnabled";
+                            continue;
+                        }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            if (!(message.windows && message.windows.length))
+                                message.windows = [];
+                            message.windows.push($root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.decode(reader, reader.size(), $undefined, _depth + 1));
+                            continue;
+                        }
+                    case 3: {
+                            if (wireType !== 0)
+                                break;
+                            message.muteOutside = reader.bool();
+                            message._muteOutside = "muteOutside";
+                            continue;
+                        }
+                    case 4: {
+                            if (wireType !== 0)
+                                break;
+                            message.hideOutside = reader.bool();
+                            message._hideOutside = "hideOutside";
+                            continue;
+                        }
+                    case 5: {
+                            if (wireType !== 0)
+                                break;
+                            message.unmutedUntilMs = reader.int64();
+                            message._unmutedUntilMs = "unmutedUntilMs";
+                            continue;
+                        }
+                    case 6: {
+                            if (wireType !== 0)
+                                break;
+                            message.unhiddenUntilMs = reader.int64();
+                            message._unhiddenUntilMs = "unhiddenUntilMs";
+                            continue;
+                        }
+                    }
+                    reader.skipType(wireType, _depth, tag);
+                    if (!reader.discardUnknown) {
+                        $util.makeProp(message, "$unknowns", false);
+                        (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                    }
+                }
+                if (length !== $undefined) {
+                    if (reader.pos !== end)
+                        throw $RangeError("index out of range");
+                    reader.len = length;
+                }
+                if (_end !== $undefined)
+                    throw $Error("missing end group");
+                return message;
+            };
+
+            /**
+             * Decodes a LabelScheduleAction message from the specified reader or buffer, length delimited.
+             * @function decodeDelimited
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+             * @returns {proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape} LabelScheduleAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            LabelScheduleAction.decodeDelimited = function(reader) {
+                if (!(reader instanceof $Reader))
+                    reader = new $Reader(reader);
+                return this.decode(reader, reader.size());
+            };
+
+            /**
+             * Verifies a LabelScheduleAction message.
+             * @function verify
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {Object.<string,*>} message Plain object to verify
+             * @returns {string|null} `null` if valid, otherwise the reason why it is not
+             */
+            LabelScheduleAction.verify = function (message, _depth) {
+                if (typeof message !== "object" || message === null)
+                    return "object expected";
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    return "max depth exceeded";
+                let properties = {};
+                if (message.notificationScheduleEnabled != null && $Object.hasOwnProperty.call(message, "notificationScheduleEnabled")) {
+                    properties._notificationScheduleEnabled = 1;
+                    if (typeof message.notificationScheduleEnabled !== "boolean")
+                        return "notificationScheduleEnabled: boolean expected";
+                }
+                if (message.windows != null && $Object.hasOwnProperty.call(message, "windows")) {
+                    if (!$Array.isArray(message.windows))
+                        return "windows: array expected";
+                    for (let i = 0; i < message.windows.length; ++i) {
+                        let error = $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.verify(message.windows[i], _depth + 1);
+                        if (error)
+                            return "windows." + error;
+                    }
+                }
+                if (message.muteOutside != null && $Object.hasOwnProperty.call(message, "muteOutside")) {
+                    properties._muteOutside = 1;
+                    if (typeof message.muteOutside !== "boolean")
+                        return "muteOutside: boolean expected";
+                }
+                if (message.hideOutside != null && $Object.hasOwnProperty.call(message, "hideOutside")) {
+                    properties._hideOutside = 1;
+                    if (typeof message.hideOutside !== "boolean")
+                        return "hideOutside: boolean expected";
+                }
+                if (message.unmutedUntilMs != null && $Object.hasOwnProperty.call(message, "unmutedUntilMs")) {
+                    properties._unmutedUntilMs = 1;
+                    if (!$util.isInteger(message.unmutedUntilMs) && !(message.unmutedUntilMs && $util.isInteger(message.unmutedUntilMs.low) && $util.isInteger(message.unmutedUntilMs.high)))
+                        return "unmutedUntilMs: integer|Long expected";
+                }
+                if (message.unhiddenUntilMs != null && $Object.hasOwnProperty.call(message, "unhiddenUntilMs")) {
+                    properties._unhiddenUntilMs = 1;
+                    if (!$util.isInteger(message.unhiddenUntilMs) && !(message.unhiddenUntilMs && $util.isInteger(message.unhiddenUntilMs.low) && $util.isInteger(message.unhiddenUntilMs.high)))
+                        return "unhiddenUntilMs: integer|Long expected";
+                }
+                return null;
+            };
+
+            /**
+             * Creates a LabelScheduleAction message from a plain object. Also converts values to their respective internal types.
+             * @function fromObject
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {Object.<string,*>} object Plain object
+             * @returns {proto.SyncActionValue.LabelScheduleAction} LabelScheduleAction
+             */
+            LabelScheduleAction.fromObject = function (object, _depth) {
+                if (object instanceof $root.proto.SyncActionValue.LabelScheduleAction)
+                    return object;
+                if (!$util.isObject(object))
+                    throw $TypeError(".proto.SyncActionValue.LabelScheduleAction: object expected");
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let message = new $root.proto.SyncActionValue.LabelScheduleAction();
+                if (object.notificationScheduleEnabled != null)
+                    message.notificationScheduleEnabled = $Boolean(object.notificationScheduleEnabled);
+                if (object.windows) {
+                    if (!$Array.isArray(object.windows))
+                        throw $TypeError(".proto.SyncActionValue.LabelScheduleAction.windows: array expected");
+                    message.windows = $Array(object.windows.length);
+                    for (let i = 0; i < object.windows.length; ++i) {
+                        if (!$util.isObject(object.windows[i]))
+                            throw $TypeError(".proto.SyncActionValue.LabelScheduleAction.windows: object expected");
+                        message.windows[i] = $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.fromObject(object.windows[i], _depth + 1);
+                    }
+                }
+                if (object.muteOutside != null)
+                    message.muteOutside = $Boolean(object.muteOutside);
+                if (object.hideOutside != null)
+                    message.hideOutside = $Boolean(object.hideOutside);
+                if (object.unmutedUntilMs != null)
+                    if ($util.Long)
+                        message.unmutedUntilMs = $util.Long.fromValue(object.unmutedUntilMs, false);
+                    else if (typeof object.unmutedUntilMs === "string")
+                        message.unmutedUntilMs = $parseInt(object.unmutedUntilMs, 10);
+                    else if (typeof object.unmutedUntilMs === "number")
+                        message.unmutedUntilMs = object.unmutedUntilMs;
+                    else if (typeof object.unmutedUntilMs === "object")
+                        message.unmutedUntilMs = new $util.LongBits(object.unmutedUntilMs.low >>> 0, object.unmutedUntilMs.high >>> 0).toNumber();
+                if (object.unhiddenUntilMs != null)
+                    if ($util.Long)
+                        message.unhiddenUntilMs = $util.Long.fromValue(object.unhiddenUntilMs, false);
+                    else if (typeof object.unhiddenUntilMs === "string")
+                        message.unhiddenUntilMs = $parseInt(object.unhiddenUntilMs, 10);
+                    else if (typeof object.unhiddenUntilMs === "number")
+                        message.unhiddenUntilMs = object.unhiddenUntilMs;
+                    else if (typeof object.unhiddenUntilMs === "object")
+                        message.unhiddenUntilMs = new $util.LongBits(object.unhiddenUntilMs.low >>> 0, object.unhiddenUntilMs.high >>> 0).toNumber();
+                return message;
+            };
+
+            /**
+             * Creates a plain object from a LabelScheduleAction message. Also converts values to other types if specified.
+             * @function toObject
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {proto.SyncActionValue.LabelScheduleAction} message LabelScheduleAction
+             * @param {$protobuf.IConversionOptions} [options] Conversion options
+             * @returns {Object.<string,*>} Plain object
+             */
+            LabelScheduleAction.toObject = function (message, options, _depth) {
+                if (!options)
+                    options = {};
+                if (_depth === $undefined)
+                    _depth = 0;
+                if (_depth > $util.recursionLimit)
+                    throw $Error("max depth exceeded");
+                let object = {};
+                if (options.arrays || options.defaults)
+                    object.windows = [];
+                if (message.notificationScheduleEnabled != null && $Object.hasOwnProperty.call(message, "notificationScheduleEnabled"))
+                    object.notificationScheduleEnabled = message.notificationScheduleEnabled;
+                if (message.windows && message.windows.length) {
+                    object.windows = $Array(message.windows.length);
+                    for (let j = 0; j < message.windows.length; ++j)
+                        object.windows[j] = $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.toObject(message.windows[j], options, _depth + 1);
+                }
+                if (message.muteOutside != null && $Object.hasOwnProperty.call(message, "muteOutside"))
+                    object.muteOutside = message.muteOutside;
+                if (message.hideOutside != null && $Object.hasOwnProperty.call(message, "hideOutside"))
+                    object.hideOutside = message.hideOutside;
+                if (message.unmutedUntilMs != null && $Object.hasOwnProperty.call(message, "unmutedUntilMs"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.unmutedUntilMs = typeof message.unmutedUntilMs === "number" ? $BigInt(message.unmutedUntilMs) : $util.Long.fromBits(message.unmutedUntilMs.low >>> 0, message.unmutedUntilMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.unmutedUntilMs === "number")
+                        object.unmutedUntilMs = options.longs === $String ? $String(message.unmutedUntilMs) : message.unmutedUntilMs;
+                    else
+                        object.unmutedUntilMs = options.longs === $String ? $util.Long.prototype.toString.call(message.unmutedUntilMs) : options.longs === $Number ? new $util.LongBits(message.unmutedUntilMs.low >>> 0, message.unmutedUntilMs.high >>> 0).toNumber() : message.unmutedUntilMs;
+                if (message.unhiddenUntilMs != null && $Object.hasOwnProperty.call(message, "unhiddenUntilMs"))
+                    if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                        object.unhiddenUntilMs = typeof message.unhiddenUntilMs === "number" ? $BigInt(message.unhiddenUntilMs) : $util.Long.fromBits(message.unhiddenUntilMs.low >>> 0, message.unhiddenUntilMs.high >>> 0, false).toBigInt();
+                    else if (typeof message.unhiddenUntilMs === "number")
+                        object.unhiddenUntilMs = options.longs === $String ? $String(message.unhiddenUntilMs) : message.unhiddenUntilMs;
+                    else
+                        object.unhiddenUntilMs = options.longs === $String ? $util.Long.prototype.toString.call(message.unhiddenUntilMs) : options.longs === $Number ? new $util.LongBits(message.unhiddenUntilMs.low >>> 0, message.unhiddenUntilMs.high >>> 0).toNumber() : message.unhiddenUntilMs;
+                return object;
+            };
+
+            /**
+             * Converts this LabelScheduleAction to JSON.
+             * @function toJSON
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @instance
+             * @returns {Object.<string,*>} JSON object
+             */
+            LabelScheduleAction.prototype.toJSON = function() {
+                return LabelScheduleAction.toObject(this, $protobuf.util.toJSONOptions);
+            };
+
+            /**
+             * Gets the type url for LabelScheduleAction
+             * @function getTypeUrl
+             * @memberof proto.SyncActionValue.LabelScheduleAction
+             * @static
+             * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns {string} The type url
+             */
+            LabelScheduleAction.getTypeUrl = function(prefix) {
+                if (prefix === $undefined)
+                    prefix = "type.googleapis.com";
+                return prefix + "/proto.SyncActionValue.LabelScheduleAction";
+            };
+
+            LabelScheduleAction.ScheduleWindow = (function() {
+
+                /**
+                 * Properties of a ScheduleWindow.
+                 * @typedef {Object} proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties
+                 * @property {number|null} [days] ScheduleWindow days
+                 * @property {number|null} [startMinutes] ScheduleWindow startMinutes
+                 * @property {number|null} [endMinutes] ScheduleWindow endMinutes
+                 * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                 */
+
+                /**
+                 * Properties of a ScheduleWindow.
+                 * @memberof proto.SyncActionValue.LabelScheduleAction
+                 * @interface IScheduleWindow
+                 * @augments proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties
+                 * @deprecated Use proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties instead.
+                 */
+
+                /**
+                 * Shape of a ScheduleWindow.
+                 * @typedef {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties} proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape
+                 */
+
+                /**
+                 * Constructs a new ScheduleWindow.
+                 * @memberof proto.SyncActionValue.LabelScheduleAction
+                 * @classdesc Represents a ScheduleWindow.
+                 * @constructor
+                 * @param {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties=} [properties] Properties to set
+                 * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+                 */
+                const ScheduleWindow = function (properties) {
+                    if (properties)
+                        for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                            if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                                this[keys[i]] = properties[keys[i]];
+                };
+
+                /**
+                 * ScheduleWindow days.
+                 * @member {number|null|undefined} days
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @instance
+                 */
+                ScheduleWindow.prototype.days = null;
+
+                /**
+                 * ScheduleWindow startMinutes.
+                 * @member {number|null|undefined} startMinutes
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @instance
+                 */
+                ScheduleWindow.prototype.startMinutes = null;
+
+                /**
+                 * ScheduleWindow endMinutes.
+                 * @member {number|null|undefined} endMinutes
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @instance
+                 */
+                ScheduleWindow.prototype.endMinutes = null;
+
+                // OneOf field names bound to virtual getters and setters
+                let $oneOfFields;
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ScheduleWindow.prototype, "_days", {
+                    get: $util.oneOfGetter($oneOfFields = ["days"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ScheduleWindow.prototype, "_startMinutes", {
+                    get: $util.oneOfGetter($oneOfFields = ["startMinutes"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(ScheduleWindow.prototype, "_endMinutes", {
+                    get: $util.oneOfGetter($oneOfFields = ["endMinutes"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                /**
+                 * Creates a new ScheduleWindow instance using the specified properties.
+                 * @function create
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties=} [properties] Properties to set
+                 * @returns {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow} ScheduleWindow instance
+                 * @type {{
+                 *   (properties: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape;
+                 *   (properties?: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+                 * }}
+                 */
+                ScheduleWindow.create = function(properties) {
+                    return new ScheduleWindow(properties);
+                };
+
+                /**
+                 * Encodes the specified ScheduleWindow message. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.verify|verify} messages.
+                 * @function encode
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties} message ScheduleWindow message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                ScheduleWindow.encode = function (message, writer, _depth) {
+                    if (!writer)
+                        writer = $Writer.create();
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    if (message.days != null && $Object.hasOwnProperty.call(message, "days"))
+                        writer.uint32(/* id 1, wireType 0 =*/8).int32(message.days);
+                    if (message.startMinutes != null && $Object.hasOwnProperty.call(message, "startMinutes"))
+                        writer.uint32(/* id 2, wireType 0 =*/16).int32(message.startMinutes);
+                    if (message.endMinutes != null && $Object.hasOwnProperty.call(message, "endMinutes"))
+                        writer.uint32(/* id 3, wireType 0 =*/24).int32(message.endMinutes);
+                    if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                        for (let i = 0; i < message.$unknowns.length; ++i)
+                            writer.raw(message.$unknowns[i]);
+                    return writer;
+                };
+
+                /**
+                 * Encodes the specified ScheduleWindow message, length delimited. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.verify|verify} messages.
+                 * @function encodeDelimited
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties} message ScheduleWindow message or plain object to encode
+                 * @param {$protobuf.Writer} [writer] Writer to encode to
+                 * @returns {$protobuf.Writer} Writer
+                 */
+                ScheduleWindow.encodeDelimited = function(message, writer) {
+                    return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+                };
+
+                /**
+                 * Decodes a ScheduleWindow message from the specified reader or buffer.
+                 * @function decode
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @param {number} [length] Message length if known beforehand
+                 * @returns {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape} ScheduleWindow
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                ScheduleWindow.decode = function (reader, length, _end, _depth, _target) {
+                    if (!(reader instanceof $Reader))
+                        reader = $Reader.create(reader);
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $Reader.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    let end, message;
+                    if (length === $undefined)
+                        end = reader.len;
+                    else {
+                        end = reader.pos + length;
+                        if (end > reader.len)
+                            throw $RangeError("index out of range");
+                        length = reader.len;
+                        reader.len = end;
+                    }
+                    message = _target || new $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow();
+                    while (reader.pos < end) {
+                        let start = reader.pos;
+                        let tag = reader.tag();
+                        if (tag === _end) {
+                            _end = $undefined;
+                            break;
+                        }
+                        let wireType = tag & 7;
+                        switch (tag >>>= 3) {
+                        case 1: {
+                                if (wireType !== 0)
+                                    break;
+                                message.days = reader.int32();
+                                message._days = "days";
+                                continue;
+                            }
+                        case 2: {
+                                if (wireType !== 0)
+                                    break;
+                                message.startMinutes = reader.int32();
+                                message._startMinutes = "startMinutes";
+                                continue;
+                            }
+                        case 3: {
+                                if (wireType !== 0)
+                                    break;
+                                message.endMinutes = reader.int32();
+                                message._endMinutes = "endMinutes";
+                                continue;
+                            }
+                        }
+                        reader.skipType(wireType, _depth, tag);
+                        if (!reader.discardUnknown) {
+                            $util.makeProp(message, "$unknowns", false);
+                            (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                        }
+                    }
+                    if (length !== $undefined) {
+                        if (reader.pos !== end)
+                            throw $RangeError("index out of range");
+                        reader.len = length;
+                    }
+                    if (_end !== $undefined)
+                        throw $Error("missing end group");
+                    return message;
+                };
+
+                /**
+                 * Decodes a ScheduleWindow message from the specified reader or buffer, length delimited.
+                 * @function decodeDelimited
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+                 * @returns {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape} ScheduleWindow
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                ScheduleWindow.decodeDelimited = function(reader) {
+                    if (!(reader instanceof $Reader))
+                        reader = new $Reader(reader);
+                    return this.decode(reader, reader.size());
+                };
+
+                /**
+                 * Verifies a ScheduleWindow message.
+                 * @function verify
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {Object.<string,*>} message Plain object to verify
+                 * @returns {string|null} `null` if valid, otherwise the reason why it is not
+                 */
+                ScheduleWindow.verify = function (message, _depth) {
+                    if (typeof message !== "object" || message === null)
+                        return "object expected";
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        return "max depth exceeded";
+                    let properties = {};
+                    if (message.days != null && $Object.hasOwnProperty.call(message, "days")) {
+                        properties._days = 1;
+                        if (!$util.isInteger(message.days))
+                            return "days: integer expected";
+                    }
+                    if (message.startMinutes != null && $Object.hasOwnProperty.call(message, "startMinutes")) {
+                        properties._startMinutes = 1;
+                        if (!$util.isInteger(message.startMinutes))
+                            return "startMinutes: integer expected";
+                    }
+                    if (message.endMinutes != null && $Object.hasOwnProperty.call(message, "endMinutes")) {
+                        properties._endMinutes = 1;
+                        if (!$util.isInteger(message.endMinutes))
+                            return "endMinutes: integer expected";
+                    }
+                    return null;
+                };
+
+                /**
+                 * Creates a ScheduleWindow message from a plain object. Also converts values to their respective internal types.
+                 * @function fromObject
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {Object.<string,*>} object Plain object
+                 * @returns {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow} ScheduleWindow
+                 */
+                ScheduleWindow.fromObject = function (object, _depth) {
+                    if (object instanceof $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow)
+                        return object;
+                    if (!$util.isObject(object))
+                        throw $TypeError(".proto.SyncActionValue.LabelScheduleAction.ScheduleWindow: object expected");
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    let message = new $root.proto.SyncActionValue.LabelScheduleAction.ScheduleWindow();
+                    if (object.days != null)
+                        message.days = object.days | 0;
+                    if (object.startMinutes != null)
+                        message.startMinutes = object.startMinutes | 0;
+                    if (object.endMinutes != null)
+                        message.endMinutes = object.endMinutes | 0;
+                    return message;
+                };
+
+                /**
+                 * Creates a plain object from a ScheduleWindow message. Also converts values to other types if specified.
+                 * @function toObject
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow} message ScheduleWindow
+                 * @param {$protobuf.IConversionOptions} [options] Conversion options
+                 * @returns {Object.<string,*>} Plain object
+                 */
+                ScheduleWindow.toObject = function (message, options, _depth) {
+                    if (!options)
+                        options = {};
+                    if (_depth === $undefined)
+                        _depth = 0;
+                    if (_depth > $util.recursionLimit)
+                        throw $Error("max depth exceeded");
+                    let object = {};
+                    if (message.days != null && $Object.hasOwnProperty.call(message, "days"))
+                        object.days = message.days;
+                    if (message.startMinutes != null && $Object.hasOwnProperty.call(message, "startMinutes"))
+                        object.startMinutes = message.startMinutes;
+                    if (message.endMinutes != null && $Object.hasOwnProperty.call(message, "endMinutes"))
+                        object.endMinutes = message.endMinutes;
+                    return object;
+                };
+
+                /**
+                 * Converts this ScheduleWindow to JSON.
+                 * @function toJSON
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @instance
+                 * @returns {Object.<string,*>} JSON object
+                 */
+                ScheduleWindow.prototype.toJSON = function() {
+                    return ScheduleWindow.toObject(this, $protobuf.util.toJSONOptions);
+                };
+
+                /**
+                 * Gets the type url for ScheduleWindow
+                 * @function getTypeUrl
+                 * @memberof proto.SyncActionValue.LabelScheduleAction.ScheduleWindow
+                 * @static
+                 * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+                 * @returns {string} The type url
+                 */
+                ScheduleWindow.getTypeUrl = function(prefix) {
+                    if (prefix === $undefined)
+                        prefix = "type.googleapis.com";
+                    return prefix + "/proto.SyncActionValue.LabelScheduleAction.ScheduleWindow";
+                };
+
+                return ScheduleWindow;
+            })();
+
+            return LabelScheduleAction;
         })();
 
         SyncActionValue.LabelSublistAction = (function() {

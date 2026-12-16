@@ -80999,6 +80999,9 @@ export namespace proto {
         /** CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION value */
         CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION = 104,
 
+        /** LABEL_SCHEDULE_ACTION value */
+        LABEL_SCHEDULE_ACTION = 105,
+
         /** SHARE_OWN_PN value */
         SHARE_OWN_PN = 10001,
 
@@ -96700,6 +96703,9 @@ export namespace proto {
         /** SyncActionValue channelsFolderChatPreferenceAction. */
         channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
 
+        /** SyncActionValue labelScheduleAction. */
+        labelScheduleAction?: (proto.SyncActionValue.LabelScheduleAction.$Properties|null);
+
         /**
          * Creates a new SyncActionValue instance using the specified properties.
          * @param [properties] Properties to set
@@ -97069,6 +97075,9 @@ export namespace proto {
             /** SyncActionValue channelsFolderChatPreferenceAction */
             channelsFolderChatPreferenceAction?: (proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Properties|null);
 
+            /** SyncActionValue labelScheduleAction */
+            labelScheduleAction?: (proto.SyncActionValue.LabelScheduleAction.$Properties|null);
+
             /** Unknown fields preserved while decoding when enabled */
             $unknowns?: Uint8Array[];
         }
@@ -97170,6 +97179,7 @@ export namespace proto {
           businessFolderChatPreferenceAction?: proto.SyncActionValue.BusinessFolderChatPreferenceAction.$Shape|null;
           teeClusterAssignmentAction?: proto.SyncActionValue.TeeClusterAssignmentAction.$Shape|null;
           channelsFolderChatPreferenceAction?: proto.SyncActionValue.ChannelsFolderChatPreferenceAction.$Shape|null;
+          labelScheduleAction?: proto.SyncActionValue.LabelScheduleAction.$Shape|null;
           $unknowns?: Uint8Array[];
         };
 
@@ -103133,6 +103143,282 @@ export namespace proto {
 
             /** Shape of a LabelReorderingAction. */
             type $Shape = proto.SyncActionValue.LabelReorderingAction.$Properties;
+        }
+
+        /**
+         * Properties of a LabelScheduleAction.
+         * @deprecated Use proto.SyncActionValue.LabelScheduleAction.$Properties instead.
+         */
+        interface ILabelScheduleAction extends proto.SyncActionValue.LabelScheduleAction.$Properties {
+        }
+
+        /** Represents a LabelScheduleAction. */
+        class LabelScheduleAction {
+
+            /**
+             * Constructs a new LabelScheduleAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.SyncActionValue.LabelScheduleAction.$Properties);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+
+            /** LabelScheduleAction notificationScheduleEnabled. */
+            notificationScheduleEnabled?: (boolean|null);
+
+            /** LabelScheduleAction windows. */
+            windows: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties[];
+
+            /** LabelScheduleAction muteOutside. */
+            muteOutside?: (boolean|null);
+
+            /** LabelScheduleAction hideOutside. */
+            hideOutside?: (boolean|null);
+
+            /** LabelScheduleAction unmutedUntilMs. */
+            unmutedUntilMs?: (number|Long|null);
+
+            /** LabelScheduleAction unhiddenUntilMs. */
+            unhiddenUntilMs?: (number|Long|null);
+
+            /**
+             * Creates a new LabelScheduleAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns LabelScheduleAction instance
+             */
+            static create(properties: proto.SyncActionValue.LabelScheduleAction.$Shape): proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape;
+            static create(properties?: proto.SyncActionValue.LabelScheduleAction.$Properties): proto.SyncActionValue.LabelScheduleAction;
+
+            /**
+             * Encodes the specified LabelScheduleAction message. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.verify|verify} messages.
+             * @param message LabelScheduleAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encode(message: proto.SyncActionValue.LabelScheduleAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified LabelScheduleAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.verify|verify} messages.
+             * @param message LabelScheduleAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            static encodeDelimited(message: proto.SyncActionValue.LabelScheduleAction.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a LabelScheduleAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns {proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape} LabelScheduleAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape;
+
+            /**
+             * Decodes a LabelScheduleAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns {proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape} LabelScheduleAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.LabelScheduleAction & proto.SyncActionValue.LabelScheduleAction.$Shape;
+
+            /**
+             * Verifies a LabelScheduleAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a LabelScheduleAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns LabelScheduleAction
+             */
+            static fromObject(object: { [k: string]: any }): proto.SyncActionValue.LabelScheduleAction;
+
+            /**
+             * Creates a plain object from a LabelScheduleAction message. Also converts values to other types if specified.
+             * @param message LabelScheduleAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            static toObject(message: proto.SyncActionValue.LabelScheduleAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this LabelScheduleAction to JSON.
+             * @returns JSON object
+             */
+            toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the type url for LabelScheduleAction
+             * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+             * @returns The type url
+             */
+            static getTypeUrl(prefix?: string): string;
+        }
+
+        namespace LabelScheduleAction {
+
+            /** Properties of a LabelScheduleAction. */
+            interface $Properties {
+
+                /** LabelScheduleAction notificationScheduleEnabled */
+                notificationScheduleEnabled?: (boolean|null);
+
+                /** LabelScheduleAction windows */
+                windows?: (proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties[]|null);
+
+                /** LabelScheduleAction muteOutside */
+                muteOutside?: (boolean|null);
+
+                /** LabelScheduleAction hideOutside */
+                hideOutside?: (boolean|null);
+
+                /** LabelScheduleAction unmutedUntilMs */
+                unmutedUntilMs?: (number|Long|null);
+
+                /** LabelScheduleAction unhiddenUntilMs */
+                unhiddenUntilMs?: (number|Long|null);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+            }
+
+            /** Shape of a LabelScheduleAction. */
+            type $Shape = proto.SyncActionValue.LabelScheduleAction.$Properties;
+
+            /**
+             * Properties of a ScheduleWindow.
+             * @deprecated Use proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties instead.
+             */
+            interface IScheduleWindow extends proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties {
+            }
+
+            /** Represents a ScheduleWindow. */
+            class ScheduleWindow {
+
+                /**
+                 * Constructs a new ScheduleWindow.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties);
+
+                /** Unknown fields preserved while decoding when enabled */
+                $unknowns?: Uint8Array[];
+
+                /** ScheduleWindow days. */
+                days?: (number|null);
+
+                /** ScheduleWindow startMinutes. */
+                startMinutes?: (number|null);
+
+                /** ScheduleWindow endMinutes. */
+                endMinutes?: (number|null);
+
+                /**
+                 * Creates a new ScheduleWindow instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns ScheduleWindow instance
+                 */
+                static create(properties: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape;
+                static create(properties?: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+
+                /**
+                 * Encodes the specified ScheduleWindow message. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.verify|verify} messages.
+                 * @param message ScheduleWindow message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                static encode(message: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified ScheduleWindow message, length delimited. Does not implicitly {@link proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.verify|verify} messages.
+                 * @param message ScheduleWindow message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                static encodeDelimited(message: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a ScheduleWindow message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape} ScheduleWindow
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape;
+
+                /**
+                 * Decodes a ScheduleWindow message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns {proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape} ScheduleWindow
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow & proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Shape;
+
+                /**
+                 * Verifies a ScheduleWindow message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a ScheduleWindow message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns ScheduleWindow
+                 */
+                static fromObject(object: { [k: string]: any }): proto.SyncActionValue.LabelScheduleAction.ScheduleWindow;
+
+                /**
+                 * Creates a plain object from a ScheduleWindow message. Also converts values to other types if specified.
+                 * @param message ScheduleWindow
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                static toObject(message: proto.SyncActionValue.LabelScheduleAction.ScheduleWindow, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this ScheduleWindow to JSON.
+                 * @returns JSON object
+                 */
+                toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the type url for ScheduleWindow
+                 * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+                 * @returns The type url
+                 */
+                static getTypeUrl(prefix?: string): string;
+            }
+
+            namespace ScheduleWindow {
+
+                /** Properties of a ScheduleWindow. */
+                interface $Properties {
+
+                    /** ScheduleWindow days */
+                    days?: (number|null);
+
+                    /** ScheduleWindow startMinutes */
+                    startMinutes?: (number|null);
+
+                    /** ScheduleWindow endMinutes */
+                    endMinutes?: (number|null);
+
+                    /** Unknown fields preserved while decoding when enabled */
+                    $unknowns?: Uint8Array[];
+                }
+
+                /** Shape of a ScheduleWindow. */
+                type $Shape = proto.SyncActionValue.LabelScheduleAction.ScheduleWindow.$Properties;
+            }
         }
 
         /**
