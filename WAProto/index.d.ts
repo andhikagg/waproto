@@ -10165,7 +10165,10 @@ export namespace proto {
             AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED = 99,
 
             /** AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED value */
-            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100
+            AI_MUSE_CONNECTOR_RECONNECT_CARD_ENABLED = 100,
+
+            /** HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED value */
+            HATCH_SECURE_CREDENTIAL_PROVIDERS_ENABLED = 101
         }
     }
 
@@ -13798,6 +13801,9 @@ export namespace proto {
         /** BotMetadata promptTemplateMetadata. */
         promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
 
+        /** BotMetadata streamPhase. */
+        streamPhase?: (proto.BotMetadata.StreamPhase|null);
+
         /** BotMetadata internalMetadata. */
         internalMetadata?: (Uint8Array|null);
 
@@ -14023,6 +14029,9 @@ export namespace proto {
             /** BotMetadata promptTemplateMetadata */
             promptTemplateMetadata?: (proto.BotPromptTemplateMetadata.$Properties|null);
 
+            /** BotMetadata streamPhase */
+            streamPhase?: (proto.BotMetadata.StreamPhase|null);
+
             /** BotMetadata internalMetadata */
             internalMetadata?: (Uint8Array|null);
 
@@ -14032,6 +14041,22 @@ export namespace proto {
 
         /** Shape of a BotMetadata. */
         type $Shape = proto.BotMetadata.$Properties;
+
+        /** StreamPhase enum. */
+        enum StreamPhase {
+
+            /** UNSPECIFIED value */
+            UNSPECIFIED = 0,
+
+            /** FIRST value */
+            FIRST = 1,
+
+            /** INNER value */
+            INNER = 2,
+
+            /** LAST value */
+            LAST = 3
+        }
     }
 
     /** BotMetricsEntryPoint enum. */
@@ -19223,6 +19248,9 @@ export namespace proto {
             /** NoiseCertificate signature. */
             signature?: (Uint8Array|null);
 
+            /** NoiseCertificate altSignature. */
+            altSignature?: (Uint8Array|null);
+
             /**
              * Creates a new NoiseCertificate instance using the specified properties.
              * @param [properties] Properties to set
@@ -19313,6 +19341,9 @@ export namespace proto {
                 /** NoiseCertificate signature */
                 signature?: (Uint8Array|null);
 
+                /** NoiseCertificate altSignature */
+                altSignature?: (Uint8Array|null);
+
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
             }
@@ -19353,6 +19384,12 @@ export namespace proto {
 
                 /** Details notAfter. */
                 notAfter?: (number|Long|null);
+
+                /** Details altKey. */
+                altKey?: (Uint8Array|null);
+
+                /** Details certificateProfile. */
+                certificateProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
 
                 /**
                  * Creates a new Details instance using the specified properties.
@@ -19453,12 +19490,43 @@ export namespace proto {
                     /** Details notAfter */
                     notAfter?: (number|Long|null);
 
+                    /** Details altKey */
+                    altKey?: (Uint8Array|null);
+
+                    /** Details certificateProfile */
+                    certificateProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
+
                     /** Unknown fields preserved while decoding when enabled */
                     $unknowns?: Uint8Array[];
                 }
 
                 /** Shape of a Details. */
                 type $Shape = proto.CertChain.NoiseCertificate.Details.$Properties;
+
+                /** CertificateProfile enum. */
+                enum CertificateProfile {
+
+                    /** CERTIFICATE_PROFILE_UNSPECIFIED value */
+                    CERTIFICATE_PROFILE_UNSPECIFIED = 0,
+
+                    /** XED25519_X25519 value */
+                    XED25519_X25519 = 1,
+
+                    /** P_384_X25519_ML_KEM_512 value */
+                    P_384_X25519_ML_KEM_512 = 2,
+
+                    /** RSA_3072_X25519_ML_KEM_512 value */
+                    RSA_3072_X25519_ML_KEM_512 = 3,
+
+                    /** XED25519_ML_DSA_44_X25519_ML_KEM_512 value */
+                    XED25519_ML_DSA_44_X25519_ML_KEM_512 = 4,
+
+                    /** XED25519_ML_DSA_65_X25519_ML_KEM_512 value */
+                    XED25519_ML_DSA_65_X25519_ML_KEM_512 = 5,
+
+                    /** XED25519_X25519_ML_KEM_512 value */
+                    XED25519_X25519_ML_KEM_512 = 6
+                }
             }
         }
     }
@@ -42607,6 +42675,9 @@ export namespace proto {
             /** ClientHello extendedEphemeral. */
             extendedEphemeral?: (Uint8Array|null);
 
+            /** ClientHello serverAuthProfile. */
+            serverAuthProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
+
             /**
              * Creates a new ClientHello instance using the specified properties.
              * @param [properties] Properties to set
@@ -42720,6 +42791,9 @@ export namespace proto {
 
                 /** ClientHello extendedEphemeral */
                 extendedEphemeral?: (Uint8Array|null);
+
+                /** ClientHello serverAuthProfile */
+                serverAuthProfile?: (proto.CertChain.NoiseCertificate.Details.CertificateProfile|null);
 
                 /** Unknown fields preserved while decoding when enabled */
                 $unknowns?: Uint8Array[];
