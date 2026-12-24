@@ -49648,6 +49648,10 @@ export const proto = $root.proto = (() => {
             case 5:
                 message.useCase = 5;
                 break;
+            case "WA_CAPI_CARD":
+            case 6:
+                message.useCase = 6;
+                break;
             default:
                 if (typeof object.useCase === "number" && (object.useCase | 0) === object.useCase)
                     message.useCase = object.useCase;
@@ -49755,6 +49759,7 @@ export const proto = $root.proto = (() => {
          * @property {number} P2P_PILLS=3 P2P_PILLS value
          * @property {number} WA_WAFFLE=4 WA_WAFFLE value
          * @property {number} WA_FEATURE_PKI=5 WA_FEATURE_PKI value
+         * @property {number} WA_CAPI_CARD=6 WA_CAPI_CARD value
          */
         BotSignatureVerificationUseCaseProof.BotSignatureUseCase = (function() {
             const valuesById = $Object.create(null), values = $Object.create(valuesById);
@@ -49764,6 +49769,7 @@ export const proto = $root.proto = (() => {
             values[valuesById[3] = "P2P_PILLS"] = 3;
             values[valuesById[4] = "WA_WAFFLE"] = 4;
             values[valuesById[5] = "WA_FEATURE_PKI"] = 5;
+            values[valuesById[6] = "WA_CAPI_CARD"] = 6;
             return values;
         })();
 
@@ -50047,6 +50053,10 @@ export const proto = $root.proto = (() => {
                 case "WA_FEATURE_PKI":
                 case 5:
                     message.useCase = 5;
+                    break;
+                case "WA_CAPI_CARD":
+                case 6:
+                    message.useCase = 6;
                     break;
                 default:
                     if (typeof object.useCase === "number" && (object.useCase | 0) === object.useCase)
@@ -78586,6 +78596,7 @@ export const proto = $root.proto = (() => {
              * Properties of a BusinessMessageForwardInfo.
              * @typedef {Object} proto.ContextInfo.BusinessMessageForwardInfo.$Properties
              * @property {string|null} [businessOwnerJid] BusinessMessageForwardInfo businessOwnerJid
+             * @property {string|null} [originalMessageId] BusinessMessageForwardInfo originalMessageId
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -78625,12 +78636,26 @@ export const proto = $root.proto = (() => {
              */
             BusinessMessageForwardInfo.prototype.businessOwnerJid = null;
 
+            /**
+             * BusinessMessageForwardInfo originalMessageId.
+             * @member {string|null|undefined} originalMessageId
+             * @memberof proto.ContextInfo.BusinessMessageForwardInfo
+             * @instance
+             */
+            BusinessMessageForwardInfo.prototype.originalMessageId = null;
+
             // OneOf field names bound to virtual getters and setters
             let $oneOfFields;
 
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(BusinessMessageForwardInfo.prototype, "_businessOwnerJid", {
                 get: $util.oneOfGetter($oneOfFields = ["businessOwnerJid"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(BusinessMessageForwardInfo.prototype, "_originalMessageId", {
+                get: $util.oneOfGetter($oneOfFields = ["originalMessageId"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -78668,6 +78693,8 @@ export const proto = $root.proto = (() => {
                     throw $Error("max depth exceeded");
                 if (message.businessOwnerJid != null && $Object.hasOwnProperty.call(message, "businessOwnerJid"))
                     writer.uint32(/* id 1, wireType 2 =*/10).string(message.businessOwnerJid);
+                if (message.originalMessageId != null && $Object.hasOwnProperty.call(message, "originalMessageId"))
+                    writer.uint32(/* id 2, wireType 2 =*/18).string(message.originalMessageId);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -78732,6 +78759,13 @@ export const proto = $root.proto = (() => {
                             message._businessOwnerJid = "businessOwnerJid";
                             continue;
                         }
+                    case 2: {
+                            if (wireType !== 2)
+                                break;
+                            message.originalMessageId = reader.stringVerify();
+                            message._originalMessageId = "originalMessageId";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -78786,6 +78820,11 @@ export const proto = $root.proto = (() => {
                     if (!$util.isString(message.businessOwnerJid))
                         return "businessOwnerJid: string expected";
                 }
+                if (message.originalMessageId != null && $Object.hasOwnProperty.call(message, "originalMessageId")) {
+                    properties._originalMessageId = 1;
+                    if (!$util.isString(message.originalMessageId))
+                        return "originalMessageId: string expected";
+                }
                 return null;
             };
 
@@ -78809,6 +78848,8 @@ export const proto = $root.proto = (() => {
                 let message = new $root.proto.ContextInfo.BusinessMessageForwardInfo();
                 if (object.businessOwnerJid != null)
                     message.businessOwnerJid = $String(object.businessOwnerJid);
+                if (object.originalMessageId != null)
+                    message.originalMessageId = $String(object.originalMessageId);
                 return message;
             };
 
@@ -78831,6 +78872,8 @@ export const proto = $root.proto = (() => {
                 let object = {};
                 if (message.businessOwnerJid != null && $Object.hasOwnProperty.call(message, "businessOwnerJid"))
                     object.businessOwnerJid = message.businessOwnerJid;
+                if (message.originalMessageId != null && $Object.hasOwnProperty.call(message, "originalMessageId"))
+                    object.originalMessageId = message.originalMessageId;
                 return object;
             };
 
@@ -141263,6 +141306,7 @@ export const proto = $root.proto = (() => {
          * @property {proto.Message.PaymentDetailsMessage.$Properties|null} [paymentDetailsMessage] Message paymentDetailsMessage
          * @property {proto.Message.FutureProofMessage.$Properties|null} [audioStickerPackMessage] Message audioStickerPackMessage
          * @property {proto.Message.UpiQrImageMessage.$Properties|null} [upiQrImageMessage] Message upiQrImageMessage
+         * @property {proto.Message.FutureProofMessage.$Properties|null} [forwardedInteractiveA2UiMessage] Message forwardedInteractiveA2UiMessage
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -141399,6 +141443,7 @@ export const proto = $root.proto = (() => {
          *   paymentDetailsMessage?: proto.Message.PaymentDetailsMessage.$Shape|null;
          *   audioStickerPackMessage?: proto.Message.FutureProofMessage.$Shape|null;
          *   upiQrImageMessage?: proto.Message.UpiQrImageMessage.$Shape|null;
+         *   forwardedInteractiveA2UiMessage?: proto.Message.FutureProofMessage.$Shape|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} proto.Message.$Shape
          */
@@ -142394,6 +142439,14 @@ export const proto = $root.proto = (() => {
          */
         Message.prototype.upiQrImageMessage = null;
 
+        /**
+         * Message forwardedInteractiveA2UiMessage.
+         * @member {proto.Message.FutureProofMessage.$Properties|null|undefined} forwardedInteractiveA2UiMessage
+         * @memberof proto.Message
+         * @instance
+         */
+        Message.prototype.forwardedInteractiveA2UiMessage = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -143129,6 +143182,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Message.prototype, "_forwardedInteractiveA2UiMessage", {
+            get: $util.oneOfGetter($oneOfFields = ["forwardedInteractiveA2UiMessage"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new Message instance using the specified properties.
          * @function create
@@ -143405,6 +143464,8 @@ export const proto = $root.proto = (() => {
                 $root.proto.Message.FutureProofMessage.encode(message.audioStickerPackMessage, writer.uint32(/* id 142, wireType 2 =*/1138).fork(), _depth + 1).ldelim();
             if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage"))
                 $root.proto.Message.UpiQrImageMessage.encode(message.upiQrImageMessage, writer.uint32(/* id 143, wireType 2 =*/1146).fork(), _depth + 1).ldelim();
+            if (message.forwardedInteractiveA2UiMessage != null && $Object.hasOwnProperty.call(message, "forwardedInteractiveA2UiMessage"))
+                $root.proto.Message.FutureProofMessage.encode(message.forwardedInteractiveA2UiMessage, writer.uint32(/* id 144, wireType 2 =*/1154).fork(), _depth + 1).ldelim();
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -144314,6 +144375,13 @@ export const proto = $root.proto = (() => {
                             break;
                         message.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.upiQrImageMessage);
                         message._upiQrImageMessage = "upiQrImageMessage";
+                        continue;
+                    }
+                case 144: {
+                        if (wireType !== 2)
+                            break;
+                        message.forwardedInteractiveA2UiMessage = $root.proto.Message.FutureProofMessage.decode(reader, reader.size(), $undefined, _depth + 1, message.forwardedInteractiveA2UiMessage);
+                        message._forwardedInteractiveA2UiMessage = "forwardedInteractiveA2UiMessage";
                         continue;
                     }
                 }
@@ -145338,6 +145406,14 @@ export const proto = $root.proto = (() => {
                         return "upiQrImageMessage." + error;
                 }
             }
+            if (message.forwardedInteractiveA2UiMessage != null && $Object.hasOwnProperty.call(message, "forwardedInteractiveA2UiMessage")) {
+                properties._forwardedInteractiveA2UiMessage = 1;
+                {
+                    let error = $root.proto.Message.FutureProofMessage.verify(message.forwardedInteractiveA2UiMessage, _depth + 1);
+                    if (error)
+                        return "forwardedInteractiveA2UiMessage." + error;
+                }
+            }
             return null;
         };
 
@@ -145966,6 +146042,11 @@ export const proto = $root.proto = (() => {
                     throw $TypeError(".proto.Message.upiQrImageMessage: object expected");
                 message.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.fromObject(object.upiQrImageMessage, _depth + 1);
             }
+            if (object.forwardedInteractiveA2UiMessage != null) {
+                if (!$util.isObject(object.forwardedInteractiveA2UiMessage))
+                    throw $TypeError(".proto.Message.forwardedInteractiveA2UiMessage: object expected");
+                message.forwardedInteractiveA2UiMessage = $root.proto.Message.FutureProofMessage.fromObject(object.forwardedInteractiveA2UiMessage, _depth + 1);
+            }
             return message;
         };
 
@@ -146230,6 +146311,8 @@ export const proto = $root.proto = (() => {
                 object.audioStickerPackMessage = $root.proto.Message.FutureProofMessage.toObject(message.audioStickerPackMessage, options, _depth + 1);
             if (message.upiQrImageMessage != null && $Object.hasOwnProperty.call(message, "upiQrImageMessage"))
                 object.upiQrImageMessage = $root.proto.Message.UpiQrImageMessage.toObject(message.upiQrImageMessage, options, _depth + 1);
+            if (message.forwardedInteractiveA2UiMessage != null && $Object.hasOwnProperty.call(message, "forwardedInteractiveA2UiMessage"))
+                object.forwardedInteractiveA2UiMessage = $root.proto.Message.FutureProofMessage.toObject(message.forwardedInteractiveA2UiMessage, options, _depth + 1);
             return object;
         };
 
@@ -338521,6 +338604,7 @@ export const proto = $root.proto = (() => {
          * @property {Uint8Array|null} [e2EMessage] TEEMessage e2EMessage
          * @property {number|null} [retrievalRank] TEEMessage retrievalRank
          * @property {number|null} [senderDeviceId] TEEMessage senderDeviceId
+         * @property {Uint8Array|null} [senderPrimaryIk] TEEMessage senderPrimaryIk
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -338554,6 +338638,7 @@ export const proto = $root.proto = (() => {
          *   e2EMessage?: Uint8Array|null;
          *   retrievalRank?: number|null;
          *   senderDeviceId?: number|null;
+         *   senderPrimaryIk?: Uint8Array|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} proto.TEEMessage.$Shape
          */
@@ -338731,6 +338816,14 @@ export const proto = $root.proto = (() => {
          */
         TEEMessage.prototype.senderDeviceId = null;
 
+        /**
+         * TEEMessage senderPrimaryIk.
+         * @member {Uint8Array|null|undefined} senderPrimaryIk
+         * @memberof proto.TEEMessage
+         * @instance
+         */
+        TEEMessage.prototype.senderPrimaryIk = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -338812,6 +338905,12 @@ export const proto = $root.proto = (() => {
             set: $util.oneOfSetter($oneOfFields)
         });
 
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEEMessage.prototype, "_senderPrimaryIk", {
+            get: $util.oneOfGetter($oneOfFields = ["senderPrimaryIk"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
         /**
          * Creates a new TEEMessage instance using the specified properties.
          * @function create
@@ -338887,6 +338986,8 @@ export const proto = $root.proto = (() => {
                 writer.uint32(/* id 19, wireType 0 =*/152).int32(message.retrievalRank);
             if (message.senderDeviceId != null && $Object.hasOwnProperty.call(message, "senderDeviceId"))
                 writer.uint32(/* id 22, wireType 0 =*/176).uint32(message.senderDeviceId);
+            if (message.senderPrimaryIk != null && $Object.hasOwnProperty.call(message, "senderPrimaryIk"))
+                writer.uint32(/* id 23, wireType 2 =*/186).bytes(message.senderPrimaryIk);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -339089,6 +339190,13 @@ export const proto = $root.proto = (() => {
                         message._senderDeviceId = "senderDeviceId";
                         continue;
                     }
+                case 23: {
+                        if (wireType !== 2)
+                            break;
+                        message.senderPrimaryIk = reader.bytes();
+                        message._senderPrimaryIk = "senderPrimaryIk";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -339252,6 +339360,11 @@ export const proto = $root.proto = (() => {
                 properties._senderDeviceId = 1;
                 if (!$util.isInteger(message.senderDeviceId))
                     return "senderDeviceId: integer expected";
+            }
+            if (message.senderPrimaryIk != null && $Object.hasOwnProperty.call(message, "senderPrimaryIk")) {
+                properties._senderPrimaryIk = 1;
+                if (!(message.senderPrimaryIk && typeof message.senderPrimaryIk.length === "number" || $util.isString(message.senderPrimaryIk)))
+                    return "senderPrimaryIk: buffer expected";
             }
             return null;
         };
@@ -339458,6 +339571,11 @@ export const proto = $root.proto = (() => {
                 message.retrievalRank = object.retrievalRank | 0;
             if (object.senderDeviceId != null)
                 message.senderDeviceId = object.senderDeviceId >>> 0;
+            if (object.senderPrimaryIk != null)
+                if (typeof object.senderPrimaryIk === "string")
+                    $util.base64.decode(object.senderPrimaryIk, message.senderPrimaryIk = $util.newBuffer($util.base64.length(object.senderPrimaryIk)), 0);
+                else if (object.senderPrimaryIk.length >= 0)
+                    message.senderPrimaryIk = object.senderPrimaryIk;
             return message;
         };
 
@@ -339547,6 +339665,8 @@ export const proto = $root.proto = (() => {
                 object.retrievalRank = message.retrievalRank;
             if (message.senderDeviceId != null && $Object.hasOwnProperty.call(message, "senderDeviceId"))
                 object.senderDeviceId = message.senderDeviceId;
+            if (message.senderPrimaryIk != null && $Object.hasOwnProperty.call(message, "senderPrimaryIk"))
+                object.senderPrimaryIk = options.bytes === $String ? $util.base64.encode(message.senderPrimaryIk, 0, message.senderPrimaryIk.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.senderPrimaryIk) : message.senderPrimaryIk;
             return object;
         };
 
@@ -345449,6 +345569,7 @@ export const proto = $root.proto = (() => {
          * @property {string|null} [threadKey] TEEServerInitiatedSendRequest threadKey
          * @property {number|null} [senderDeviceId] TEEServerInitiatedSendRequest senderDeviceId
          * @property {Array.<proto.TEEResponse.$Properties>|null} [responses] TEEServerInitiatedSendRequest responses
+         * @property {Uint8Array|null} [senderPrimaryIk] TEEServerInitiatedSendRequest senderPrimaryIk
          * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
          */
 
@@ -345468,6 +345589,7 @@ export const proto = $root.proto = (() => {
          *   threadKey?: string|null;
          *   senderDeviceId?: number|null;
          *   responses?: Array.<proto.TEEResponse.$Shape>|null;
+         *   senderPrimaryIk?: Uint8Array|null;
          *   $unknowns?: Array.<Uint8Array>;
          * }} proto.TEEServerInitiatedSendRequest.$Shape
          */
@@ -345528,6 +345650,14 @@ export const proto = $root.proto = (() => {
          */
         TEEServerInitiatedSendRequest.prototype.responses = $util.emptyArray;
 
+        /**
+         * TEEServerInitiatedSendRequest senderPrimaryIk.
+         * @member {Uint8Array|null|undefined} senderPrimaryIk
+         * @memberof proto.TEEServerInitiatedSendRequest
+         * @instance
+         */
+        TEEServerInitiatedSendRequest.prototype.senderPrimaryIk = null;
+
         // OneOf field names bound to virtual getters and setters
         let $oneOfFields;
 
@@ -345552,6 +345682,12 @@ export const proto = $root.proto = (() => {
         // Virtual OneOf for proto3 optional field
         $Object.defineProperty(TEEServerInitiatedSendRequest.prototype, "_senderDeviceId", {
             get: $util.oneOfGetter($oneOfFields = ["senderDeviceId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TEEServerInitiatedSendRequest.prototype, "_senderPrimaryIk", {
+            get: $util.oneOfGetter($oneOfFields = ["senderPrimaryIk"]),
             set: $util.oneOfSetter($oneOfFields)
         });
 
@@ -345598,6 +345734,8 @@ export const proto = $root.proto = (() => {
             if (message.responses != null && message.responses.length)
                 for (let i = 0; i < message.responses.length; ++i)
                     $root.proto.TEEResponse.encode(message.responses[i], writer.uint32(/* id 5, wireType 2 =*/42).fork(), _depth + 1).ldelim();
+            if (message.senderPrimaryIk != null && $Object.hasOwnProperty.call(message, "senderPrimaryIk"))
+                writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.senderPrimaryIk);
             if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                 for (let i = 0; i < message.$unknowns.length; ++i)
                     writer.raw(message.$unknowns[i]);
@@ -345691,6 +345829,13 @@ export const proto = $root.proto = (() => {
                         message.responses.push($root.proto.TEEResponse.decode(reader, reader.size(), $undefined, _depth + 1));
                         continue;
                     }
+                case 6: {
+                        if (wireType !== 2)
+                            break;
+                        message.senderPrimaryIk = reader.bytes();
+                        message._senderPrimaryIk = "senderPrimaryIk";
+                        continue;
+                    }
                 }
                 reader.skipType(wireType, _depth, tag);
                 if (!reader.discardUnknown) {
@@ -345769,6 +345914,11 @@ export const proto = $root.proto = (() => {
                         return "responses." + error;
                 }
             }
+            if (message.senderPrimaryIk != null && $Object.hasOwnProperty.call(message, "senderPrimaryIk")) {
+                properties._senderPrimaryIk = 1;
+                if (!(message.senderPrimaryIk && typeof message.senderPrimaryIk.length === "number" || $util.isString(message.senderPrimaryIk)))
+                    return "senderPrimaryIk: buffer expected";
+            }
             return null;
         };
 
@@ -345808,6 +345958,11 @@ export const proto = $root.proto = (() => {
                     message.responses[i] = $root.proto.TEEResponse.fromObject(object.responses[i], _depth + 1);
                 }
             }
+            if (object.senderPrimaryIk != null)
+                if (typeof object.senderPrimaryIk === "string")
+                    $util.base64.decode(object.senderPrimaryIk, message.senderPrimaryIk = $util.newBuffer($util.base64.length(object.senderPrimaryIk)), 0);
+                else if (object.senderPrimaryIk.length >= 0)
+                    message.senderPrimaryIk = object.senderPrimaryIk;
             return message;
         };
 
@@ -345843,6 +345998,8 @@ export const proto = $root.proto = (() => {
                 for (let j = 0; j < message.responses.length; ++j)
                     object.responses[j] = $root.proto.TEEResponse.toObject(message.responses[j], options, _depth + 1);
             }
+            if (message.senderPrimaryIk != null && $Object.hasOwnProperty.call(message, "senderPrimaryIk"))
+                object.senderPrimaryIk = options.bytes === $String ? $util.base64.encode(message.senderPrimaryIk, 0, message.senderPrimaryIk.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.senderPrimaryIk) : message.senderPrimaryIk;
             return object;
         };
 
