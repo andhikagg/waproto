@@ -7988,6 +7988,410 @@ export namespace proto {
     }
 
     /**
+     * Properties of an AmdSevSnpPolicy.
+     * @deprecated Use proto.AmdSevSnpPolicy.$Properties instead.
+     */
+    interface IAmdSevSnpPolicy extends proto.AmdSevSnpPolicy.$Properties {
+    }
+
+    /** Represents an AmdSevSnpPolicy. */
+    class AmdSevSnpPolicy {
+
+        /**
+         * Constructs a new AmdSevSnpPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AmdSevSnpPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AmdSevSnpPolicy vmpl. */
+        vmpl?: (number|null);
+
+        /** AmdSevSnpPolicy guestPolicy. */
+        guestPolicy?: (proto.GuestPolicy.$Properties|null);
+
+        /** AmdSevSnpPolicy minimumTcbPolicies. */
+        minimumTcbPolicies: { [k: string]: proto.MinimumTcbPolicy.$Properties };
+
+        /** AmdSevSnpPolicy platformPolicy. */
+        platformPolicy?: (proto.PlatformPolicy.$Properties|null);
+
+        /**
+         * Creates a new AmdSevSnpPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AmdSevSnpPolicy instance
+         */
+        static create(properties: proto.AmdSevSnpPolicy.$Shape): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+        static create(properties?: proto.AmdSevSnpPolicy.$Properties): proto.AmdSevSnpPolicy;
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message. Does not implicitly {@link proto.AmdSevSnpPolicy.verify|verify} messages.
+         * @param message AmdSevSnpPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AmdSevSnpPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message, length delimited. Does not implicitly {@link proto.AmdSevSnpPolicy.verify|verify} messages.
+         * @param message AmdSevSnpPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AmdSevSnpPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+
+        /**
+         * Verifies an AmdSevSnpPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AmdSevSnpPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AmdSevSnpPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.AmdSevSnpPolicy;
+
+        /**
+         * Creates a plain object from an AmdSevSnpPolicy message. Also converts values to other types if specified.
+         * @param message AmdSevSnpPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AmdSevSnpPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AmdSevSnpPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AmdSevSnpPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AmdSevSnpPolicy {
+
+        /** Properties of an AmdSevSnpPolicy. */
+        interface $Properties {
+
+            /** AmdSevSnpPolicy vmpl */
+            vmpl?: (number|null);
+
+            /** AmdSevSnpPolicy guestPolicy */
+            guestPolicy?: (proto.GuestPolicy.$Properties|null);
+
+            /** AmdSevSnpPolicy minimumTcbPolicies */
+            minimumTcbPolicies?: ({ [k: string]: proto.MinimumTcbPolicy.$Properties }|null);
+
+            /** AmdSevSnpPolicy platformPolicy */
+            platformPolicy?: (proto.PlatformPolicy.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AmdSevSnpPolicy. */
+        type $Shape = proto.AmdSevSnpPolicy.$Properties;
+    }
+
+    /**
+     * Properties of an AppraisalPolicy.
+     * @deprecated Use proto.AppraisalPolicy.$Properties instead.
+     */
+    interface IAppraisalPolicy extends proto.AppraisalPolicy.$Properties {
+    }
+
+    /** Represents an AppraisalPolicy. */
+    class AppraisalPolicy {
+
+        /**
+         * Constructs a new AppraisalPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.AppraisalPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** AppraisalPolicy tcbs. */
+        tcbs: proto.TeePlatformTcb.$Properties[];
+
+        /** AppraisalPolicy artifactPolicies. */
+        artifactPolicies: { [k: string]: proto.ArtifactPolicy.$Properties };
+
+        /** AppraisalPolicy allowUnknownArtifacts. */
+        allowUnknownArtifacts?: (boolean|null);
+
+        /**
+         * Creates a new AppraisalPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns AppraisalPolicy instance
+         */
+        static create(properties: proto.AppraisalPolicy.$Shape): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+        static create(properties?: proto.AppraisalPolicy.$Properties): proto.AppraisalPolicy;
+
+        /**
+         * Encodes the specified AppraisalPolicy message. Does not implicitly {@link proto.AppraisalPolicy.verify|verify} messages.
+         * @param message AppraisalPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.AppraisalPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified AppraisalPolicy message, length delimited. Does not implicitly {@link proto.AppraisalPolicy.verify|verify} messages.
+         * @param message AppraisalPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.AppraisalPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+
+        /**
+         * Verifies an AppraisalPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an AppraisalPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns AppraisalPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.AppraisalPolicy;
+
+        /**
+         * Creates a plain object from an AppraisalPolicy message. Also converts values to other types if specified.
+         * @param message AppraisalPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.AppraisalPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this AppraisalPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for AppraisalPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace AppraisalPolicy {
+
+        /** Properties of an AppraisalPolicy. */
+        interface $Properties {
+
+            /** AppraisalPolicy tcbs */
+            tcbs?: (proto.TeePlatformTcb.$Properties[]|null);
+
+            /** AppraisalPolicy artifactPolicies */
+            artifactPolicies?: ({ [k: string]: proto.ArtifactPolicy.$Properties }|null);
+
+            /** AppraisalPolicy allowUnknownArtifacts */
+            allowUnknownArtifacts?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an AppraisalPolicy. */
+        type $Shape = {
+          tcbs?: proto.TeePlatformTcb.$Shape[]|null;
+          artifactPolicies?: { [k: string]: proto.ArtifactPolicy.$Shape }|null;
+          allowUnknownArtifacts?: boolean|null;
+          $unknowns?: Uint8Array[];
+        };
+    }
+
+    /**
+     * Properties of an ArtifactPolicy.
+     * @deprecated Use proto.ArtifactPolicy.$Properties instead.
+     */
+    interface IArtifactPolicy extends proto.ArtifactPolicy.$Properties {
+    }
+
+    /** Represents an ArtifactPolicy. */
+    class ArtifactPolicy {
+
+        /**
+         * Constructs a new ArtifactPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.ArtifactPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** ArtifactPolicy namespaces. */
+        namespaces: string[];
+
+        /** ArtifactPolicy validityTimeS. */
+        validityTimeS?: (number|Long|null);
+
+        /** ArtifactPolicy isOptional. */
+        isOptional?: (boolean|null);
+
+        /** ArtifactPolicy validatorCtx. */
+        validatorCtx?: (Uint8Array|null);
+
+        /**
+         * Creates a new ArtifactPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ArtifactPolicy instance
+         */
+        static create(properties: proto.ArtifactPolicy.$Shape): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+        static create(properties?: proto.ArtifactPolicy.$Properties): proto.ArtifactPolicy;
+
+        /**
+         * Encodes the specified ArtifactPolicy message. Does not implicitly {@link proto.ArtifactPolicy.verify|verify} messages.
+         * @param message ArtifactPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.ArtifactPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ArtifactPolicy message, length delimited. Does not implicitly {@link proto.ArtifactPolicy.verify|verify} messages.
+         * @param message ArtifactPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.ArtifactPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+
+        /**
+         * Verifies an ArtifactPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an ArtifactPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ArtifactPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.ArtifactPolicy;
+
+        /**
+         * Creates a plain object from an ArtifactPolicy message. Also converts values to other types if specified.
+         * @param message ArtifactPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.ArtifactPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ArtifactPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for ArtifactPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace ArtifactPolicy {
+
+        /** Properties of an ArtifactPolicy. */
+        interface $Properties {
+
+            /** ArtifactPolicy namespaces */
+            namespaces?: (string[]|null);
+
+            /** ArtifactPolicy validityTimeS */
+            validityTimeS?: (number|Long|null);
+
+            /** ArtifactPolicy isOptional */
+            isOptional?: (boolean|null);
+
+            /** ArtifactPolicy validatorCtx */
+            validatorCtx?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of an ArtifactPolicy. */
+        type $Shape = proto.ArtifactPolicy.$Properties;
+    }
+
+    /**
      * Properties of an AskMetaAIAction.
      * @deprecated Use proto.AskMetaAIAction.$Properties instead.
      */
@@ -42634,6 +43038,141 @@ export namespace proto {
     }
 
     /**
+     * Properties of a GuestPolicy.
+     * @deprecated Use proto.GuestPolicy.$Properties instead.
+     */
+    interface IGuestPolicy extends proto.GuestPolicy.$Properties {
+    }
+
+    /** Represents a GuestPolicy. */
+    class GuestPolicy {
+
+        /**
+         * Constructs a new GuestPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.GuestPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** GuestPolicy debugAllowed. */
+        debugAllowed?: (boolean|null);
+
+        /** GuestPolicy smtAllowed. */
+        smtAllowed?: (boolean|null);
+
+        /** GuestPolicy migrateMaAllowed. */
+        migrateMaAllowed?: (boolean|null);
+
+        /** GuestPolicy pageSwapDisable. */
+        pageSwapDisable?: (boolean|null);
+
+        /**
+         * Creates a new GuestPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GuestPolicy instance
+         */
+        static create(properties: proto.GuestPolicy.$Shape): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+        static create(properties?: proto.GuestPolicy.$Properties): proto.GuestPolicy;
+
+        /**
+         * Encodes the specified GuestPolicy message. Does not implicitly {@link proto.GuestPolicy.verify|verify} messages.
+         * @param message GuestPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.GuestPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GuestPolicy message, length delimited. Does not implicitly {@link proto.GuestPolicy.verify|verify} messages.
+         * @param message GuestPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.GuestPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.GuestPolicy & proto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.GuestPolicy & proto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+
+        /**
+         * Verifies a GuestPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GuestPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GuestPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.GuestPolicy;
+
+        /**
+         * Creates a plain object from a GuestPolicy message. Also converts values to other types if specified.
+         * @param message GuestPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.GuestPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GuestPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for GuestPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace GuestPolicy {
+
+        /** Properties of a GuestPolicy. */
+        interface $Properties {
+
+            /** GuestPolicy debugAllowed */
+            debugAllowed?: (boolean|null);
+
+            /** GuestPolicy smtAllowed */
+            smtAllowed?: (boolean|null);
+
+            /** GuestPolicy migrateMaAllowed */
+            migrateMaAllowed?: (boolean|null);
+
+            /** GuestPolicy pageSwapDisable */
+            pageSwapDisable?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a GuestPolicy. */
+        type $Shape = proto.GuestPolicy.$Properties;
+    }
+
+    /**
      * Properties of a HandshakeMessage.
      * @deprecated Use proto.HandshakeMessage.$Properties instead.
      */
@@ -46866,6 +47405,135 @@ export namespace proto {
             /** UNKNOWN_GROUP value */
             UNKNOWN_GROUP = 3
         }
+    }
+
+    /**
+     * Properties of a LocalServiceStream.
+     * @deprecated Use proto.LocalServiceStream.$Properties instead.
+     */
+    interface ILocalServiceStream extends proto.LocalServiceStream.$Properties {
+    }
+
+    /** Represents a LocalServiceStream. */
+    class LocalServiceStream {
+
+        /**
+         * Constructs a new LocalServiceStream.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.LocalServiceStream.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** LocalServiceStream streamId. */
+        streamId?: (string|null);
+
+        /** LocalServiceStream payloadEgress. */
+        payloadEgress?: (Uint8Array|null);
+
+        /** LocalServiceStream payloadIngress. */
+        payloadIngress?: (Uint8Array|null);
+
+        /**
+         * Creates a new LocalServiceStream instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns LocalServiceStream instance
+         */
+        static create(properties: proto.LocalServiceStream.$Shape): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+        static create(properties?: proto.LocalServiceStream.$Properties): proto.LocalServiceStream;
+
+        /**
+         * Encodes the specified LocalServiceStream message. Does not implicitly {@link proto.LocalServiceStream.verify|verify} messages.
+         * @param message LocalServiceStream message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.LocalServiceStream.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified LocalServiceStream message, length delimited. Does not implicitly {@link proto.LocalServiceStream.verify|verify} messages.
+         * @param message LocalServiceStream message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.LocalServiceStream.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.LocalServiceStream & proto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.LocalServiceStream & proto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+
+        /**
+         * Verifies a LocalServiceStream message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a LocalServiceStream message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns LocalServiceStream
+         */
+        static fromObject(object: { [k: string]: any }): proto.LocalServiceStream;
+
+        /**
+         * Creates a plain object from a LocalServiceStream message. Also converts values to other types if specified.
+         * @param message LocalServiceStream
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.LocalServiceStream, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this LocalServiceStream to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for LocalServiceStream
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace LocalServiceStream {
+
+        /** Properties of a LocalServiceStream. */
+        interface $Properties {
+
+            /** LocalServiceStream streamId */
+            streamId?: (string|null);
+
+            /** LocalServiceStream payloadEgress */
+            payloadEgress?: (Uint8Array|null);
+
+            /** LocalServiceStream payloadIngress */
+            payloadIngress?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a LocalServiceStream. */
+        type $Shape = proto.LocalServiceStream.$Properties;
     }
 
     /**
@@ -79579,6 +80247,147 @@ export namespace proto {
     }
 
     /**
+     * Properties of a MinimumTcbPolicy.
+     * @deprecated Use proto.MinimumTcbPolicy.$Properties instead.
+     */
+    interface IMinimumTcbPolicy extends proto.MinimumTcbPolicy.$Properties {
+    }
+
+    /** Represents a MinimumTcbPolicy. */
+    class MinimumTcbPolicy {
+
+        /**
+         * Constructs a new MinimumTcbPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.MinimumTcbPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** MinimumTcbPolicy minimumBootLoader. */
+        minimumBootLoader?: (number|null);
+
+        /** MinimumTcbPolicy minimumTee. */
+        minimumTee?: (number|null);
+
+        /** MinimumTcbPolicy minimumSnp. */
+        minimumSnp?: (number|null);
+
+        /** MinimumTcbPolicy minimumMicrocode. */
+        minimumMicrocode?: (number|null);
+
+        /** MinimumTcbPolicy minimumFmc. */
+        minimumFmc?: (number|null);
+
+        /**
+         * Creates a new MinimumTcbPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MinimumTcbPolicy instance
+         */
+        static create(properties: proto.MinimumTcbPolicy.$Shape): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+        static create(properties?: proto.MinimumTcbPolicy.$Properties): proto.MinimumTcbPolicy;
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message. Does not implicitly {@link proto.MinimumTcbPolicy.verify|verify} messages.
+         * @param message MinimumTcbPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.MinimumTcbPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message, length delimited. Does not implicitly {@link proto.MinimumTcbPolicy.verify|verify} messages.
+         * @param message MinimumTcbPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.MinimumTcbPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+
+        /**
+         * Verifies a MinimumTcbPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MinimumTcbPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MinimumTcbPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.MinimumTcbPolicy;
+
+        /**
+         * Creates a plain object from a MinimumTcbPolicy message. Also converts values to other types if specified.
+         * @param message MinimumTcbPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.MinimumTcbPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MinimumTcbPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for MinimumTcbPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace MinimumTcbPolicy {
+
+        /** Properties of a MinimumTcbPolicy. */
+        interface $Properties {
+
+            /** MinimumTcbPolicy minimumBootLoader */
+            minimumBootLoader?: (number|null);
+
+            /** MinimumTcbPolicy minimumTee */
+            minimumTee?: (number|null);
+
+            /** MinimumTcbPolicy minimumSnp */
+            minimumSnp?: (number|null);
+
+            /** MinimumTcbPolicy minimumMicrocode */
+            minimumMicrocode?: (number|null);
+
+            /** MinimumTcbPolicy minimumFmc */
+            minimumFmc?: (number|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a MinimumTcbPolicy. */
+        type $Shape = proto.MinimumTcbPolicy.$Properties;
+    }
+
+    /**
      * Properties of a Money.
      * @deprecated Use proto.Money.$Properties instead.
      */
@@ -81839,6 +82648,259 @@ export namespace proto {
 
         /** AI_THREAD_DELETE_ACTION value */
         AI_THREAD_DELETE_ACTION = 10003
+    }
+
+    /**
+     * Properties of a NodeIdentity.
+     * @deprecated Use proto.NodeIdentity.$Properties instead.
+     */
+    interface INodeIdentity extends proto.NodeIdentity.$Properties {
+    }
+
+    /** Represents a NodeIdentity. */
+    class NodeIdentity {
+
+        /**
+         * Constructs a new NodeIdentity.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.NodeIdentity.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** NodeIdentity nodeIdentityType. */
+        nodeIdentityType?: (proto.NodeIdentityType|null);
+
+        /** NodeIdentity nodeIdentity. */
+        nodeIdentity?: (Uint8Array|null);
+
+        /**
+         * Creates a new NodeIdentity instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns NodeIdentity instance
+         */
+        static create(properties: proto.NodeIdentity.$Shape): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+        static create(properties?: proto.NodeIdentity.$Properties): proto.NodeIdentity;
+
+        /**
+         * Encodes the specified NodeIdentity message. Does not implicitly {@link proto.NodeIdentity.verify|verify} messages.
+         * @param message NodeIdentity message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.NodeIdentity.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified NodeIdentity message, length delimited. Does not implicitly {@link proto.NodeIdentity.verify|verify} messages.
+         * @param message NodeIdentity message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.NodeIdentity.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.NodeIdentity & proto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.NodeIdentity & proto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+
+        /**
+         * Verifies a NodeIdentity message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a NodeIdentity message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns NodeIdentity
+         */
+        static fromObject(object: { [k: string]: any }): proto.NodeIdentity;
+
+        /**
+         * Creates a plain object from a NodeIdentity message. Also converts values to other types if specified.
+         * @param message NodeIdentity
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.NodeIdentity, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this NodeIdentity to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for NodeIdentity
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeIdentity {
+
+        /** Properties of a NodeIdentity. */
+        interface $Properties {
+
+            /** NodeIdentity nodeIdentityType */
+            nodeIdentityType?: (proto.NodeIdentityType|null);
+
+            /** NodeIdentity nodeIdentity */
+            nodeIdentity?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a NodeIdentity. */
+        type $Shape = proto.NodeIdentity.$Properties;
+    }
+
+    /** NodeIdentityType enum. */
+    enum NodeIdentityType {
+
+        /** NODE_IDENTITY_TYPE_UNKNOWN value */
+        NODE_IDENTITY_TYPE_UNKNOWN = 0,
+
+        /** NODE_IDENTITY_TYPE_VCEK_HASH value */
+        NODE_IDENTITY_TYPE_VCEK_HASH = 1,
+
+        /** NODE_IDENTITY_TYPE_CHIP_ID value */
+        NODE_IDENTITY_TYPE_CHIP_ID = 2
+    }
+
+    /**
+     * Properties of a NodeToken.
+     * @deprecated Use proto.NodeToken.$Properties instead.
+     */
+    interface INodeToken extends proto.NodeToken.$Properties {
+    }
+
+    /** Represents a NodeToken. */
+    class NodeToken {
+
+        /**
+         * Constructs a new NodeToken.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.NodeToken.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** NodeToken nodeToken. */
+        nodeToken?: (Uint8Array|null);
+
+        /**
+         * Creates a new NodeToken instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns NodeToken instance
+         */
+        static create(properties: proto.NodeToken.$Shape): proto.NodeToken & proto.NodeToken.$Shape;
+        static create(properties?: proto.NodeToken.$Properties): proto.NodeToken;
+
+        /**
+         * Encodes the specified NodeToken message. Does not implicitly {@link proto.NodeToken.verify|verify} messages.
+         * @param message NodeToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.NodeToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified NodeToken message, length delimited. Does not implicitly {@link proto.NodeToken.verify|verify} messages.
+         * @param message NodeToken message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.NodeToken.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.NodeToken & proto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.NodeToken & proto.NodeToken.$Shape;
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.NodeToken & proto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.NodeToken & proto.NodeToken.$Shape;
+
+        /**
+         * Verifies a NodeToken message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a NodeToken message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns NodeToken
+         */
+        static fromObject(object: { [k: string]: any }): proto.NodeToken;
+
+        /**
+         * Creates a plain object from a NodeToken message. Also converts values to other types if specified.
+         * @param message NodeToken
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.NodeToken, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this NodeToken to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for NodeToken
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace NodeToken {
+
+        /** Properties of a NodeToken. */
+        interface $Properties {
+
+            /** NodeToken nodeToken */
+            nodeToken?: (Uint8Array|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a NodeToken. */
+        type $Shape = proto.NodeToken.$Properties;
     }
 
     /**
@@ -86665,6 +87727,123 @@ export namespace proto {
     }
 
     /**
+     * Properties of a PlatformPolicy.
+     * @deprecated Use proto.PlatformPolicy.$Properties instead.
+     */
+    interface IPlatformPolicy extends proto.PlatformPolicy.$Properties {
+    }
+
+    /** Represents a PlatformPolicy. */
+    class PlatformPolicy {
+
+        /**
+         * Constructs a new PlatformPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.PlatformPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** PlatformPolicy aliasCheckComplete. */
+        aliasCheckComplete?: (boolean|null);
+
+        /**
+         * Creates a new PlatformPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns PlatformPolicy instance
+         */
+        static create(properties: proto.PlatformPolicy.$Shape): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+        static create(properties?: proto.PlatformPolicy.$Properties): proto.PlatformPolicy;
+
+        /**
+         * Encodes the specified PlatformPolicy message. Does not implicitly {@link proto.PlatformPolicy.verify|verify} messages.
+         * @param message PlatformPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.PlatformPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified PlatformPolicy message, length delimited. Does not implicitly {@link proto.PlatformPolicy.verify|verify} messages.
+         * @param message PlatformPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.PlatformPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.PlatformPolicy & proto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.PlatformPolicy & proto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+
+        /**
+         * Verifies a PlatformPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a PlatformPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns PlatformPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.PlatformPolicy;
+
+        /**
+         * Creates a plain object from a PlatformPolicy message. Also converts values to other types if specified.
+         * @param message PlatformPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.PlatformPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this PlatformPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for PlatformPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace PlatformPolicy {
+
+        /** Properties of a PlatformPolicy. */
+        interface $Properties {
+
+            /** PlatformPolicy aliasCheckComplete */
+            aliasCheckComplete?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a PlatformPolicy. */
+        type $Shape = proto.PlatformPolicy.$Properties;
+    }
+
+    /**
      * Properties of a Point.
      * @deprecated Use proto.Point.$Properties instead.
      */
@@ -86797,6 +87976,153 @@ export namespace proto {
 
         /** Shape of a Point. */
         type $Shape = proto.Point.$Properties;
+    }
+
+    /**
+     * Properties of a Policy.
+     * @deprecated Use proto.Policy.$Properties instead.
+     */
+    interface IPolicy extends proto.Policy.$Properties {
+    }
+
+    /** Represents a Policy. */
+    class Policy {
+
+        /**
+         * Constructs a new Policy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.Policy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** Policy sevSnpPolicy. */
+        sevSnpPolicy?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+        /** Policy transparencyPolicy. */
+        transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+        /** Policy currentTime. */
+        currentTime?: (number|Long|null);
+
+        /** Policy trustedNodePolicy. */
+        trustedNodePolicy?: (proto.TrustedNodePolicy.$Properties|null);
+
+        /** Policy requestTransparencyReport. */
+        requestTransparencyReport?: (boolean|null);
+
+        /** Policy requestTransparencyReportLocalServices. */
+        requestTransparencyReportLocalServices?: (boolean|null);
+
+        /**
+         * Creates a new Policy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns Policy instance
+         */
+        static create(properties: proto.Policy.$Shape): proto.Policy & proto.Policy.$Shape;
+        static create(properties?: proto.Policy.$Properties): proto.Policy;
+
+        /**
+         * Encodes the specified Policy message. Does not implicitly {@link proto.Policy.verify|verify} messages.
+         * @param message Policy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.Policy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified Policy message, length delimited. Does not implicitly {@link proto.Policy.verify|verify} messages.
+         * @param message Policy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.Policy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.Policy & proto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Policy & proto.Policy.$Shape;
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.Policy & proto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Policy & proto.Policy.$Shape;
+
+        /**
+         * Verifies a Policy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a Policy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns Policy
+         */
+        static fromObject(object: { [k: string]: any }): proto.Policy;
+
+        /**
+         * Creates a plain object from a Policy message. Also converts values to other types if specified.
+         * @param message Policy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.Policy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this Policy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for Policy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace Policy {
+
+        /** Properties of a Policy. */
+        interface $Properties {
+
+            /** Policy sevSnpPolicy */
+            sevSnpPolicy?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+            /** Policy transparencyPolicy */
+            transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+            /** Policy currentTime */
+            currentTime?: (number|Long|null);
+
+            /** Policy trustedNodePolicy */
+            trustedNodePolicy?: (proto.TrustedNodePolicy.$Properties|null);
+
+            /** Policy requestTransparencyReport */
+            requestTransparencyReport?: (boolean|null);
+
+            /** Policy requestTransparencyReportLocalServices */
+            requestTransparencyReportLocalServices?: (boolean|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a Policy. */
+        type $Shape = proto.Policy.$Properties;
     }
 
     /**
@@ -90898,6 +92224,123 @@ export namespace proto {
 
         /** Shape of a ReportingTokenInfo. */
         type $Shape = proto.ReportingTokenInfo.$Properties;
+    }
+
+    /**
+     * Properties of a RevocationPolicy.
+     * @deprecated Use proto.RevocationPolicy.$Properties instead.
+     */
+    interface IRevocationPolicy extends proto.RevocationPolicy.$Properties {
+    }
+
+    /** Represents a RevocationPolicy. */
+    class RevocationPolicy {
+
+        /**
+         * Constructs a new RevocationPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.RevocationPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** RevocationPolicy transparencyPolicy. */
+        transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+        /**
+         * Creates a new RevocationPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns RevocationPolicy instance
+         */
+        static create(properties: proto.RevocationPolicy.$Shape): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+        static create(properties?: proto.RevocationPolicy.$Properties): proto.RevocationPolicy;
+
+        /**
+         * Encodes the specified RevocationPolicy message. Does not implicitly {@link proto.RevocationPolicy.verify|verify} messages.
+         * @param message RevocationPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.RevocationPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified RevocationPolicy message, length delimited. Does not implicitly {@link proto.RevocationPolicy.verify|verify} messages.
+         * @param message RevocationPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.RevocationPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.RevocationPolicy & proto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.RevocationPolicy & proto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+
+        /**
+         * Verifies a RevocationPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a RevocationPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns RevocationPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.RevocationPolicy;
+
+        /**
+         * Creates a plain object from a RevocationPolicy message. Also converts values to other types if specified.
+         * @param message RevocationPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.RevocationPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this RevocationPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for RevocationPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace RevocationPolicy {
+
+        /** Properties of a RevocationPolicy. */
+        interface $Properties {
+
+            /** RevocationPolicy transparencyPolicy */
+            transparencyPolicy?: (proto.TransparencyPolicy.$Properties|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a RevocationPolicy. */
+        type $Shape = proto.RevocationPolicy.$Properties;
     }
 
     /**
@@ -118558,6 +120001,134 @@ export namespace proto {
     }
 
     /**
+     * Properties of a TeePlatformTcb.
+     * @deprecated Use proto.TeePlatformTcb.$Properties instead.
+     */
+    interface ITeePlatformTcb extends proto.TeePlatformTcb.$Properties {
+    }
+
+    /** Represents a TeePlatformTcb. */
+    class TeePlatformTcb {
+
+        /**
+         * Constructs a new TeePlatformTcb.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TeePlatformTcb.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TeePlatformTcb amdSevSnp. */
+        amdSevSnp?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+        /** TeePlatformTcb tcb. */
+        tcb?: "amdSevSnp";
+
+        /**
+         * Creates a new TeePlatformTcb instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TeePlatformTcb instance
+         */
+        static create(properties: proto.TeePlatformTcb.$Shape): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+        static create(properties?: proto.TeePlatformTcb.$Properties): proto.TeePlatformTcb;
+
+        /**
+         * Encodes the specified TeePlatformTcb message. Does not implicitly {@link proto.TeePlatformTcb.verify|verify} messages.
+         * @param message TeePlatformTcb message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TeePlatformTcb.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TeePlatformTcb message, length delimited. Does not implicitly {@link proto.TeePlatformTcb.verify|verify} messages.
+         * @param message TeePlatformTcb message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TeePlatformTcb.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+
+        /**
+         * Verifies a TeePlatformTcb message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TeePlatformTcb message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TeePlatformTcb
+         */
+        static fromObject(object: { [k: string]: any }): proto.TeePlatformTcb;
+
+        /**
+         * Creates a plain object from a TeePlatformTcb message. Also converts values to other types if specified.
+         * @param message TeePlatformTcb
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TeePlatformTcb, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TeePlatformTcb to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TeePlatformTcb
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TeePlatformTcb {
+
+        /** Properties of a TeePlatformTcb. */
+        interface $Properties {
+
+            /** TeePlatformTcb amdSevSnp */
+            amdSevSnp?: (proto.AmdSevSnpPolicy.$Properties|null);
+
+            /** TeePlatformTcb tcb */
+            tcb?: "amdSevSnp";
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Narrowed shape of a TeePlatformTcb. */
+        type $Shape = {
+          amdSevSnp?: proto.AmdSevSnpPolicy.$Shape|null;
+          $unknowns?: Uint8Array[];
+        } & (
+          ({ tcb?: undefined; amdSevSnp?: null }|{ tcb?: "amdSevSnp"; amdSevSnp: proto.AmdSevSnpPolicy.$Shape })
+        );
+    }
+
+    /**
      * Properties of a TemplateButton.
      * @deprecated Use proto.TemplateButton.$Properties instead.
      */
@@ -119478,6 +121049,504 @@ export namespace proto {
             /** AI_THREAD value */
             AI_THREAD = 2
         }
+    }
+
+    /**
+     * Properties of a TransparencyPolicy.
+     * @deprecated Use proto.TransparencyPolicy.$Properties instead.
+     */
+    interface ITransparencyPolicy extends proto.TransparencyPolicy.$Properties {
+    }
+
+    /** Represents a TransparencyPolicy. */
+    class TransparencyPolicy {
+
+        /**
+         * Constructs a new TransparencyPolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TransparencyPolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TransparencyPolicy trustedKeys. */
+        trustedKeys: Uint8Array[];
+
+        /**
+         * Creates a new TransparencyPolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TransparencyPolicy instance
+         */
+        static create(properties: proto.TransparencyPolicy.$Shape): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+        static create(properties?: proto.TransparencyPolicy.$Properties): proto.TransparencyPolicy;
+
+        /**
+         * Encodes the specified TransparencyPolicy message. Does not implicitly {@link proto.TransparencyPolicy.verify|verify} messages.
+         * @param message TransparencyPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TransparencyPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TransparencyPolicy message, length delimited. Does not implicitly {@link proto.TransparencyPolicy.verify|verify} messages.
+         * @param message TransparencyPolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TransparencyPolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+
+        /**
+         * Verifies a TransparencyPolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TransparencyPolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TransparencyPolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.TransparencyPolicy;
+
+        /**
+         * Creates a plain object from a TransparencyPolicy message. Also converts values to other types if specified.
+         * @param message TransparencyPolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TransparencyPolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TransparencyPolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TransparencyPolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyPolicy {
+
+        /** Properties of a TransparencyPolicy. */
+        interface $Properties {
+
+            /** TransparencyPolicy trustedKeys */
+            trustedKeys?: (Uint8Array[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TransparencyPolicy. */
+        type $Shape = proto.TransparencyPolicy.$Properties;
+    }
+
+    /**
+     * Properties of a TransparencyReport.
+     * @deprecated Use proto.TransparencyReport.$Properties instead.
+     */
+    interface ITransparencyReport extends proto.TransparencyReport.$Properties {
+    }
+
+    /** Represents a TransparencyReport. */
+    class TransparencyReport {
+
+        /**
+         * Constructs a new TransparencyReport.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TransparencyReport.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TransparencyReport attestationBundles. */
+        attestationBundles: Uint8Array[];
+
+        /** TransparencyReport localServiceStreams. */
+        localServiceStreams: proto.LocalServiceStream.$Properties[];
+
+        /**
+         * Creates a new TransparencyReport instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TransparencyReport instance
+         */
+        static create(properties: proto.TransparencyReport.$Shape): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+        static create(properties?: proto.TransparencyReport.$Properties): proto.TransparencyReport;
+
+        /**
+         * Encodes the specified TransparencyReport message. Does not implicitly {@link proto.TransparencyReport.verify|verify} messages.
+         * @param message TransparencyReport message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TransparencyReport.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TransparencyReport message, length delimited. Does not implicitly {@link proto.TransparencyReport.verify|verify} messages.
+         * @param message TransparencyReport message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TransparencyReport.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TransparencyReport & proto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TransparencyReport & proto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+
+        /**
+         * Verifies a TransparencyReport message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TransparencyReport message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TransparencyReport
+         */
+        static fromObject(object: { [k: string]: any }): proto.TransparencyReport;
+
+        /**
+         * Creates a plain object from a TransparencyReport message. Also converts values to other types if specified.
+         * @param message TransparencyReport
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TransparencyReport, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TransparencyReport to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TransparencyReport
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TransparencyReport {
+
+        /** Properties of a TransparencyReport. */
+        interface $Properties {
+
+            /** TransparencyReport attestationBundles */
+            attestationBundles?: (Uint8Array[]|null);
+
+            /** TransparencyReport localServiceStreams */
+            localServiceStreams?: (proto.LocalServiceStream.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TransparencyReport. */
+        type $Shape = proto.TransparencyReport.$Properties;
+    }
+
+    /**
+     * Properties of a TrustedNode.
+     * @deprecated Use proto.TrustedNode.$Properties instead.
+     */
+    interface ITrustedNode extends proto.TrustedNode.$Properties {
+    }
+
+    /** Represents a TrustedNode. */
+    class TrustedNode {
+
+        /**
+         * Constructs a new TrustedNode.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TrustedNode.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TrustedNode nodeServiceName. */
+        nodeServiceName?: (string|null);
+
+        /** TrustedNode nodeIdentity. */
+        nodeIdentity?: (proto.NodeIdentity.$Properties|null);
+
+        /** TrustedNode nodeToken. */
+        nodeToken?: (proto.NodeToken.$Properties|null);
+
+        /** TrustedNode trustedNodes. */
+        trustedNodes: proto.TrustedNode.$Properties[];
+
+        /**
+         * Creates a new TrustedNode instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TrustedNode instance
+         */
+        static create(properties: proto.TrustedNode.$Shape): proto.TrustedNode & proto.TrustedNode.$Shape;
+        static create(properties?: proto.TrustedNode.$Properties): proto.TrustedNode;
+
+        /**
+         * Encodes the specified TrustedNode message. Does not implicitly {@link proto.TrustedNode.verify|verify} messages.
+         * @param message TrustedNode message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TrustedNode.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TrustedNode message, length delimited. Does not implicitly {@link proto.TrustedNode.verify|verify} messages.
+         * @param message TrustedNode message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TrustedNode.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TrustedNode & proto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TrustedNode & proto.TrustedNode.$Shape;
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TrustedNode & proto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TrustedNode & proto.TrustedNode.$Shape;
+
+        /**
+         * Verifies a TrustedNode message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TrustedNode message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TrustedNode
+         */
+        static fromObject(object: { [k: string]: any }): proto.TrustedNode;
+
+        /**
+         * Creates a plain object from a TrustedNode message. Also converts values to other types if specified.
+         * @param message TrustedNode
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TrustedNode, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TrustedNode to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TrustedNode
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNode {
+
+        /** Properties of a TrustedNode. */
+        interface $Properties {
+
+            /** TrustedNode nodeServiceName */
+            nodeServiceName?: (string|null);
+
+            /** TrustedNode nodeIdentity */
+            nodeIdentity?: (proto.NodeIdentity.$Properties|null);
+
+            /** TrustedNode nodeToken */
+            nodeToken?: (proto.NodeToken.$Properties|null);
+
+            /** TrustedNode trustedNodes */
+            trustedNodes?: (proto.TrustedNode.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TrustedNode. */
+        type $Shape = proto.TrustedNode.$Properties;
+    }
+
+    /**
+     * Properties of a TrustedNodePolicy.
+     * @deprecated Use proto.TrustedNodePolicy.$Properties instead.
+     */
+    interface ITrustedNodePolicy extends proto.TrustedNodePolicy.$Properties {
+    }
+
+    /** Represents a TrustedNodePolicy. */
+    class TrustedNodePolicy {
+
+        /**
+         * Constructs a new TrustedNodePolicy.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.TrustedNodePolicy.$Properties);
+
+        /** Unknown fields preserved while decoding when enabled */
+        $unknowns?: Uint8Array[];
+
+        /** TrustedNodePolicy requestName. */
+        requestName?: (string|null);
+
+        /** TrustedNodePolicy trustedNodes. */
+        trustedNodes: proto.TrustedNode.$Properties[];
+
+        /**
+         * Creates a new TrustedNodePolicy instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns TrustedNodePolicy instance
+         */
+        static create(properties: proto.TrustedNodePolicy.$Shape): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+        static create(properties?: proto.TrustedNodePolicy.$Properties): proto.TrustedNodePolicy;
+
+        /**
+         * Encodes the specified TrustedNodePolicy message. Does not implicitly {@link proto.TrustedNodePolicy.verify|verify} messages.
+         * @param message TrustedNodePolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encode(message: proto.TrustedNodePolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified TrustedNodePolicy message, length delimited. Does not implicitly {@link proto.TrustedNodePolicy.verify|verify} messages.
+         * @param message TrustedNodePolicy message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        static encodeDelimited(message: proto.TrustedNodePolicy.$Properties, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns {proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns {proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+
+        /**
+         * Verifies a TrustedNodePolicy message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a TrustedNodePolicy message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns TrustedNodePolicy
+         */
+        static fromObject(object: { [k: string]: any }): proto.TrustedNodePolicy;
+
+        /**
+         * Creates a plain object from a TrustedNodePolicy message. Also converts values to other types if specified.
+         * @param message TrustedNodePolicy
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        static toObject(message: proto.TrustedNodePolicy, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this TrustedNodePolicy to JSON.
+         * @returns JSON object
+         */
+        toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the type url for TrustedNodePolicy
+         * @param [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns The type url
+         */
+        static getTypeUrl(prefix?: string): string;
+    }
+
+    namespace TrustedNodePolicy {
+
+        /** Properties of a TrustedNodePolicy. */
+        interface $Properties {
+
+            /** TrustedNodePolicy requestName */
+            requestName?: (string|null);
+
+            /** TrustedNodePolicy trustedNodes */
+            trustedNodes?: (proto.TrustedNode.$Properties[]|null);
+
+            /** Unknown fields preserved while decoding when enabled */
+            $unknowns?: Uint8Array[];
+        }
+
+        /** Shape of a TrustedNodePolicy. */
+        type $Shape = proto.TrustedNodePolicy.$Properties;
     }
 
     /**

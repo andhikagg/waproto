@@ -22641,6 +22641,1273 @@ export const proto = $root.proto = (() => {
         return AletheiaUserRequest;
     })();
 
+    proto.AmdSevSnpPolicy = (function() {
+
+        /**
+         * Properties of an AmdSevSnpPolicy.
+         * @typedef {Object} proto.AmdSevSnpPolicy.$Properties
+         * @property {number|null} [vmpl] AmdSevSnpPolicy vmpl
+         * @property {proto.GuestPolicy.$Properties|null} [guestPolicy] AmdSevSnpPolicy guestPolicy
+         * @property {Object.<string,proto.MinimumTcbPolicy.$Properties>|null} [minimumTcbPolicies] AmdSevSnpPolicy minimumTcbPolicies
+         * @property {proto.PlatformPolicy.$Properties|null} [platformPolicy] AmdSevSnpPolicy platformPolicy
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an AmdSevSnpPolicy.
+         * @memberof proto
+         * @interface IAmdSevSnpPolicy
+         * @augments proto.AmdSevSnpPolicy.$Properties
+         * @deprecated Use proto.AmdSevSnpPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of an AmdSevSnpPolicy.
+         * @typedef {proto.AmdSevSnpPolicy.$Properties} proto.AmdSevSnpPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new AmdSevSnpPolicy.
+         * @memberof proto
+         * @classdesc Represents an AmdSevSnpPolicy.
+         * @constructor
+         * @param {proto.AmdSevSnpPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const AmdSevSnpPolicy = function (properties) {
+            this.minimumTcbPolicies = {};
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * AmdSevSnpPolicy vmpl.
+         * @member {number|null|undefined} vmpl
+         * @memberof proto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.vmpl = null;
+
+        /**
+         * AmdSevSnpPolicy guestPolicy.
+         * @member {proto.GuestPolicy.$Properties|null|undefined} guestPolicy
+         * @memberof proto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.guestPolicy = null;
+
+        /**
+         * AmdSevSnpPolicy minimumTcbPolicies.
+         * @member {Object.<string,proto.MinimumTcbPolicy.$Properties>} minimumTcbPolicies
+         * @memberof proto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.minimumTcbPolicies = $util.emptyObject;
+
+        /**
+         * AmdSevSnpPolicy platformPolicy.
+         * @member {proto.PlatformPolicy.$Properties|null|undefined} platformPolicy
+         * @memberof proto.AmdSevSnpPolicy
+         * @instance
+         */
+        AmdSevSnpPolicy.prototype.platformPolicy = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AmdSevSnpPolicy.prototype, "_vmpl", {
+            get: $util.oneOfGetter($oneOfFields = ["vmpl"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AmdSevSnpPolicy.prototype, "_guestPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["guestPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AmdSevSnpPolicy.prototype, "_platformPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["platformPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new AmdSevSnpPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {proto.AmdSevSnpPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.AmdSevSnpPolicy} AmdSevSnpPolicy instance
+         * @type {{
+         *   (properties: proto.AmdSevSnpPolicy.$Shape): proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape;
+         *   (properties?: proto.AmdSevSnpPolicy.$Properties): proto.AmdSevSnpPolicy;
+         * }}
+         */
+        AmdSevSnpPolicy.create = function(properties) {
+            return new AmdSevSnpPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message. Does not implicitly {@link proto.AmdSevSnpPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {proto.AmdSevSnpPolicy.$Properties} message AmdSevSnpPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AmdSevSnpPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.vmpl != null && $Object.hasOwnProperty.call(message, "vmpl"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.vmpl);
+            if (message.guestPolicy != null && $Object.hasOwnProperty.call(message, "guestPolicy"))
+                $root.proto.GuestPolicy.encode(message.guestPolicy, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.minimumTcbPolicies != null && $Object.hasOwnProperty.call(message, "minimumTcbPolicies"))
+                for (let keys = $Object.keys(message.minimumTcbPolicies), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 3, wireType 2 =*/26).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                    $root.proto.MinimumTcbPolicy.encode(message.minimumTcbPolicies[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim().ldelim();
+                }
+            if (message.platformPolicy != null && $Object.hasOwnProperty.call(message, "platformPolicy"))
+                $root.proto.PlatformPolicy.encode(message.platformPolicy, writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AmdSevSnpPolicy message, length delimited. Does not implicitly {@link proto.AmdSevSnpPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {proto.AmdSevSnpPolicy.$Properties} message AmdSevSnpPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AmdSevSnpPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AmdSevSnpPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message, key, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.AmdSevSnpPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.vmpl = reader.uint32();
+                        message._vmpl = "vmpl";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.guestPolicy = $root.proto.GuestPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.guestPolicy);
+                        message._guestPolicy = "guestPolicy";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        if (message.minimumTcbPolicies === $util.emptyObject)
+                            message.minimumTcbPolicies = {};
+                        let end2 = reader.size() + reader.pos;
+                        if (end2 > reader.len)
+                            throw $RangeError("index out of range");
+                        reader.len = end2;
+                        key = "";
+                        value = null;
+                        while (reader.pos < end2) {
+                            let tag2 = reader.tag();
+                            wireType = tag2 & 7;
+                            switch (tag2 >>>= 3) {
+                            case 1:
+                                if (wireType !== 2)
+                                    break;
+                                key = reader.stringVerify();
+                                continue;
+                            case 2:
+                                if (wireType !== 2)
+                                    break;
+                                value = $root.proto.MinimumTcbPolicy.decode(reader, reader.size(), $undefined, _depth + 1, value);
+                                continue;
+                            }
+                            reader.skipType(wireType, _depth, tag2);
+                        }
+                        if (reader.pos !== end2)
+                            throw $RangeError("index out of range");
+                        reader.len = end;
+                        if (key === "__proto__")
+                            $util.makeProp(message.minimumTcbPolicies, key);
+                        message.minimumTcbPolicies[key] = value || new $root.proto.MinimumTcbPolicy();
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.platformPolicy = $root.proto.PlatformPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.platformPolicy);
+                        message._platformPolicy = "platformPolicy";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an AmdSevSnpPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.AmdSevSnpPolicy & proto.AmdSevSnpPolicy.$Shape} AmdSevSnpPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AmdSevSnpPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an AmdSevSnpPolicy message.
+         * @function verify
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AmdSevSnpPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.vmpl != null && $Object.hasOwnProperty.call(message, "vmpl")) {
+                properties._vmpl = 1;
+                if (!$util.isInteger(message.vmpl))
+                    return "vmpl: integer expected";
+            }
+            if (message.guestPolicy != null && $Object.hasOwnProperty.call(message, "guestPolicy")) {
+                properties._guestPolicy = 1;
+                {
+                    let error = $root.proto.GuestPolicy.verify(message.guestPolicy, _depth + 1);
+                    if (error)
+                        return "guestPolicy." + error;
+                }
+            }
+            if (message.minimumTcbPolicies != null && $Object.hasOwnProperty.call(message, "minimumTcbPolicies")) {
+                if (!$util.isObject(message.minimumTcbPolicies))
+                    return "minimumTcbPolicies: object expected";
+                let key = $Object.keys(message.minimumTcbPolicies);
+                for (let i = 0; i < key.length; ++i) {
+                    let error = $root.proto.MinimumTcbPolicy.verify(message.minimumTcbPolicies[key[i]], _depth + 1);
+                    if (error)
+                        return "minimumTcbPolicies." + error;
+                }
+            }
+            if (message.platformPolicy != null && $Object.hasOwnProperty.call(message, "platformPolicy")) {
+                properties._platformPolicy = 1;
+                {
+                    let error = $root.proto.PlatformPolicy.verify(message.platformPolicy, _depth + 1);
+                    if (error)
+                        return "platformPolicy." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates an AmdSevSnpPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.AmdSevSnpPolicy} AmdSevSnpPolicy
+         */
+        AmdSevSnpPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.AmdSevSnpPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.AmdSevSnpPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.AmdSevSnpPolicy();
+            if (object.vmpl != null)
+                message.vmpl = object.vmpl >>> 0;
+            if (object.guestPolicy != null) {
+                if (!$util.isObject(object.guestPolicy))
+                    throw $TypeError(".proto.AmdSevSnpPolicy.guestPolicy: object expected");
+                message.guestPolicy = $root.proto.GuestPolicy.fromObject(object.guestPolicy, _depth + 1);
+            }
+            if (object.minimumTcbPolicies) {
+                if (!$util.isObject(object.minimumTcbPolicies))
+                    throw $TypeError(".proto.AmdSevSnpPolicy.minimumTcbPolicies: object expected");
+                message.minimumTcbPolicies = {};
+                for (let keys = $Object.keys(object.minimumTcbPolicies), i = 0; i < keys.length; ++i) {
+                    if (keys[i] === "__proto__")
+                        $util.makeProp(message.minimumTcbPolicies, keys[i]);
+                    if (!$util.isObject(object.minimumTcbPolicies[keys[i]]))
+                        throw $TypeError(".proto.AmdSevSnpPolicy.minimumTcbPolicies: object expected");
+                    message.minimumTcbPolicies[keys[i]] = $root.proto.MinimumTcbPolicy.fromObject(object.minimumTcbPolicies[keys[i]], _depth + 1);
+                }
+            }
+            if (object.platformPolicy != null) {
+                if (!$util.isObject(object.platformPolicy))
+                    throw $TypeError(".proto.AmdSevSnpPolicy.platformPolicy: object expected");
+                message.platformPolicy = $root.proto.PlatformPolicy.fromObject(object.platformPolicy, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AmdSevSnpPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {proto.AmdSevSnpPolicy} message AmdSevSnpPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AmdSevSnpPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.objects || options.defaults)
+                object.minimumTcbPolicies = {};
+            if (message.vmpl != null && $Object.hasOwnProperty.call(message, "vmpl"))
+                object.vmpl = message.vmpl;
+            if (message.guestPolicy != null && $Object.hasOwnProperty.call(message, "guestPolicy"))
+                object.guestPolicy = $root.proto.GuestPolicy.toObject(message.guestPolicy, options, _depth + 1);
+            let keys2;
+            if (message.minimumTcbPolicies && (keys2 = $Object.keys(message.minimumTcbPolicies)).length) {
+                object.minimumTcbPolicies = {};
+                for (let j = 0; j < keys2.length; ++j) {
+                    if (keys2[j] === "__proto__")
+                        $util.makeProp(object.minimumTcbPolicies, keys2[j]);
+                    object.minimumTcbPolicies[keys2[j]] = $root.proto.MinimumTcbPolicy.toObject(message.minimumTcbPolicies[keys2[j]], options, _depth + 1);
+                }
+            }
+            if (message.platformPolicy != null && $Object.hasOwnProperty.call(message, "platformPolicy"))
+                object.platformPolicy = $root.proto.PlatformPolicy.toObject(message.platformPolicy, options, _depth + 1);
+            return object;
+        };
+
+        /**
+         * Converts this AmdSevSnpPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.AmdSevSnpPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AmdSevSnpPolicy.prototype.toJSON = function() {
+            return AmdSevSnpPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for AmdSevSnpPolicy
+         * @function getTypeUrl
+         * @memberof proto.AmdSevSnpPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        AmdSevSnpPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.AmdSevSnpPolicy";
+        };
+
+        return AmdSevSnpPolicy;
+    })();
+
+    proto.AppraisalPolicy = (function() {
+
+        /**
+         * Properties of an AppraisalPolicy.
+         * @typedef {Object} proto.AppraisalPolicy.$Properties
+         * @property {Array.<proto.TeePlatformTcb.$Properties>|null} [tcbs] AppraisalPolicy tcbs
+         * @property {Object.<string,proto.ArtifactPolicy.$Properties>|null} [artifactPolicies] AppraisalPolicy artifactPolicies
+         * @property {boolean|null} [allowUnknownArtifacts] AppraisalPolicy allowUnknownArtifacts
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an AppraisalPolicy.
+         * @memberof proto
+         * @interface IAppraisalPolicy
+         * @augments proto.AppraisalPolicy.$Properties
+         * @deprecated Use proto.AppraisalPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of an AppraisalPolicy.
+         * @typedef {{
+         *   tcbs?: Array.<proto.TeePlatformTcb.$Shape>|null;
+         *   artifactPolicies?: Object.<string,proto.ArtifactPolicy.$Shape>|null;
+         *   allowUnknownArtifacts?: boolean|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * }} proto.AppraisalPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new AppraisalPolicy.
+         * @memberof proto
+         * @classdesc Represents an AppraisalPolicy.
+         * @constructor
+         * @param {proto.AppraisalPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const AppraisalPolicy = function (properties) {
+            this.tcbs = [];
+            this.artifactPolicies = {};
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * AppraisalPolicy tcbs.
+         * @member {Array.<proto.TeePlatformTcb.$Properties>} tcbs
+         * @memberof proto.AppraisalPolicy
+         * @instance
+         */
+        AppraisalPolicy.prototype.tcbs = $util.emptyArray;
+
+        /**
+         * AppraisalPolicy artifactPolicies.
+         * @member {Object.<string,proto.ArtifactPolicy.$Properties>} artifactPolicies
+         * @memberof proto.AppraisalPolicy
+         * @instance
+         */
+        AppraisalPolicy.prototype.artifactPolicies = $util.emptyObject;
+
+        /**
+         * AppraisalPolicy allowUnknownArtifacts.
+         * @member {boolean|null|undefined} allowUnknownArtifacts
+         * @memberof proto.AppraisalPolicy
+         * @instance
+         */
+        AppraisalPolicy.prototype.allowUnknownArtifacts = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(AppraisalPolicy.prototype, "_allowUnknownArtifacts", {
+            get: $util.oneOfGetter($oneOfFields = ["allowUnknownArtifacts"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new AppraisalPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {proto.AppraisalPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.AppraisalPolicy} AppraisalPolicy instance
+         * @type {{
+         *   (properties: proto.AppraisalPolicy.$Shape): proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape;
+         *   (properties?: proto.AppraisalPolicy.$Properties): proto.AppraisalPolicy;
+         * }}
+         */
+        AppraisalPolicy.create = function(properties) {
+            return new AppraisalPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified AppraisalPolicy message. Does not implicitly {@link proto.AppraisalPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {proto.AppraisalPolicy.$Properties} message AppraisalPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AppraisalPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.tcbs != null && message.tcbs.length)
+                for (let i = 0; i < message.tcbs.length; ++i)
+                    $root.proto.TeePlatformTcb.encode(message.tcbs[i], writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.artifactPolicies != null && $Object.hasOwnProperty.call(message, "artifactPolicies"))
+                for (let keys = $Object.keys(message.artifactPolicies), i = 0; i < keys.length; ++i) {
+                    writer.uint32(/* id 2, wireType 2 =*/18).fork().uint32(/* id 1, wireType 2 =*/10).string(keys[i]);
+                    $root.proto.ArtifactPolicy.encode(message.artifactPolicies[keys[i]], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim().ldelim();
+                }
+            if (message.allowUnknownArtifacts != null && $Object.hasOwnProperty.call(message, "allowUnknownArtifacts"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.allowUnknownArtifacts);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified AppraisalPolicy message, length delimited. Does not implicitly {@link proto.AppraisalPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {proto.AppraisalPolicy.$Properties} message AppraisalPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        AppraisalPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AppraisalPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message, key, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.AppraisalPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.tcbs && message.tcbs.length))
+                            message.tcbs = [];
+                        message.tcbs.push($root.proto.TeePlatformTcb.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (message.artifactPolicies === $util.emptyObject)
+                            message.artifactPolicies = {};
+                        let end2 = reader.size() + reader.pos;
+                        if (end2 > reader.len)
+                            throw $RangeError("index out of range");
+                        reader.len = end2;
+                        key = "";
+                        value = null;
+                        while (reader.pos < end2) {
+                            let tag2 = reader.tag();
+                            wireType = tag2 & 7;
+                            switch (tag2 >>>= 3) {
+                            case 1:
+                                if (wireType !== 2)
+                                    break;
+                                key = reader.stringVerify();
+                                continue;
+                            case 2:
+                                if (wireType !== 2)
+                                    break;
+                                value = $root.proto.ArtifactPolicy.decode(reader, reader.size(), $undefined, _depth + 1, value);
+                                continue;
+                            }
+                            reader.skipType(wireType, _depth, tag2);
+                        }
+                        if (reader.pos !== end2)
+                            throw $RangeError("index out of range");
+                        reader.len = end;
+                        if (key === "__proto__")
+                            $util.makeProp(message.artifactPolicies, key);
+                        message.artifactPolicies[key] = value || new $root.proto.ArtifactPolicy();
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.allowUnknownArtifacts = reader.bool();
+                        message._allowUnknownArtifacts = "allowUnknownArtifacts";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an AppraisalPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.AppraisalPolicy & proto.AppraisalPolicy.$Shape} AppraisalPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        AppraisalPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an AppraisalPolicy message.
+         * @function verify
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        AppraisalPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.tcbs != null && $Object.hasOwnProperty.call(message, "tcbs")) {
+                if (!$Array.isArray(message.tcbs))
+                    return "tcbs: array expected";
+                for (let i = 0; i < message.tcbs.length; ++i) {
+                    let error = $root.proto.TeePlatformTcb.verify(message.tcbs[i], _depth + 1);
+                    if (error)
+                        return "tcbs." + error;
+                }
+            }
+            if (message.artifactPolicies != null && $Object.hasOwnProperty.call(message, "artifactPolicies")) {
+                if (!$util.isObject(message.artifactPolicies))
+                    return "artifactPolicies: object expected";
+                let key = $Object.keys(message.artifactPolicies);
+                for (let i = 0; i < key.length; ++i) {
+                    let error = $root.proto.ArtifactPolicy.verify(message.artifactPolicies[key[i]], _depth + 1);
+                    if (error)
+                        return "artifactPolicies." + error;
+                }
+            }
+            if (message.allowUnknownArtifacts != null && $Object.hasOwnProperty.call(message, "allowUnknownArtifacts")) {
+                properties._allowUnknownArtifacts = 1;
+                if (typeof message.allowUnknownArtifacts !== "boolean")
+                    return "allowUnknownArtifacts: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates an AppraisalPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.AppraisalPolicy} AppraisalPolicy
+         */
+        AppraisalPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.AppraisalPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.AppraisalPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.AppraisalPolicy();
+            if (object.tcbs) {
+                if (!$Array.isArray(object.tcbs))
+                    throw $TypeError(".proto.AppraisalPolicy.tcbs: array expected");
+                message.tcbs = $Array(object.tcbs.length);
+                for (let i = 0; i < object.tcbs.length; ++i) {
+                    if (!$util.isObject(object.tcbs[i]))
+                        throw $TypeError(".proto.AppraisalPolicy.tcbs: object expected");
+                    message.tcbs[i] = $root.proto.TeePlatformTcb.fromObject(object.tcbs[i], _depth + 1);
+                }
+            }
+            if (object.artifactPolicies) {
+                if (!$util.isObject(object.artifactPolicies))
+                    throw $TypeError(".proto.AppraisalPolicy.artifactPolicies: object expected");
+                message.artifactPolicies = {};
+                for (let keys = $Object.keys(object.artifactPolicies), i = 0; i < keys.length; ++i) {
+                    if (keys[i] === "__proto__")
+                        $util.makeProp(message.artifactPolicies, keys[i]);
+                    if (!$util.isObject(object.artifactPolicies[keys[i]]))
+                        throw $TypeError(".proto.AppraisalPolicy.artifactPolicies: object expected");
+                    message.artifactPolicies[keys[i]] = $root.proto.ArtifactPolicy.fromObject(object.artifactPolicies[keys[i]], _depth + 1);
+                }
+            }
+            if (object.allowUnknownArtifacts != null)
+                message.allowUnknownArtifacts = $Boolean(object.allowUnknownArtifacts);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an AppraisalPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {proto.AppraisalPolicy} message AppraisalPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        AppraisalPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.tcbs = [];
+            if (options.objects || options.defaults)
+                object.artifactPolicies = {};
+            if (message.tcbs && message.tcbs.length) {
+                object.tcbs = $Array(message.tcbs.length);
+                for (let j = 0; j < message.tcbs.length; ++j)
+                    object.tcbs[j] = $root.proto.TeePlatformTcb.toObject(message.tcbs[j], options, _depth + 1);
+            }
+            let keys2;
+            if (message.artifactPolicies && (keys2 = $Object.keys(message.artifactPolicies)).length) {
+                object.artifactPolicies = {};
+                for (let j = 0; j < keys2.length; ++j) {
+                    if (keys2[j] === "__proto__")
+                        $util.makeProp(object.artifactPolicies, keys2[j]);
+                    object.artifactPolicies[keys2[j]] = $root.proto.ArtifactPolicy.toObject(message.artifactPolicies[keys2[j]], options, _depth + 1);
+                }
+            }
+            if (message.allowUnknownArtifacts != null && $Object.hasOwnProperty.call(message, "allowUnknownArtifacts"))
+                object.allowUnknownArtifacts = message.allowUnknownArtifacts;
+            return object;
+        };
+
+        /**
+         * Converts this AppraisalPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.AppraisalPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        AppraisalPolicy.prototype.toJSON = function() {
+            return AppraisalPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for AppraisalPolicy
+         * @function getTypeUrl
+         * @memberof proto.AppraisalPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        AppraisalPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.AppraisalPolicy";
+        };
+
+        return AppraisalPolicy;
+    })();
+
+    proto.ArtifactPolicy = (function() {
+
+        /**
+         * Properties of an ArtifactPolicy.
+         * @typedef {Object} proto.ArtifactPolicy.$Properties
+         * @property {Array.<string>|null} [namespaces] ArtifactPolicy namespaces
+         * @property {number|Long|null} [validityTimeS] ArtifactPolicy validityTimeS
+         * @property {boolean|null} [isOptional] ArtifactPolicy isOptional
+         * @property {Uint8Array|null} [validatorCtx] ArtifactPolicy validatorCtx
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of an ArtifactPolicy.
+         * @memberof proto
+         * @interface IArtifactPolicy
+         * @augments proto.ArtifactPolicy.$Properties
+         * @deprecated Use proto.ArtifactPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of an ArtifactPolicy.
+         * @typedef {proto.ArtifactPolicy.$Properties} proto.ArtifactPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new ArtifactPolicy.
+         * @memberof proto
+         * @classdesc Represents an ArtifactPolicy.
+         * @constructor
+         * @param {proto.ArtifactPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const ArtifactPolicy = function (properties) {
+            this.namespaces = [];
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * ArtifactPolicy namespaces.
+         * @member {Array.<string>} namespaces
+         * @memberof proto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.namespaces = $util.emptyArray;
+
+        /**
+         * ArtifactPolicy validityTimeS.
+         * @member {number|Long|null|undefined} validityTimeS
+         * @memberof proto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.validityTimeS = null;
+
+        /**
+         * ArtifactPolicy isOptional.
+         * @member {boolean|null|undefined} isOptional
+         * @memberof proto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.isOptional = null;
+
+        /**
+         * ArtifactPolicy validatorCtx.
+         * @member {Uint8Array|null|undefined} validatorCtx
+         * @memberof proto.ArtifactPolicy
+         * @instance
+         */
+        ArtifactPolicy.prototype.validatorCtx = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ArtifactPolicy.prototype, "_validityTimeS", {
+            get: $util.oneOfGetter($oneOfFields = ["validityTimeS"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ArtifactPolicy.prototype, "_isOptional", {
+            get: $util.oneOfGetter($oneOfFields = ["isOptional"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(ArtifactPolicy.prototype, "_validatorCtx", {
+            get: $util.oneOfGetter($oneOfFields = ["validatorCtx"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new ArtifactPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {proto.ArtifactPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.ArtifactPolicy} ArtifactPolicy instance
+         * @type {{
+         *   (properties: proto.ArtifactPolicy.$Shape): proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape;
+         *   (properties?: proto.ArtifactPolicy.$Properties): proto.ArtifactPolicy;
+         * }}
+         */
+        ArtifactPolicy.create = function(properties) {
+            return new ArtifactPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified ArtifactPolicy message. Does not implicitly {@link proto.ArtifactPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {proto.ArtifactPolicy.$Properties} message ArtifactPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ArtifactPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.namespaces != null && message.namespaces.length)
+                for (let i = 0; i < message.namespaces.length; ++i)
+                    writer.uint32(/* id 1, wireType 2 =*/10).string(message.namespaces[i]);
+            if (message.validityTimeS != null && $Object.hasOwnProperty.call(message, "validityTimeS"))
+                writer.uint32(/* id 2, wireType 0 =*/16).uint64(message.validityTimeS);
+            if (message.isOptional != null && $Object.hasOwnProperty.call(message, "isOptional"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.isOptional);
+            if (message.validatorCtx != null && $Object.hasOwnProperty.call(message, "validatorCtx"))
+                writer.uint32(/* id 4, wireType 2 =*/34).bytes(message.validatorCtx);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified ArtifactPolicy message, length delimited. Does not implicitly {@link proto.ArtifactPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {proto.ArtifactPolicy.$Properties} message ArtifactPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        ArtifactPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ArtifactPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.ArtifactPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.namespaces && message.namespaces.length))
+                            message.namespaces = [];
+                        message.namespaces.push(reader.stringVerify());
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.validityTimeS = reader.uint64();
+                        message._validityTimeS = "validityTimeS";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.isOptional = reader.bool();
+                        message._isOptional = "isOptional";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        message.validatorCtx = reader.bytes();
+                        message._validatorCtx = "validatorCtx";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes an ArtifactPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.ArtifactPolicy & proto.ArtifactPolicy.$Shape} ArtifactPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        ArtifactPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies an ArtifactPolicy message.
+         * @function verify
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        ArtifactPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.namespaces != null && $Object.hasOwnProperty.call(message, "namespaces")) {
+                if (!$Array.isArray(message.namespaces))
+                    return "namespaces: array expected";
+                for (let i = 0; i < message.namespaces.length; ++i)
+                    if (!$util.isString(message.namespaces[i]))
+                        return "namespaces: string[] expected";
+            }
+            if (message.validityTimeS != null && $Object.hasOwnProperty.call(message, "validityTimeS")) {
+                properties._validityTimeS = 1;
+                if (!$util.isInteger(message.validityTimeS) && !(message.validityTimeS && $util.isInteger(message.validityTimeS.low) && $util.isInteger(message.validityTimeS.high)))
+                    return "validityTimeS: integer|Long expected";
+            }
+            if (message.isOptional != null && $Object.hasOwnProperty.call(message, "isOptional")) {
+                properties._isOptional = 1;
+                if (typeof message.isOptional !== "boolean")
+                    return "isOptional: boolean expected";
+            }
+            if (message.validatorCtx != null && $Object.hasOwnProperty.call(message, "validatorCtx")) {
+                properties._validatorCtx = 1;
+                if (!(message.validatorCtx && typeof message.validatorCtx.length === "number" || $util.isString(message.validatorCtx)))
+                    return "validatorCtx: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates an ArtifactPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.ArtifactPolicy} ArtifactPolicy
+         */
+        ArtifactPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.ArtifactPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.ArtifactPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.ArtifactPolicy();
+            if (object.namespaces) {
+                if (!$Array.isArray(object.namespaces))
+                    throw $TypeError(".proto.ArtifactPolicy.namespaces: array expected");
+                message.namespaces = $Array(object.namespaces.length);
+                for (let i = 0; i < object.namespaces.length; ++i)
+                    message.namespaces[i] = $String(object.namespaces[i]);
+            }
+            if (object.validityTimeS != null)
+                if ($util.Long)
+                    message.validityTimeS = $util.Long.fromValue(object.validityTimeS, true);
+                else if (typeof object.validityTimeS === "string")
+                    message.validityTimeS = $parseInt(object.validityTimeS, 10);
+                else if (typeof object.validityTimeS === "number")
+                    message.validityTimeS = object.validityTimeS;
+                else if (typeof object.validityTimeS === "object")
+                    message.validityTimeS = new $util.LongBits(object.validityTimeS.low >>> 0, object.validityTimeS.high >>> 0).toNumber(true);
+            if (object.isOptional != null)
+                message.isOptional = $Boolean(object.isOptional);
+            if (object.validatorCtx != null)
+                if (typeof object.validatorCtx === "string")
+                    $util.base64.decode(object.validatorCtx, message.validatorCtx = $util.newBuffer($util.base64.length(object.validatorCtx)), 0);
+                else if (object.validatorCtx.length >= 0)
+                    message.validatorCtx = object.validatorCtx;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from an ArtifactPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {proto.ArtifactPolicy} message ArtifactPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        ArtifactPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.namespaces = [];
+            if (message.namespaces && message.namespaces.length) {
+                object.namespaces = $Array(message.namespaces.length);
+                for (let j = 0; j < message.namespaces.length; ++j)
+                    object.namespaces[j] = message.namespaces[j];
+            }
+            if (message.validityTimeS != null && $Object.hasOwnProperty.call(message, "validityTimeS"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.validityTimeS = typeof message.validityTimeS === "number" ? $BigInt(message.validityTimeS) : $util.Long.fromBits(message.validityTimeS.low >>> 0, message.validityTimeS.high >>> 0, true).toBigInt();
+                else if (typeof message.validityTimeS === "number")
+                    object.validityTimeS = options.longs === $String ? $String(message.validityTimeS) : message.validityTimeS;
+                else
+                    object.validityTimeS = options.longs === $String ? $util.Long.prototype.toString.call(message.validityTimeS) : options.longs === $Number ? new $util.LongBits(message.validityTimeS.low >>> 0, message.validityTimeS.high >>> 0).toNumber(true) : message.validityTimeS;
+            if (message.isOptional != null && $Object.hasOwnProperty.call(message, "isOptional"))
+                object.isOptional = message.isOptional;
+            if (message.validatorCtx != null && $Object.hasOwnProperty.call(message, "validatorCtx"))
+                object.validatorCtx = options.bytes === $String ? $util.base64.encode(message.validatorCtx, 0, message.validatorCtx.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.validatorCtx) : message.validatorCtx;
+            return object;
+        };
+
+        /**
+         * Converts this ArtifactPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.ArtifactPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        ArtifactPolicy.prototype.toJSON = function() {
+            return ArtifactPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for ArtifactPolicy
+         * @function getTypeUrl
+         * @memberof proto.ArtifactPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        ArtifactPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.ArtifactPolicy";
+        };
+
+        return ArtifactPolicy;
+    })();
+
     proto.AskMetaAIAction = (function() {
 
         /**
@@ -124818,6 +126085,387 @@ export const proto = $root.proto = (() => {
         return GroupRootKeyShareEntry;
     })();
 
+    proto.GuestPolicy = (function() {
+
+        /**
+         * Properties of a GuestPolicy.
+         * @typedef {Object} proto.GuestPolicy.$Properties
+         * @property {boolean|null} [debugAllowed] GuestPolicy debugAllowed
+         * @property {boolean|null} [smtAllowed] GuestPolicy smtAllowed
+         * @property {boolean|null} [migrateMaAllowed] GuestPolicy migrateMaAllowed
+         * @property {boolean|null} [pageSwapDisable] GuestPolicy pageSwapDisable
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a GuestPolicy.
+         * @memberof proto
+         * @interface IGuestPolicy
+         * @augments proto.GuestPolicy.$Properties
+         * @deprecated Use proto.GuestPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a GuestPolicy.
+         * @typedef {proto.GuestPolicy.$Properties} proto.GuestPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new GuestPolicy.
+         * @memberof proto
+         * @classdesc Represents a GuestPolicy.
+         * @constructor
+         * @param {proto.GuestPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const GuestPolicy = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * GuestPolicy debugAllowed.
+         * @member {boolean|null|undefined} debugAllowed
+         * @memberof proto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.debugAllowed = null;
+
+        /**
+         * GuestPolicy smtAllowed.
+         * @member {boolean|null|undefined} smtAllowed
+         * @memberof proto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.smtAllowed = null;
+
+        /**
+         * GuestPolicy migrateMaAllowed.
+         * @member {boolean|null|undefined} migrateMaAllowed
+         * @memberof proto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.migrateMaAllowed = null;
+
+        /**
+         * GuestPolicy pageSwapDisable.
+         * @member {boolean|null|undefined} pageSwapDisable
+         * @memberof proto.GuestPolicy
+         * @instance
+         */
+        GuestPolicy.prototype.pageSwapDisable = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_debugAllowed", {
+            get: $util.oneOfGetter($oneOfFields = ["debugAllowed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_smtAllowed", {
+            get: $util.oneOfGetter($oneOfFields = ["smtAllowed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_migrateMaAllowed", {
+            get: $util.oneOfGetter($oneOfFields = ["migrateMaAllowed"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(GuestPolicy.prototype, "_pageSwapDisable", {
+            get: $util.oneOfGetter($oneOfFields = ["pageSwapDisable"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new GuestPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {proto.GuestPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.GuestPolicy} GuestPolicy instance
+         * @type {{
+         *   (properties: proto.GuestPolicy.$Shape): proto.GuestPolicy & proto.GuestPolicy.$Shape;
+         *   (properties?: proto.GuestPolicy.$Properties): proto.GuestPolicy;
+         * }}
+         */
+        GuestPolicy.create = function(properties) {
+            return new GuestPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified GuestPolicy message. Does not implicitly {@link proto.GuestPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {proto.GuestPolicy.$Properties} message GuestPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GuestPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.debugAllowed != null && $Object.hasOwnProperty.call(message, "debugAllowed"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.debugAllowed);
+            if (message.smtAllowed != null && $Object.hasOwnProperty.call(message, "smtAllowed"))
+                writer.uint32(/* id 2, wireType 0 =*/16).bool(message.smtAllowed);
+            if (message.migrateMaAllowed != null && $Object.hasOwnProperty.call(message, "migrateMaAllowed"))
+                writer.uint32(/* id 3, wireType 0 =*/24).bool(message.migrateMaAllowed);
+            if (message.pageSwapDisable != null && $Object.hasOwnProperty.call(message, "pageSwapDisable"))
+                writer.uint32(/* id 4, wireType 0 =*/32).bool(message.pageSwapDisable);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified GuestPolicy message, length delimited. Does not implicitly {@link proto.GuestPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {proto.GuestPolicy.$Properties} message GuestPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        GuestPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.GuestPolicy & proto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GuestPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.GuestPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.debugAllowed = reader.bool();
+                        message._debugAllowed = "debugAllowed";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.smtAllowed = reader.bool();
+                        message._smtAllowed = "smtAllowed";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.migrateMaAllowed = reader.bool();
+                        message._migrateMaAllowed = "migrateMaAllowed";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.pageSwapDisable = reader.bool();
+                        message._pageSwapDisable = "pageSwapDisable";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a GuestPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.GuestPolicy & proto.GuestPolicy.$Shape} GuestPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        GuestPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a GuestPolicy message.
+         * @function verify
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        GuestPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.debugAllowed != null && $Object.hasOwnProperty.call(message, "debugAllowed")) {
+                properties._debugAllowed = 1;
+                if (typeof message.debugAllowed !== "boolean")
+                    return "debugAllowed: boolean expected";
+            }
+            if (message.smtAllowed != null && $Object.hasOwnProperty.call(message, "smtAllowed")) {
+                properties._smtAllowed = 1;
+                if (typeof message.smtAllowed !== "boolean")
+                    return "smtAllowed: boolean expected";
+            }
+            if (message.migrateMaAllowed != null && $Object.hasOwnProperty.call(message, "migrateMaAllowed")) {
+                properties._migrateMaAllowed = 1;
+                if (typeof message.migrateMaAllowed !== "boolean")
+                    return "migrateMaAllowed: boolean expected";
+            }
+            if (message.pageSwapDisable != null && $Object.hasOwnProperty.call(message, "pageSwapDisable")) {
+                properties._pageSwapDisable = 1;
+                if (typeof message.pageSwapDisable !== "boolean")
+                    return "pageSwapDisable: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a GuestPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.GuestPolicy} GuestPolicy
+         */
+        GuestPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.GuestPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.GuestPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.GuestPolicy();
+            if (object.debugAllowed != null)
+                message.debugAllowed = $Boolean(object.debugAllowed);
+            if (object.smtAllowed != null)
+                message.smtAllowed = $Boolean(object.smtAllowed);
+            if (object.migrateMaAllowed != null)
+                message.migrateMaAllowed = $Boolean(object.migrateMaAllowed);
+            if (object.pageSwapDisable != null)
+                message.pageSwapDisable = $Boolean(object.pageSwapDisable);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a GuestPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {proto.GuestPolicy} message GuestPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        GuestPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.debugAllowed != null && $Object.hasOwnProperty.call(message, "debugAllowed"))
+                object.debugAllowed = message.debugAllowed;
+            if (message.smtAllowed != null && $Object.hasOwnProperty.call(message, "smtAllowed"))
+                object.smtAllowed = message.smtAllowed;
+            if (message.migrateMaAllowed != null && $Object.hasOwnProperty.call(message, "migrateMaAllowed"))
+                object.migrateMaAllowed = message.migrateMaAllowed;
+            if (message.pageSwapDisable != null && $Object.hasOwnProperty.call(message, "pageSwapDisable"))
+                object.pageSwapDisable = message.pageSwapDisable;
+            return object;
+        };
+
+        /**
+         * Converts this GuestPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.GuestPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        GuestPolicy.prototype.toJSON = function() {
+            return GuestPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for GuestPolicy
+         * @function getTypeUrl
+         * @memberof proto.GuestPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        GuestPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.GuestPolicy";
+        };
+
+        return GuestPolicy;
+    })();
+
     proto.HandshakeMessage = (function() {
 
         /**
@@ -137723,6 +139371,360 @@ export const proto = $root.proto = (() => {
         })();
 
         return LimitSharing;
+    })();
+
+    proto.LocalServiceStream = (function() {
+
+        /**
+         * Properties of a LocalServiceStream.
+         * @typedef {Object} proto.LocalServiceStream.$Properties
+         * @property {string|null} [streamId] LocalServiceStream streamId
+         * @property {Uint8Array|null} [payloadEgress] LocalServiceStream payloadEgress
+         * @property {Uint8Array|null} [payloadIngress] LocalServiceStream payloadIngress
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a LocalServiceStream.
+         * @memberof proto
+         * @interface ILocalServiceStream
+         * @augments proto.LocalServiceStream.$Properties
+         * @deprecated Use proto.LocalServiceStream.$Properties instead.
+         */
+
+        /**
+         * Shape of a LocalServiceStream.
+         * @typedef {proto.LocalServiceStream.$Properties} proto.LocalServiceStream.$Shape
+         */
+
+        /**
+         * Constructs a new LocalServiceStream.
+         * @memberof proto
+         * @classdesc Represents a LocalServiceStream.
+         * @constructor
+         * @param {proto.LocalServiceStream.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const LocalServiceStream = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * LocalServiceStream streamId.
+         * @member {string|null|undefined} streamId
+         * @memberof proto.LocalServiceStream
+         * @instance
+         */
+        LocalServiceStream.prototype.streamId = null;
+
+        /**
+         * LocalServiceStream payloadEgress.
+         * @member {Uint8Array|null|undefined} payloadEgress
+         * @memberof proto.LocalServiceStream
+         * @instance
+         */
+        LocalServiceStream.prototype.payloadEgress = null;
+
+        /**
+         * LocalServiceStream payloadIngress.
+         * @member {Uint8Array|null|undefined} payloadIngress
+         * @memberof proto.LocalServiceStream
+         * @instance
+         */
+        LocalServiceStream.prototype.payloadIngress = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(LocalServiceStream.prototype, "_streamId", {
+            get: $util.oneOfGetter($oneOfFields = ["streamId"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(LocalServiceStream.prototype, "_payloadEgress", {
+            get: $util.oneOfGetter($oneOfFields = ["payloadEgress"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(LocalServiceStream.prototype, "_payloadIngress", {
+            get: $util.oneOfGetter($oneOfFields = ["payloadIngress"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new LocalServiceStream instance using the specified properties.
+         * @function create
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {proto.LocalServiceStream.$Properties=} [properties] Properties to set
+         * @returns {proto.LocalServiceStream} LocalServiceStream instance
+         * @type {{
+         *   (properties: proto.LocalServiceStream.$Shape): proto.LocalServiceStream & proto.LocalServiceStream.$Shape;
+         *   (properties?: proto.LocalServiceStream.$Properties): proto.LocalServiceStream;
+         * }}
+         */
+        LocalServiceStream.create = function(properties) {
+            return new LocalServiceStream(properties);
+        };
+
+        /**
+         * Encodes the specified LocalServiceStream message. Does not implicitly {@link proto.LocalServiceStream.verify|verify} messages.
+         * @function encode
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {proto.LocalServiceStream.$Properties} message LocalServiceStream message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        LocalServiceStream.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.streamId != null && $Object.hasOwnProperty.call(message, "streamId"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.streamId);
+            if (message.payloadEgress != null && $Object.hasOwnProperty.call(message, "payloadEgress"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.payloadEgress);
+            if (message.payloadIngress != null && $Object.hasOwnProperty.call(message, "payloadIngress"))
+                writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.payloadIngress);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified LocalServiceStream message, length delimited. Does not implicitly {@link proto.LocalServiceStream.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {proto.LocalServiceStream.$Properties} message LocalServiceStream message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        LocalServiceStream.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.LocalServiceStream & proto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        LocalServiceStream.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.LocalServiceStream();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.streamId = reader.stringVerify();
+                        message._streamId = "streamId";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.payloadEgress = reader.bytes();
+                        message._payloadEgress = "payloadEgress";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.payloadIngress = reader.bytes();
+                        message._payloadIngress = "payloadIngress";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a LocalServiceStream message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.LocalServiceStream & proto.LocalServiceStream.$Shape} LocalServiceStream
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        LocalServiceStream.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a LocalServiceStream message.
+         * @function verify
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        LocalServiceStream.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.streamId != null && $Object.hasOwnProperty.call(message, "streamId")) {
+                properties._streamId = 1;
+                if (!$util.isString(message.streamId))
+                    return "streamId: string expected";
+            }
+            if (message.payloadEgress != null && $Object.hasOwnProperty.call(message, "payloadEgress")) {
+                properties._payloadEgress = 1;
+                if (!(message.payloadEgress && typeof message.payloadEgress.length === "number" || $util.isString(message.payloadEgress)))
+                    return "payloadEgress: buffer expected";
+            }
+            if (message.payloadIngress != null && $Object.hasOwnProperty.call(message, "payloadIngress")) {
+                properties._payloadIngress = 1;
+                if (!(message.payloadIngress && typeof message.payloadIngress.length === "number" || $util.isString(message.payloadIngress)))
+                    return "payloadIngress: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a LocalServiceStream message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.LocalServiceStream} LocalServiceStream
+         */
+        LocalServiceStream.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.LocalServiceStream)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.LocalServiceStream: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.LocalServiceStream();
+            if (object.streamId != null)
+                message.streamId = $String(object.streamId);
+            if (object.payloadEgress != null)
+                if (typeof object.payloadEgress === "string")
+                    $util.base64.decode(object.payloadEgress, message.payloadEgress = $util.newBuffer($util.base64.length(object.payloadEgress)), 0);
+                else if (object.payloadEgress.length >= 0)
+                    message.payloadEgress = object.payloadEgress;
+            if (object.payloadIngress != null)
+                if (typeof object.payloadIngress === "string")
+                    $util.base64.decode(object.payloadIngress, message.payloadIngress = $util.newBuffer($util.base64.length(object.payloadIngress)), 0);
+                else if (object.payloadIngress.length >= 0)
+                    message.payloadIngress = object.payloadIngress;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a LocalServiceStream message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {proto.LocalServiceStream} message LocalServiceStream
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        LocalServiceStream.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.streamId != null && $Object.hasOwnProperty.call(message, "streamId"))
+                object.streamId = message.streamId;
+            if (message.payloadEgress != null && $Object.hasOwnProperty.call(message, "payloadEgress"))
+                object.payloadEgress = options.bytes === $String ? $util.base64.encode(message.payloadEgress, 0, message.payloadEgress.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.payloadEgress) : message.payloadEgress;
+            if (message.payloadIngress != null && $Object.hasOwnProperty.call(message, "payloadIngress"))
+                object.payloadIngress = options.bytes === $String ? $util.base64.encode(message.payloadIngress, 0, message.payloadIngress.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.payloadIngress) : message.payloadIngress;
+            return object;
+        };
+
+        /**
+         * Converts this LocalServiceStream to JSON.
+         * @function toJSON
+         * @memberof proto.LocalServiceStream
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        LocalServiceStream.prototype.toJSON = function() {
+            return LocalServiceStream.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for LocalServiceStream
+         * @function getTypeUrl
+         * @memberof proto.LocalServiceStream
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        LocalServiceStream.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.LocalServiceStream";
+        };
+
+        return LocalServiceStream;
     })();
 
     proto.LocalizedName = (function() {
@@ -236979,6 +238981,420 @@ export const proto = $root.proto = (() => {
         return MetadataSnapshotResponse;
     })();
 
+    proto.MinimumTcbPolicy = (function() {
+
+        /**
+         * Properties of a MinimumTcbPolicy.
+         * @typedef {Object} proto.MinimumTcbPolicy.$Properties
+         * @property {number|null} [minimumBootLoader] MinimumTcbPolicy minimumBootLoader
+         * @property {number|null} [minimumTee] MinimumTcbPolicy minimumTee
+         * @property {number|null} [minimumSnp] MinimumTcbPolicy minimumSnp
+         * @property {number|null} [minimumMicrocode] MinimumTcbPolicy minimumMicrocode
+         * @property {number|null} [minimumFmc] MinimumTcbPolicy minimumFmc
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a MinimumTcbPolicy.
+         * @memberof proto
+         * @interface IMinimumTcbPolicy
+         * @augments proto.MinimumTcbPolicy.$Properties
+         * @deprecated Use proto.MinimumTcbPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a MinimumTcbPolicy.
+         * @typedef {proto.MinimumTcbPolicy.$Properties} proto.MinimumTcbPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new MinimumTcbPolicy.
+         * @memberof proto
+         * @classdesc Represents a MinimumTcbPolicy.
+         * @constructor
+         * @param {proto.MinimumTcbPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const MinimumTcbPolicy = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * MinimumTcbPolicy minimumBootLoader.
+         * @member {number|null|undefined} minimumBootLoader
+         * @memberof proto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumBootLoader = null;
+
+        /**
+         * MinimumTcbPolicy minimumTee.
+         * @member {number|null|undefined} minimumTee
+         * @memberof proto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumTee = null;
+
+        /**
+         * MinimumTcbPolicy minimumSnp.
+         * @member {number|null|undefined} minimumSnp
+         * @memberof proto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumSnp = null;
+
+        /**
+         * MinimumTcbPolicy minimumMicrocode.
+         * @member {number|null|undefined} minimumMicrocode
+         * @memberof proto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumMicrocode = null;
+
+        /**
+         * MinimumTcbPolicy minimumFmc.
+         * @member {number|null|undefined} minimumFmc
+         * @memberof proto.MinimumTcbPolicy
+         * @instance
+         */
+        MinimumTcbPolicy.prototype.minimumFmc = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumBootLoader", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumBootLoader"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumTee", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumTee"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumSnp", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumSnp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumMicrocode", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumMicrocode"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(MinimumTcbPolicy.prototype, "_minimumFmc", {
+            get: $util.oneOfGetter($oneOfFields = ["minimumFmc"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new MinimumTcbPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {proto.MinimumTcbPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.MinimumTcbPolicy} MinimumTcbPolicy instance
+         * @type {{
+         *   (properties: proto.MinimumTcbPolicy.$Shape): proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape;
+         *   (properties?: proto.MinimumTcbPolicy.$Properties): proto.MinimumTcbPolicy;
+         * }}
+         */
+        MinimumTcbPolicy.create = function(properties) {
+            return new MinimumTcbPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message. Does not implicitly {@link proto.MinimumTcbPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {proto.MinimumTcbPolicy.$Properties} message MinimumTcbPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MinimumTcbPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.minimumBootLoader != null && $Object.hasOwnProperty.call(message, "minimumBootLoader"))
+                writer.uint32(/* id 1, wireType 0 =*/8).uint32(message.minimumBootLoader);
+            if (message.minimumTee != null && $Object.hasOwnProperty.call(message, "minimumTee"))
+                writer.uint32(/* id 2, wireType 0 =*/16).uint32(message.minimumTee);
+            if (message.minimumSnp != null && $Object.hasOwnProperty.call(message, "minimumSnp"))
+                writer.uint32(/* id 3, wireType 0 =*/24).uint32(message.minimumSnp);
+            if (message.minimumMicrocode != null && $Object.hasOwnProperty.call(message, "minimumMicrocode"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint32(message.minimumMicrocode);
+            if (message.minimumFmc != null && $Object.hasOwnProperty.call(message, "minimumFmc"))
+                writer.uint32(/* id 5, wireType 0 =*/40).uint32(message.minimumFmc);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified MinimumTcbPolicy message, length delimited. Does not implicitly {@link proto.MinimumTcbPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {proto.MinimumTcbPolicy.$Properties} message MinimumTcbPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        MinimumTcbPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MinimumTcbPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.MinimumTcbPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumBootLoader = reader.uint32();
+                        message._minimumBootLoader = "minimumBootLoader";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumTee = reader.uint32();
+                        message._minimumTee = "minimumTee";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumSnp = reader.uint32();
+                        message._minimumSnp = "minimumSnp";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumMicrocode = reader.uint32();
+                        message._minimumMicrocode = "minimumMicrocode";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 0)
+                            break;
+                        message.minimumFmc = reader.uint32();
+                        message._minimumFmc = "minimumFmc";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a MinimumTcbPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.MinimumTcbPolicy & proto.MinimumTcbPolicy.$Shape} MinimumTcbPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        MinimumTcbPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a MinimumTcbPolicy message.
+         * @function verify
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        MinimumTcbPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.minimumBootLoader != null && $Object.hasOwnProperty.call(message, "minimumBootLoader")) {
+                properties._minimumBootLoader = 1;
+                if (!$util.isInteger(message.minimumBootLoader))
+                    return "minimumBootLoader: integer expected";
+            }
+            if (message.minimumTee != null && $Object.hasOwnProperty.call(message, "minimumTee")) {
+                properties._minimumTee = 1;
+                if (!$util.isInteger(message.minimumTee))
+                    return "minimumTee: integer expected";
+            }
+            if (message.minimumSnp != null && $Object.hasOwnProperty.call(message, "minimumSnp")) {
+                properties._minimumSnp = 1;
+                if (!$util.isInteger(message.minimumSnp))
+                    return "minimumSnp: integer expected";
+            }
+            if (message.minimumMicrocode != null && $Object.hasOwnProperty.call(message, "minimumMicrocode")) {
+                properties._minimumMicrocode = 1;
+                if (!$util.isInteger(message.minimumMicrocode))
+                    return "minimumMicrocode: integer expected";
+            }
+            if (message.minimumFmc != null && $Object.hasOwnProperty.call(message, "minimumFmc")) {
+                properties._minimumFmc = 1;
+                if (!$util.isInteger(message.minimumFmc))
+                    return "minimumFmc: integer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a MinimumTcbPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.MinimumTcbPolicy} MinimumTcbPolicy
+         */
+        MinimumTcbPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.MinimumTcbPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.MinimumTcbPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.MinimumTcbPolicy();
+            if (object.minimumBootLoader != null)
+                message.minimumBootLoader = object.minimumBootLoader >>> 0;
+            if (object.minimumTee != null)
+                message.minimumTee = object.minimumTee >>> 0;
+            if (object.minimumSnp != null)
+                message.minimumSnp = object.minimumSnp >>> 0;
+            if (object.minimumMicrocode != null)
+                message.minimumMicrocode = object.minimumMicrocode >>> 0;
+            if (object.minimumFmc != null)
+                message.minimumFmc = object.minimumFmc >>> 0;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a MinimumTcbPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {proto.MinimumTcbPolicy} message MinimumTcbPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        MinimumTcbPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.minimumBootLoader != null && $Object.hasOwnProperty.call(message, "minimumBootLoader"))
+                object.minimumBootLoader = message.minimumBootLoader;
+            if (message.minimumTee != null && $Object.hasOwnProperty.call(message, "minimumTee"))
+                object.minimumTee = message.minimumTee;
+            if (message.minimumSnp != null && $Object.hasOwnProperty.call(message, "minimumSnp"))
+                object.minimumSnp = message.minimumSnp;
+            if (message.minimumMicrocode != null && $Object.hasOwnProperty.call(message, "minimumMicrocode"))
+                object.minimumMicrocode = message.minimumMicrocode;
+            if (message.minimumFmc != null && $Object.hasOwnProperty.call(message, "minimumFmc"))
+                object.minimumFmc = message.minimumFmc;
+            return object;
+        };
+
+        /**
+         * Converts this MinimumTcbPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.MinimumTcbPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        MinimumTcbPolicy.prototype.toJSON = function() {
+            return MinimumTcbPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for MinimumTcbPolicy
+         * @function getTypeUrl
+         * @memberof proto.MinimumTcbPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        MinimumTcbPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.MinimumTcbPolicy";
+        };
+
+        return MinimumTcbPolicy;
+    })();
+
     proto.Money = (function() {
 
         /**
@@ -244110,6 +246526,640 @@ export const proto = $root.proto = (() => {
         values[valuesById[10002] = "BUSINESS_BROADCAST_ACTION"] = 10002;
         values[valuesById[10003] = "AI_THREAD_DELETE_ACTION"] = 10003;
         return values;
+    })();
+
+    proto.NodeIdentity = (function() {
+
+        /**
+         * Properties of a NodeIdentity.
+         * @typedef {Object} proto.NodeIdentity.$Properties
+         * @property {proto.NodeIdentityType|null} [nodeIdentityType] NodeIdentity nodeIdentityType
+         * @property {Uint8Array|null} [nodeIdentity] NodeIdentity nodeIdentity
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a NodeIdentity.
+         * @memberof proto
+         * @interface INodeIdentity
+         * @augments proto.NodeIdentity.$Properties
+         * @deprecated Use proto.NodeIdentity.$Properties instead.
+         */
+
+        /**
+         * Shape of a NodeIdentity.
+         * @typedef {proto.NodeIdentity.$Properties} proto.NodeIdentity.$Shape
+         */
+
+        /**
+         * Constructs a new NodeIdentity.
+         * @memberof proto
+         * @classdesc Represents a NodeIdentity.
+         * @constructor
+         * @param {proto.NodeIdentity.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const NodeIdentity = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * NodeIdentity nodeIdentityType.
+         * @member {proto.NodeIdentityType|null|undefined} nodeIdentityType
+         * @memberof proto.NodeIdentity
+         * @instance
+         */
+        NodeIdentity.prototype.nodeIdentityType = null;
+
+        /**
+         * NodeIdentity nodeIdentity.
+         * @member {Uint8Array|null|undefined} nodeIdentity
+         * @memberof proto.NodeIdentity
+         * @instance
+         */
+        NodeIdentity.prototype.nodeIdentity = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(NodeIdentity.prototype, "_nodeIdentityType", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeIdentityType"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(NodeIdentity.prototype, "_nodeIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new NodeIdentity instance using the specified properties.
+         * @function create
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {proto.NodeIdentity.$Properties=} [properties] Properties to set
+         * @returns {proto.NodeIdentity} NodeIdentity instance
+         * @type {{
+         *   (properties: proto.NodeIdentity.$Shape): proto.NodeIdentity & proto.NodeIdentity.$Shape;
+         *   (properties?: proto.NodeIdentity.$Properties): proto.NodeIdentity;
+         * }}
+         */
+        NodeIdentity.create = function(properties) {
+            return new NodeIdentity(properties);
+        };
+
+        /**
+         * Encodes the specified NodeIdentity message. Does not implicitly {@link proto.NodeIdentity.verify|verify} messages.
+         * @function encode
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {proto.NodeIdentity.$Properties} message NodeIdentity message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeIdentity.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.nodeIdentityType != null && $Object.hasOwnProperty.call(message, "nodeIdentityType"))
+                writer.uint32(/* id 1, wireType 0 =*/8).int32(message.nodeIdentityType);
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.nodeIdentity);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified NodeIdentity message, length delimited. Does not implicitly {@link proto.NodeIdentity.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {proto.NodeIdentity.$Properties} message NodeIdentity message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeIdentity.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.NodeIdentity & proto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeIdentity.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message, value;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.NodeIdentity();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.nodeIdentityType = reader.int32();
+                        message._nodeIdentityType = "nodeIdentityType";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeIdentity = reader.bytes();
+                        message._nodeIdentity = "nodeIdentity";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a NodeIdentity message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.NodeIdentity & proto.NodeIdentity.$Shape} NodeIdentity
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeIdentity.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a NodeIdentity message.
+         * @function verify
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        NodeIdentity.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.nodeIdentityType != null && $Object.hasOwnProperty.call(message, "nodeIdentityType")) {
+                properties._nodeIdentityType = 1;
+                if (typeof message.nodeIdentityType !== "number" || (message.nodeIdentityType | 0) !== message.nodeIdentityType)
+                    return "nodeIdentityType: enum value expected";
+            }
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity")) {
+                properties._nodeIdentity = 1;
+                if (!(message.nodeIdentity && typeof message.nodeIdentity.length === "number" || $util.isString(message.nodeIdentity)))
+                    return "nodeIdentity: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a NodeIdentity message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.NodeIdentity} NodeIdentity
+         */
+        NodeIdentity.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.NodeIdentity)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.NodeIdentity: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.NodeIdentity();
+            switch (object.nodeIdentityType) {
+            case "NODE_IDENTITY_TYPE_UNKNOWN":
+            case 0:
+                message.nodeIdentityType = 0;
+                break;
+            case "NODE_IDENTITY_TYPE_VCEK_HASH":
+            case 1:
+                message.nodeIdentityType = 1;
+                break;
+            case "NODE_IDENTITY_TYPE_CHIP_ID":
+            case 2:
+                message.nodeIdentityType = 2;
+                break;
+            default:
+                if (typeof object.nodeIdentityType === "number" && (object.nodeIdentityType | 0) === object.nodeIdentityType)
+                    message.nodeIdentityType = object.nodeIdentityType;
+            }
+            if (object.nodeIdentity != null)
+                if (typeof object.nodeIdentity === "string")
+                    $util.base64.decode(object.nodeIdentity, message.nodeIdentity = $util.newBuffer($util.base64.length(object.nodeIdentity)), 0);
+                else if (object.nodeIdentity.length >= 0)
+                    message.nodeIdentity = object.nodeIdentity;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a NodeIdentity message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {proto.NodeIdentity} message NodeIdentity
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        NodeIdentity.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.nodeIdentityType != null && $Object.hasOwnProperty.call(message, "nodeIdentityType"))
+                object.nodeIdentityType = options.enums === $String ? $root.proto.NodeIdentityType[message.nodeIdentityType] === $undefined ? message.nodeIdentityType : $root.proto.NodeIdentityType[message.nodeIdentityType] : message.nodeIdentityType;
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                object.nodeIdentity = options.bytes === $String ? $util.base64.encode(message.nodeIdentity, 0, message.nodeIdentity.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.nodeIdentity) : message.nodeIdentity;
+            return object;
+        };
+
+        /**
+         * Converts this NodeIdentity to JSON.
+         * @function toJSON
+         * @memberof proto.NodeIdentity
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        NodeIdentity.prototype.toJSON = function() {
+            return NodeIdentity.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for NodeIdentity
+         * @function getTypeUrl
+         * @memberof proto.NodeIdentity
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        NodeIdentity.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.NodeIdentity";
+        };
+
+        return NodeIdentity;
+    })();
+
+    /**
+     * NodeIdentityType enum.
+     * @name proto.NodeIdentityType
+     * @enum {number}
+     * @property {number} NODE_IDENTITY_TYPE_UNKNOWN=0 NODE_IDENTITY_TYPE_UNKNOWN value
+     * @property {number} NODE_IDENTITY_TYPE_VCEK_HASH=1 NODE_IDENTITY_TYPE_VCEK_HASH value
+     * @property {number} NODE_IDENTITY_TYPE_CHIP_ID=2 NODE_IDENTITY_TYPE_CHIP_ID value
+     */
+    proto.NodeIdentityType = (function() {
+        const valuesById = $Object.create(null), values = $Object.create(valuesById);
+        values[valuesById[0] = "NODE_IDENTITY_TYPE_UNKNOWN"] = 0;
+        values[valuesById[1] = "NODE_IDENTITY_TYPE_VCEK_HASH"] = 1;
+        values[valuesById[2] = "NODE_IDENTITY_TYPE_CHIP_ID"] = 2;
+        return values;
+    })();
+
+    proto.NodeToken = (function() {
+
+        /**
+         * Properties of a NodeToken.
+         * @typedef {Object} proto.NodeToken.$Properties
+         * @property {Uint8Array|null} [nodeToken] NodeToken nodeToken
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a NodeToken.
+         * @memberof proto
+         * @interface INodeToken
+         * @augments proto.NodeToken.$Properties
+         * @deprecated Use proto.NodeToken.$Properties instead.
+         */
+
+        /**
+         * Shape of a NodeToken.
+         * @typedef {proto.NodeToken.$Properties} proto.NodeToken.$Shape
+         */
+
+        /**
+         * Constructs a new NodeToken.
+         * @memberof proto
+         * @classdesc Represents a NodeToken.
+         * @constructor
+         * @param {proto.NodeToken.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const NodeToken = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * NodeToken nodeToken.
+         * @member {Uint8Array|null|undefined} nodeToken
+         * @memberof proto.NodeToken
+         * @instance
+         */
+        NodeToken.prototype.nodeToken = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(NodeToken.prototype, "_nodeToken", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new NodeToken instance using the specified properties.
+         * @function create
+         * @memberof proto.NodeToken
+         * @static
+         * @param {proto.NodeToken.$Properties=} [properties] Properties to set
+         * @returns {proto.NodeToken} NodeToken instance
+         * @type {{
+         *   (properties: proto.NodeToken.$Shape): proto.NodeToken & proto.NodeToken.$Shape;
+         *   (properties?: proto.NodeToken.$Properties): proto.NodeToken;
+         * }}
+         */
+        NodeToken.create = function(properties) {
+            return new NodeToken(properties);
+        };
+
+        /**
+         * Encodes the specified NodeToken message. Does not implicitly {@link proto.NodeToken.verify|verify} messages.
+         * @function encode
+         * @memberof proto.NodeToken
+         * @static
+         * @param {proto.NodeToken.$Properties} message NodeToken message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeToken.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.nodeToken);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified NodeToken message, length delimited. Does not implicitly {@link proto.NodeToken.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.NodeToken
+         * @static
+         * @param {proto.NodeToken.$Properties} message NodeToken message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        NodeToken.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.NodeToken
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.NodeToken & proto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeToken.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.NodeToken();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeToken = reader.bytes();
+                        message._nodeToken = "nodeToken";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a NodeToken message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.NodeToken
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.NodeToken & proto.NodeToken.$Shape} NodeToken
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        NodeToken.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a NodeToken message.
+         * @function verify
+         * @memberof proto.NodeToken
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        NodeToken.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken")) {
+                properties._nodeToken = 1;
+                if (!(message.nodeToken && typeof message.nodeToken.length === "number" || $util.isString(message.nodeToken)))
+                    return "nodeToken: buffer expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a NodeToken message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.NodeToken
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.NodeToken} NodeToken
+         */
+        NodeToken.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.NodeToken)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.NodeToken: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.NodeToken();
+            if (object.nodeToken != null)
+                if (typeof object.nodeToken === "string")
+                    $util.base64.decode(object.nodeToken, message.nodeToken = $util.newBuffer($util.base64.length(object.nodeToken)), 0);
+                else if (object.nodeToken.length >= 0)
+                    message.nodeToken = object.nodeToken;
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a NodeToken message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.NodeToken
+         * @static
+         * @param {proto.NodeToken} message NodeToken
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        NodeToken.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                object.nodeToken = options.bytes === $String ? $util.base64.encode(message.nodeToken, 0, message.nodeToken.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.nodeToken) : message.nodeToken;
+            return object;
+        };
+
+        /**
+         * Converts this NodeToken to JSON.
+         * @function toJSON
+         * @memberof proto.NodeToken
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        NodeToken.prototype.toJSON = function() {
+            return NodeToken.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for NodeToken
+         * @function getTypeUrl
+         * @memberof proto.NodeToken
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        NodeToken.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.NodeToken";
+        };
+
+        return NodeToken;
     })();
 
     proto.NoiseCertificate = (function() {
@@ -257911,6 +260961,288 @@ export const proto = $root.proto = (() => {
         return PinInChat;
     })();
 
+    proto.PlatformPolicy = (function() {
+
+        /**
+         * Properties of a PlatformPolicy.
+         * @typedef {Object} proto.PlatformPolicy.$Properties
+         * @property {boolean|null} [aliasCheckComplete] PlatformPolicy aliasCheckComplete
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a PlatformPolicy.
+         * @memberof proto
+         * @interface IPlatformPolicy
+         * @augments proto.PlatformPolicy.$Properties
+         * @deprecated Use proto.PlatformPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a PlatformPolicy.
+         * @typedef {proto.PlatformPolicy.$Properties} proto.PlatformPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new PlatformPolicy.
+         * @memberof proto
+         * @classdesc Represents a PlatformPolicy.
+         * @constructor
+         * @param {proto.PlatformPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const PlatformPolicy = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * PlatformPolicy aliasCheckComplete.
+         * @member {boolean|null|undefined} aliasCheckComplete
+         * @memberof proto.PlatformPolicy
+         * @instance
+         */
+        PlatformPolicy.prototype.aliasCheckComplete = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(PlatformPolicy.prototype, "_aliasCheckComplete", {
+            get: $util.oneOfGetter($oneOfFields = ["aliasCheckComplete"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new PlatformPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {proto.PlatformPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.PlatformPolicy} PlatformPolicy instance
+         * @type {{
+         *   (properties: proto.PlatformPolicy.$Shape): proto.PlatformPolicy & proto.PlatformPolicy.$Shape;
+         *   (properties?: proto.PlatformPolicy.$Properties): proto.PlatformPolicy;
+         * }}
+         */
+        PlatformPolicy.create = function(properties) {
+            return new PlatformPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified PlatformPolicy message. Does not implicitly {@link proto.PlatformPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {proto.PlatformPolicy.$Properties} message PlatformPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PlatformPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.aliasCheckComplete != null && $Object.hasOwnProperty.call(message, "aliasCheckComplete"))
+                writer.uint32(/* id 1, wireType 0 =*/8).bool(message.aliasCheckComplete);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified PlatformPolicy message, length delimited. Does not implicitly {@link proto.PlatformPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {proto.PlatformPolicy.$Properties} message PlatformPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        PlatformPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.PlatformPolicy & proto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PlatformPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.PlatformPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 0)
+                            break;
+                        message.aliasCheckComplete = reader.bool();
+                        message._aliasCheckComplete = "aliasCheckComplete";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a PlatformPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.PlatformPolicy & proto.PlatformPolicy.$Shape} PlatformPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        PlatformPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a PlatformPolicy message.
+         * @function verify
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        PlatformPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.aliasCheckComplete != null && $Object.hasOwnProperty.call(message, "aliasCheckComplete")) {
+                properties._aliasCheckComplete = 1;
+                if (typeof message.aliasCheckComplete !== "boolean")
+                    return "aliasCheckComplete: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a PlatformPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.PlatformPolicy} PlatformPolicy
+         */
+        PlatformPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.PlatformPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.PlatformPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.PlatformPolicy();
+            if (object.aliasCheckComplete != null)
+                message.aliasCheckComplete = $Boolean(object.aliasCheckComplete);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a PlatformPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {proto.PlatformPolicy} message PlatformPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        PlatformPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.aliasCheckComplete != null && $Object.hasOwnProperty.call(message, "aliasCheckComplete"))
+                object.aliasCheckComplete = message.aliasCheckComplete;
+            return object;
+        };
+
+        /**
+         * Converts this PlatformPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.PlatformPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        PlatformPolicy.prototype.toJSON = function() {
+            return PlatformPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for PlatformPolicy
+         * @function getTypeUrl
+         * @memberof proto.PlatformPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        PlatformPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.PlatformPolicy";
+        };
+
+        return PlatformPolicy;
+    })();
+
     proto.Point = (function() {
 
         /**
@@ -258290,6 +261622,483 @@ export const proto = $root.proto = (() => {
         };
 
         return Point;
+    })();
+
+    proto.Policy = (function() {
+
+        /**
+         * Properties of a Policy.
+         * @typedef {Object} proto.Policy.$Properties
+         * @property {proto.AmdSevSnpPolicy.$Properties|null} [sevSnpPolicy] Policy sevSnpPolicy
+         * @property {proto.TransparencyPolicy.$Properties|null} [transparencyPolicy] Policy transparencyPolicy
+         * @property {number|Long|null} [currentTime] Policy currentTime
+         * @property {proto.TrustedNodePolicy.$Properties|null} [trustedNodePolicy] Policy trustedNodePolicy
+         * @property {boolean|null} [requestTransparencyReport] Policy requestTransparencyReport
+         * @property {boolean|null} [requestTransparencyReportLocalServices] Policy requestTransparencyReportLocalServices
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a Policy.
+         * @memberof proto
+         * @interface IPolicy
+         * @augments proto.Policy.$Properties
+         * @deprecated Use proto.Policy.$Properties instead.
+         */
+
+        /**
+         * Shape of a Policy.
+         * @typedef {proto.Policy.$Properties} proto.Policy.$Shape
+         */
+
+        /**
+         * Constructs a new Policy.
+         * @memberof proto
+         * @classdesc Represents a Policy.
+         * @constructor
+         * @param {proto.Policy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const Policy = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * Policy sevSnpPolicy.
+         * @member {proto.AmdSevSnpPolicy.$Properties|null|undefined} sevSnpPolicy
+         * @memberof proto.Policy
+         * @instance
+         */
+        Policy.prototype.sevSnpPolicy = null;
+
+        /**
+         * Policy transparencyPolicy.
+         * @member {proto.TransparencyPolicy.$Properties|null|undefined} transparencyPolicy
+         * @memberof proto.Policy
+         * @instance
+         */
+        Policy.prototype.transparencyPolicy = null;
+
+        /**
+         * Policy currentTime.
+         * @member {number|Long|null|undefined} currentTime
+         * @memberof proto.Policy
+         * @instance
+         */
+        Policy.prototype.currentTime = null;
+
+        /**
+         * Policy trustedNodePolicy.
+         * @member {proto.TrustedNodePolicy.$Properties|null|undefined} trustedNodePolicy
+         * @memberof proto.Policy
+         * @instance
+         */
+        Policy.prototype.trustedNodePolicy = null;
+
+        /**
+         * Policy requestTransparencyReport.
+         * @member {boolean|null|undefined} requestTransparencyReport
+         * @memberof proto.Policy
+         * @instance
+         */
+        Policy.prototype.requestTransparencyReport = null;
+
+        /**
+         * Policy requestTransparencyReportLocalServices.
+         * @member {boolean|null|undefined} requestTransparencyReportLocalServices
+         * @memberof proto.Policy
+         * @instance
+         */
+        Policy.prototype.requestTransparencyReportLocalServices = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_sevSnpPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["sevSnpPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_transparencyPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["transparencyPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_currentTime", {
+            get: $util.oneOfGetter($oneOfFields = ["currentTime"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_trustedNodePolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["trustedNodePolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_requestTransparencyReport", {
+            get: $util.oneOfGetter($oneOfFields = ["requestTransparencyReport"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(Policy.prototype, "_requestTransparencyReportLocalServices", {
+            get: $util.oneOfGetter($oneOfFields = ["requestTransparencyReportLocalServices"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new Policy instance using the specified properties.
+         * @function create
+         * @memberof proto.Policy
+         * @static
+         * @param {proto.Policy.$Properties=} [properties] Properties to set
+         * @returns {proto.Policy} Policy instance
+         * @type {{
+         *   (properties: proto.Policy.$Shape): proto.Policy & proto.Policy.$Shape;
+         *   (properties?: proto.Policy.$Properties): proto.Policy;
+         * }}
+         */
+        Policy.create = function(properties) {
+            return new Policy(properties);
+        };
+
+        /**
+         * Encodes the specified Policy message. Does not implicitly {@link proto.Policy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.Policy
+         * @static
+         * @param {proto.Policy.$Properties} message Policy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Policy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.sevSnpPolicy != null && $Object.hasOwnProperty.call(message, "sevSnpPolicy"))
+                $root.proto.AmdSevSnpPolicy.encode(message.sevSnpPolicy, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                $root.proto.TransparencyPolicy.encode(message.transparencyPolicy, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.currentTime != null && $Object.hasOwnProperty.call(message, "currentTime"))
+                writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.currentTime);
+            if (message.trustedNodePolicy != null && $Object.hasOwnProperty.call(message, "trustedNodePolicy"))
+                $root.proto.TrustedNodePolicy.encode(message.trustedNodePolicy, writer.uint32(/* id 5, wireType 2 =*/42).fork(), _depth + 1).ldelim();
+            if (message.requestTransparencyReport != null && $Object.hasOwnProperty.call(message, "requestTransparencyReport"))
+                writer.uint32(/* id 6, wireType 0 =*/48).bool(message.requestTransparencyReport);
+            if (message.requestTransparencyReportLocalServices != null && $Object.hasOwnProperty.call(message, "requestTransparencyReportLocalServices"))
+                writer.uint32(/* id 7, wireType 0 =*/56).bool(message.requestTransparencyReportLocalServices);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified Policy message, length delimited. Does not implicitly {@link proto.Policy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.Policy
+         * @static
+         * @param {proto.Policy.$Properties} message Policy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        Policy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.Policy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.Policy & proto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Policy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.Policy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.sevSnpPolicy = $root.proto.AmdSevSnpPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.sevSnpPolicy);
+                        message._sevSnpPolicy = "sevSnpPolicy";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.transparencyPolicy = $root.proto.TransparencyPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.transparencyPolicy);
+                        message._transparencyPolicy = "transparencyPolicy";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 0)
+                            break;
+                        message.currentTime = reader.uint64();
+                        message._currentTime = "currentTime";
+                        continue;
+                    }
+                case 5: {
+                        if (wireType !== 2)
+                            break;
+                        message.trustedNodePolicy = $root.proto.TrustedNodePolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.trustedNodePolicy);
+                        message._trustedNodePolicy = "trustedNodePolicy";
+                        continue;
+                    }
+                case 6: {
+                        if (wireType !== 0)
+                            break;
+                        message.requestTransparencyReport = reader.bool();
+                        message._requestTransparencyReport = "requestTransparencyReport";
+                        continue;
+                    }
+                case 7: {
+                        if (wireType !== 0)
+                            break;
+                        message.requestTransparencyReportLocalServices = reader.bool();
+                        message._requestTransparencyReportLocalServices = "requestTransparencyReportLocalServices";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a Policy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.Policy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.Policy & proto.Policy.$Shape} Policy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        Policy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a Policy message.
+         * @function verify
+         * @memberof proto.Policy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        Policy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.sevSnpPolicy != null && $Object.hasOwnProperty.call(message, "sevSnpPolicy")) {
+                properties._sevSnpPolicy = 1;
+                {
+                    let error = $root.proto.AmdSevSnpPolicy.verify(message.sevSnpPolicy, _depth + 1);
+                    if (error)
+                        return "sevSnpPolicy." + error;
+                }
+            }
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy")) {
+                properties._transparencyPolicy = 1;
+                {
+                    let error = $root.proto.TransparencyPolicy.verify(message.transparencyPolicy, _depth + 1);
+                    if (error)
+                        return "transparencyPolicy." + error;
+                }
+            }
+            if (message.currentTime != null && $Object.hasOwnProperty.call(message, "currentTime")) {
+                properties._currentTime = 1;
+                if (!$util.isInteger(message.currentTime) && !(message.currentTime && $util.isInteger(message.currentTime.low) && $util.isInteger(message.currentTime.high)))
+                    return "currentTime: integer|Long expected";
+            }
+            if (message.trustedNodePolicy != null && $Object.hasOwnProperty.call(message, "trustedNodePolicy")) {
+                properties._trustedNodePolicy = 1;
+                {
+                    let error = $root.proto.TrustedNodePolicy.verify(message.trustedNodePolicy, _depth + 1);
+                    if (error)
+                        return "trustedNodePolicy." + error;
+                }
+            }
+            if (message.requestTransparencyReport != null && $Object.hasOwnProperty.call(message, "requestTransparencyReport")) {
+                properties._requestTransparencyReport = 1;
+                if (typeof message.requestTransparencyReport !== "boolean")
+                    return "requestTransparencyReport: boolean expected";
+            }
+            if (message.requestTransparencyReportLocalServices != null && $Object.hasOwnProperty.call(message, "requestTransparencyReportLocalServices")) {
+                properties._requestTransparencyReportLocalServices = 1;
+                if (typeof message.requestTransparencyReportLocalServices !== "boolean")
+                    return "requestTransparencyReportLocalServices: boolean expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a Policy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.Policy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.Policy} Policy
+         */
+        Policy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.Policy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.Policy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.Policy();
+            if (object.sevSnpPolicy != null) {
+                if (!$util.isObject(object.sevSnpPolicy))
+                    throw $TypeError(".proto.Policy.sevSnpPolicy: object expected");
+                message.sevSnpPolicy = $root.proto.AmdSevSnpPolicy.fromObject(object.sevSnpPolicy, _depth + 1);
+            }
+            if (object.transparencyPolicy != null) {
+                if (!$util.isObject(object.transparencyPolicy))
+                    throw $TypeError(".proto.Policy.transparencyPolicy: object expected");
+                message.transparencyPolicy = $root.proto.TransparencyPolicy.fromObject(object.transparencyPolicy, _depth + 1);
+            }
+            if (object.currentTime != null)
+                if ($util.Long)
+                    message.currentTime = $util.Long.fromValue(object.currentTime, true);
+                else if (typeof object.currentTime === "string")
+                    message.currentTime = $parseInt(object.currentTime, 10);
+                else if (typeof object.currentTime === "number")
+                    message.currentTime = object.currentTime;
+                else if (typeof object.currentTime === "object")
+                    message.currentTime = new $util.LongBits(object.currentTime.low >>> 0, object.currentTime.high >>> 0).toNumber(true);
+            if (object.trustedNodePolicy != null) {
+                if (!$util.isObject(object.trustedNodePolicy))
+                    throw $TypeError(".proto.Policy.trustedNodePolicy: object expected");
+                message.trustedNodePolicy = $root.proto.TrustedNodePolicy.fromObject(object.trustedNodePolicy, _depth + 1);
+            }
+            if (object.requestTransparencyReport != null)
+                message.requestTransparencyReport = $Boolean(object.requestTransparencyReport);
+            if (object.requestTransparencyReportLocalServices != null)
+                message.requestTransparencyReportLocalServices = $Boolean(object.requestTransparencyReportLocalServices);
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a Policy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.Policy
+         * @static
+         * @param {proto.Policy} message Policy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        Policy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.sevSnpPolicy != null && $Object.hasOwnProperty.call(message, "sevSnpPolicy"))
+                object.sevSnpPolicy = $root.proto.AmdSevSnpPolicy.toObject(message.sevSnpPolicy, options, _depth + 1);
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                object.transparencyPolicy = $root.proto.TransparencyPolicy.toObject(message.transparencyPolicy, options, _depth + 1);
+            if (message.currentTime != null && $Object.hasOwnProperty.call(message, "currentTime"))
+                if (typeof $BigInt !== "undefined" && options.longs === $BigInt)
+                    object.currentTime = typeof message.currentTime === "number" ? $BigInt(message.currentTime) : $util.Long.fromBits(message.currentTime.low >>> 0, message.currentTime.high >>> 0, true).toBigInt();
+                else if (typeof message.currentTime === "number")
+                    object.currentTime = options.longs === $String ? $String(message.currentTime) : message.currentTime;
+                else
+                    object.currentTime = options.longs === $String ? $util.Long.prototype.toString.call(message.currentTime) : options.longs === $Number ? new $util.LongBits(message.currentTime.low >>> 0, message.currentTime.high >>> 0).toNumber(true) : message.currentTime;
+            if (message.trustedNodePolicy != null && $Object.hasOwnProperty.call(message, "trustedNodePolicy"))
+                object.trustedNodePolicy = $root.proto.TrustedNodePolicy.toObject(message.trustedNodePolicy, options, _depth + 1);
+            if (message.requestTransparencyReport != null && $Object.hasOwnProperty.call(message, "requestTransparencyReport"))
+                object.requestTransparencyReport = message.requestTransparencyReport;
+            if (message.requestTransparencyReportLocalServices != null && $Object.hasOwnProperty.call(message, "requestTransparencyReportLocalServices"))
+                object.requestTransparencyReportLocalServices = message.requestTransparencyReportLocalServices;
+            return object;
+        };
+
+        /**
+         * Converts this Policy to JSON.
+         * @function toJSON
+         * @memberof proto.Policy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        Policy.prototype.toJSON = function() {
+            return Policy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for Policy
+         * @function getTypeUrl
+         * @memberof proto.Policy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        Policy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.Policy";
+        };
+
+        return Policy;
     })();
 
     proto.PollAdditionalMetadata = (function() {
@@ -270176,6 +273985,294 @@ export const proto = $root.proto = (() => {
         };
 
         return ReportingTokenInfo;
+    })();
+
+    proto.RevocationPolicy = (function() {
+
+        /**
+         * Properties of a RevocationPolicy.
+         * @typedef {Object} proto.RevocationPolicy.$Properties
+         * @property {proto.TransparencyPolicy.$Properties|null} [transparencyPolicy] RevocationPolicy transparencyPolicy
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a RevocationPolicy.
+         * @memberof proto
+         * @interface IRevocationPolicy
+         * @augments proto.RevocationPolicy.$Properties
+         * @deprecated Use proto.RevocationPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a RevocationPolicy.
+         * @typedef {proto.RevocationPolicy.$Properties} proto.RevocationPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new RevocationPolicy.
+         * @memberof proto
+         * @classdesc Represents a RevocationPolicy.
+         * @constructor
+         * @param {proto.RevocationPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const RevocationPolicy = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * RevocationPolicy transparencyPolicy.
+         * @member {proto.TransparencyPolicy.$Properties|null|undefined} transparencyPolicy
+         * @memberof proto.RevocationPolicy
+         * @instance
+         */
+        RevocationPolicy.prototype.transparencyPolicy = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(RevocationPolicy.prototype, "_transparencyPolicy", {
+            get: $util.oneOfGetter($oneOfFields = ["transparencyPolicy"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new RevocationPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {proto.RevocationPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.RevocationPolicy} RevocationPolicy instance
+         * @type {{
+         *   (properties: proto.RevocationPolicy.$Shape): proto.RevocationPolicy & proto.RevocationPolicy.$Shape;
+         *   (properties?: proto.RevocationPolicy.$Properties): proto.RevocationPolicy;
+         * }}
+         */
+        RevocationPolicy.create = function(properties) {
+            return new RevocationPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified RevocationPolicy message. Does not implicitly {@link proto.RevocationPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {proto.RevocationPolicy.$Properties} message RevocationPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        RevocationPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                $root.proto.TransparencyPolicy.encode(message.transparencyPolicy, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified RevocationPolicy message, length delimited. Does not implicitly {@link proto.RevocationPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {proto.RevocationPolicy.$Properties} message RevocationPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        RevocationPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.RevocationPolicy & proto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        RevocationPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.RevocationPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.transparencyPolicy = $root.proto.TransparencyPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.transparencyPolicy);
+                        message._transparencyPolicy = "transparencyPolicy";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a RevocationPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.RevocationPolicy & proto.RevocationPolicy.$Shape} RevocationPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        RevocationPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a RevocationPolicy message.
+         * @function verify
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        RevocationPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy")) {
+                properties._transparencyPolicy = 1;
+                {
+                    let error = $root.proto.TransparencyPolicy.verify(message.transparencyPolicy, _depth + 1);
+                    if (error)
+                        return "transparencyPolicy." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a RevocationPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.RevocationPolicy} RevocationPolicy
+         */
+        RevocationPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.RevocationPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.RevocationPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.RevocationPolicy();
+            if (object.transparencyPolicy != null) {
+                if (!$util.isObject(object.transparencyPolicy))
+                    throw $TypeError(".proto.RevocationPolicy.transparencyPolicy: object expected");
+                message.transparencyPolicy = $root.proto.TransparencyPolicy.fromObject(object.transparencyPolicy, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a RevocationPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {proto.RevocationPolicy} message RevocationPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        RevocationPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.transparencyPolicy != null && $Object.hasOwnProperty.call(message, "transparencyPolicy"))
+                object.transparencyPolicy = $root.proto.TransparencyPolicy.toObject(message.transparencyPolicy, options, _depth + 1);
+            return object;
+        };
+
+        /**
+         * Converts this RevocationPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.RevocationPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        RevocationPolicy.prototype.toJSON = function() {
+            return RevocationPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for RevocationPolicy
+         * @function getTypeUrl
+         * @memberof proto.RevocationPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        RevocationPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.RevocationPolicy";
+        };
+
+        return RevocationPolicy;
     })();
 
     proto.RotateEpochInput = (function() {
@@ -350516,6 +354613,308 @@ export const proto = $root.proto = (() => {
         return TeeLabResponse;
     })();
 
+    proto.TeePlatformTcb = (function() {
+
+        /**
+         * Properties of a TeePlatformTcb.
+         * @typedef {Object} proto.TeePlatformTcb.$Properties
+         * @property {proto.AmdSevSnpPolicy.$Properties|null} [amdSevSnp] TeePlatformTcb amdSevSnp
+         * @property {"amdSevSnp"} [tcb] TeePlatformTcb tcb
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TeePlatformTcb.
+         * @memberof proto
+         * @interface ITeePlatformTcb
+         * @augments proto.TeePlatformTcb.$Properties
+         * @deprecated Use proto.TeePlatformTcb.$Properties instead.
+         */
+
+        /**
+         * Narrowed shape of a TeePlatformTcb.
+         * @typedef {{
+         *   amdSevSnp?: proto.AmdSevSnpPolicy.$Shape|null;
+         *   $unknowns?: Array.<Uint8Array>;
+         * } & (
+         *   ({ tcb?: undefined; amdSevSnp?: null }|{ tcb?: "amdSevSnp"; amdSevSnp: proto.AmdSevSnpPolicy.$Shape })
+         * )} proto.TeePlatformTcb.$Shape
+         */
+
+        /**
+         * Constructs a new TeePlatformTcb.
+         * @memberof proto
+         * @classdesc Represents a TeePlatformTcb.
+         * @constructor
+         * @param {proto.TeePlatformTcb.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const TeePlatformTcb = function (properties) {
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TeePlatformTcb amdSevSnp.
+         * @member {proto.AmdSevSnpPolicy.$Properties|null|undefined} amdSevSnp
+         * @memberof proto.TeePlatformTcb
+         * @instance
+         */
+        TeePlatformTcb.prototype.amdSevSnp = null;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        /**
+         * TeePlatformTcb tcb.
+         * @member {"amdSevSnp"|undefined} tcb
+         * @memberof proto.TeePlatformTcb
+         * @instance
+         */
+        $Object.defineProperty(TeePlatformTcb.prototype, "tcb", {
+            get: $util.oneOfGetter($oneOfFields = ["amdSevSnp"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new TeePlatformTcb instance using the specified properties.
+         * @function create
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {proto.TeePlatformTcb.$Properties=} [properties] Properties to set
+         * @returns {proto.TeePlatformTcb} TeePlatformTcb instance
+         * @type {{
+         *   (properties: proto.TeePlatformTcb.$Shape): proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape;
+         *   (properties?: proto.TeePlatformTcb.$Properties): proto.TeePlatformTcb;
+         * }}
+         */
+        TeePlatformTcb.create = function(properties) {
+            return new TeePlatformTcb(properties);
+        };
+
+        /**
+         * Encodes the specified TeePlatformTcb message. Does not implicitly {@link proto.TeePlatformTcb.verify|verify} messages.
+         * @function encode
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {proto.TeePlatformTcb.$Properties} message TeePlatformTcb message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TeePlatformTcb.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.amdSevSnp != null && $Object.hasOwnProperty.call(message, "amdSevSnp"))
+                $root.proto.AmdSevSnpPolicy.encode(message.amdSevSnp, writer.uint32(/* id 1, wireType 2 =*/10).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TeePlatformTcb message, length delimited. Does not implicitly {@link proto.TeePlatformTcb.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {proto.TeePlatformTcb.$Properties} message TeePlatformTcb message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TeePlatformTcb.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TeePlatformTcb.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.TeePlatformTcb();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.amdSevSnp = $root.proto.AmdSevSnpPolicy.decode(reader, reader.size(), $undefined, _depth + 1, message.amdSevSnp);
+                        message.tcb = "amdSevSnp";
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TeePlatformTcb message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.TeePlatformTcb & proto.TeePlatformTcb.$Shape} TeePlatformTcb
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TeePlatformTcb.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TeePlatformTcb message.
+         * @function verify
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TeePlatformTcb.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.amdSevSnp != null && $Object.hasOwnProperty.call(message, "amdSevSnp")) {
+                properties.tcb = 1;
+                {
+                    let error = $root.proto.AmdSevSnpPolicy.verify(message.amdSevSnp, _depth + 1);
+                    if (error)
+                        return "amdSevSnp." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TeePlatformTcb message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.TeePlatformTcb} TeePlatformTcb
+         */
+        TeePlatformTcb.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.TeePlatformTcb)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.TeePlatformTcb: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.TeePlatformTcb();
+            if (object.amdSevSnp != null) {
+                if (!$util.isObject(object.amdSevSnp))
+                    throw $TypeError(".proto.TeePlatformTcb.amdSevSnp: object expected");
+                message.amdSevSnp = $root.proto.AmdSevSnpPolicy.fromObject(object.amdSevSnp, _depth + 1);
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TeePlatformTcb message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {proto.TeePlatformTcb} message TeePlatformTcb
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TeePlatformTcb.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (message.amdSevSnp != null && $Object.hasOwnProperty.call(message, "amdSevSnp")) {
+                object.amdSevSnp = $root.proto.AmdSevSnpPolicy.toObject(message.amdSevSnp, options, _depth + 1);
+                if (options.oneofs)
+                    object.tcb = "amdSevSnp";
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TeePlatformTcb to JSON.
+         * @function toJSON
+         * @memberof proto.TeePlatformTcb
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TeePlatformTcb.prototype.toJSON = function() {
+            return TeePlatformTcb.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TeePlatformTcb
+         * @function getTypeUrl
+         * @memberof proto.TeePlatformTcb
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TeePlatformTcb.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.TeePlatformTcb";
+        };
+
+        return TeePlatformTcb;
+    })();
+
     proto.TemplateButton = (function() {
 
         /**
@@ -353037,6 +357436,1369 @@ export const proto = $root.proto = (() => {
         })();
 
         return ThreadID;
+    })();
+
+    proto.TransparencyPolicy = (function() {
+
+        /**
+         * Properties of a TransparencyPolicy.
+         * @typedef {Object} proto.TransparencyPolicy.$Properties
+         * @property {Array.<Uint8Array>|null} [trustedKeys] TransparencyPolicy trustedKeys
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TransparencyPolicy.
+         * @memberof proto
+         * @interface ITransparencyPolicy
+         * @augments proto.TransparencyPolicy.$Properties
+         * @deprecated Use proto.TransparencyPolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a TransparencyPolicy.
+         * @typedef {proto.TransparencyPolicy.$Properties} proto.TransparencyPolicy.$Shape
+         */
+
+        /**
+         * Constructs a new TransparencyPolicy.
+         * @memberof proto
+         * @classdesc Represents a TransparencyPolicy.
+         * @constructor
+         * @param {proto.TransparencyPolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const TransparencyPolicy = function (properties) {
+            this.trustedKeys = [];
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TransparencyPolicy trustedKeys.
+         * @member {Array.<Uint8Array>} trustedKeys
+         * @memberof proto.TransparencyPolicy
+         * @instance
+         */
+        TransparencyPolicy.prototype.trustedKeys = $util.emptyArray;
+
+        /**
+         * Creates a new TransparencyPolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {proto.TransparencyPolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.TransparencyPolicy} TransparencyPolicy instance
+         * @type {{
+         *   (properties: proto.TransparencyPolicy.$Shape): proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape;
+         *   (properties?: proto.TransparencyPolicy.$Properties): proto.TransparencyPolicy;
+         * }}
+         */
+        TransparencyPolicy.create = function(properties) {
+            return new TransparencyPolicy(properties);
+        };
+
+        /**
+         * Encodes the specified TransparencyPolicy message. Does not implicitly {@link proto.TransparencyPolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {proto.TransparencyPolicy.$Properties} message TransparencyPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyPolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.trustedKeys != null && message.trustedKeys.length)
+                for (let i = 0; i < message.trustedKeys.length; ++i)
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.trustedKeys[i]);
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TransparencyPolicy message, length delimited. Does not implicitly {@link proto.TransparencyPolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {proto.TransparencyPolicy.$Properties} message TransparencyPolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyPolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyPolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.TransparencyPolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.trustedKeys && message.trustedKeys.length))
+                            message.trustedKeys = [];
+                        message.trustedKeys.push(reader.bytes());
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TransparencyPolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.TransparencyPolicy & proto.TransparencyPolicy.$Shape} TransparencyPolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyPolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TransparencyPolicy message.
+         * @function verify
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TransparencyPolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.trustedKeys != null && $Object.hasOwnProperty.call(message, "trustedKeys")) {
+                if (!$Array.isArray(message.trustedKeys))
+                    return "trustedKeys: array expected";
+                for (let i = 0; i < message.trustedKeys.length; ++i)
+                    if (!(message.trustedKeys[i] && typeof message.trustedKeys[i].length === "number" || $util.isString(message.trustedKeys[i])))
+                        return "trustedKeys: buffer[] expected";
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TransparencyPolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.TransparencyPolicy} TransparencyPolicy
+         */
+        TransparencyPolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.TransparencyPolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.TransparencyPolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.TransparencyPolicy();
+            if (object.trustedKeys) {
+                if (!$Array.isArray(object.trustedKeys))
+                    throw $TypeError(".proto.TransparencyPolicy.trustedKeys: array expected");
+                message.trustedKeys = $Array(object.trustedKeys.length);
+                for (let i = 0; i < object.trustedKeys.length; ++i)
+                    if (typeof object.trustedKeys[i] === "string")
+                        $util.base64.decode(object.trustedKeys[i], message.trustedKeys[i] = $util.newBuffer($util.base64.length(object.trustedKeys[i])), 0);
+                    else if (object.trustedKeys[i].length >= 0)
+                        message.trustedKeys[i] = object.trustedKeys[i];
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TransparencyPolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {proto.TransparencyPolicy} message TransparencyPolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TransparencyPolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.trustedKeys = [];
+            if (message.trustedKeys && message.trustedKeys.length) {
+                object.trustedKeys = $Array(message.trustedKeys.length);
+                for (let j = 0; j < message.trustedKeys.length; ++j)
+                    object.trustedKeys[j] = options.bytes === $String ? $util.base64.encode(message.trustedKeys[j], 0, message.trustedKeys[j].length) : options.bytes === $Array ? $Array.prototype.slice.call(message.trustedKeys[j]) : message.trustedKeys[j];
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TransparencyPolicy to JSON.
+         * @function toJSON
+         * @memberof proto.TransparencyPolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TransparencyPolicy.prototype.toJSON = function() {
+            return TransparencyPolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TransparencyPolicy
+         * @function getTypeUrl
+         * @memberof proto.TransparencyPolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TransparencyPolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.TransparencyPolicy";
+        };
+
+        return TransparencyPolicy;
+    })();
+
+    proto.TransparencyReport = (function() {
+
+        /**
+         * Properties of a TransparencyReport.
+         * @typedef {Object} proto.TransparencyReport.$Properties
+         * @property {Array.<Uint8Array>|null} [attestationBundles] TransparencyReport attestationBundles
+         * @property {Array.<proto.LocalServiceStream.$Properties>|null} [localServiceStreams] TransparencyReport localServiceStreams
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TransparencyReport.
+         * @memberof proto
+         * @interface ITransparencyReport
+         * @augments proto.TransparencyReport.$Properties
+         * @deprecated Use proto.TransparencyReport.$Properties instead.
+         */
+
+        /**
+         * Shape of a TransparencyReport.
+         * @typedef {proto.TransparencyReport.$Properties} proto.TransparencyReport.$Shape
+         */
+
+        /**
+         * Constructs a new TransparencyReport.
+         * @memberof proto
+         * @classdesc Represents a TransparencyReport.
+         * @constructor
+         * @param {proto.TransparencyReport.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const TransparencyReport = function (properties) {
+            this.attestationBundles = [];
+            this.localServiceStreams = [];
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TransparencyReport attestationBundles.
+         * @member {Array.<Uint8Array>} attestationBundles
+         * @memberof proto.TransparencyReport
+         * @instance
+         */
+        TransparencyReport.prototype.attestationBundles = $util.emptyArray;
+
+        /**
+         * TransparencyReport localServiceStreams.
+         * @member {Array.<proto.LocalServiceStream.$Properties>} localServiceStreams
+         * @memberof proto.TransparencyReport
+         * @instance
+         */
+        TransparencyReport.prototype.localServiceStreams = $util.emptyArray;
+
+        /**
+         * Creates a new TransparencyReport instance using the specified properties.
+         * @function create
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {proto.TransparencyReport.$Properties=} [properties] Properties to set
+         * @returns {proto.TransparencyReport} TransparencyReport instance
+         * @type {{
+         *   (properties: proto.TransparencyReport.$Shape): proto.TransparencyReport & proto.TransparencyReport.$Shape;
+         *   (properties?: proto.TransparencyReport.$Properties): proto.TransparencyReport;
+         * }}
+         */
+        TransparencyReport.create = function(properties) {
+            return new TransparencyReport(properties);
+        };
+
+        /**
+         * Encodes the specified TransparencyReport message. Does not implicitly {@link proto.TransparencyReport.verify|verify} messages.
+         * @function encode
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {proto.TransparencyReport.$Properties} message TransparencyReport message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyReport.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.attestationBundles != null && message.attestationBundles.length)
+                for (let i = 0; i < message.attestationBundles.length; ++i)
+                    writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.attestationBundles[i]);
+            if (message.localServiceStreams != null && message.localServiceStreams.length)
+                for (let i = 0; i < message.localServiceStreams.length; ++i)
+                    $root.proto.LocalServiceStream.encode(message.localServiceStreams[i], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TransparencyReport message, length delimited. Does not implicitly {@link proto.TransparencyReport.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {proto.TransparencyReport.$Properties} message TransparencyReport message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TransparencyReport.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.TransparencyReport & proto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyReport.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.TransparencyReport();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.attestationBundles && message.attestationBundles.length))
+                            message.attestationBundles = [];
+                        message.attestationBundles.push(reader.bytes());
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.localServiceStreams && message.localServiceStreams.length))
+                            message.localServiceStreams = [];
+                        message.localServiceStreams.push($root.proto.LocalServiceStream.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TransparencyReport message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.TransparencyReport & proto.TransparencyReport.$Shape} TransparencyReport
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TransparencyReport.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TransparencyReport message.
+         * @function verify
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TransparencyReport.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            if (message.attestationBundles != null && $Object.hasOwnProperty.call(message, "attestationBundles")) {
+                if (!$Array.isArray(message.attestationBundles))
+                    return "attestationBundles: array expected";
+                for (let i = 0; i < message.attestationBundles.length; ++i)
+                    if (!(message.attestationBundles[i] && typeof message.attestationBundles[i].length === "number" || $util.isString(message.attestationBundles[i])))
+                        return "attestationBundles: buffer[] expected";
+            }
+            if (message.localServiceStreams != null && $Object.hasOwnProperty.call(message, "localServiceStreams")) {
+                if (!$Array.isArray(message.localServiceStreams))
+                    return "localServiceStreams: array expected";
+                for (let i = 0; i < message.localServiceStreams.length; ++i) {
+                    let error = $root.proto.LocalServiceStream.verify(message.localServiceStreams[i], _depth + 1);
+                    if (error)
+                        return "localServiceStreams." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TransparencyReport message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.TransparencyReport} TransparencyReport
+         */
+        TransparencyReport.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.TransparencyReport)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.TransparencyReport: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.TransparencyReport();
+            if (object.attestationBundles) {
+                if (!$Array.isArray(object.attestationBundles))
+                    throw $TypeError(".proto.TransparencyReport.attestationBundles: array expected");
+                message.attestationBundles = $Array(object.attestationBundles.length);
+                for (let i = 0; i < object.attestationBundles.length; ++i)
+                    if (typeof object.attestationBundles[i] === "string")
+                        $util.base64.decode(object.attestationBundles[i], message.attestationBundles[i] = $util.newBuffer($util.base64.length(object.attestationBundles[i])), 0);
+                    else if (object.attestationBundles[i].length >= 0)
+                        message.attestationBundles[i] = object.attestationBundles[i];
+            }
+            if (object.localServiceStreams) {
+                if (!$Array.isArray(object.localServiceStreams))
+                    throw $TypeError(".proto.TransparencyReport.localServiceStreams: array expected");
+                message.localServiceStreams = $Array(object.localServiceStreams.length);
+                for (let i = 0; i < object.localServiceStreams.length; ++i) {
+                    if (!$util.isObject(object.localServiceStreams[i]))
+                        throw $TypeError(".proto.TransparencyReport.localServiceStreams: object expected");
+                    message.localServiceStreams[i] = $root.proto.LocalServiceStream.fromObject(object.localServiceStreams[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TransparencyReport message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {proto.TransparencyReport} message TransparencyReport
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TransparencyReport.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults) {
+                object.attestationBundles = [];
+                object.localServiceStreams = [];
+            }
+            if (message.attestationBundles && message.attestationBundles.length) {
+                object.attestationBundles = $Array(message.attestationBundles.length);
+                for (let j = 0; j < message.attestationBundles.length; ++j)
+                    object.attestationBundles[j] = options.bytes === $String ? $util.base64.encode(message.attestationBundles[j], 0, message.attestationBundles[j].length) : options.bytes === $Array ? $Array.prototype.slice.call(message.attestationBundles[j]) : message.attestationBundles[j];
+            }
+            if (message.localServiceStreams && message.localServiceStreams.length) {
+                object.localServiceStreams = $Array(message.localServiceStreams.length);
+                for (let j = 0; j < message.localServiceStreams.length; ++j)
+                    object.localServiceStreams[j] = $root.proto.LocalServiceStream.toObject(message.localServiceStreams[j], options, _depth + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TransparencyReport to JSON.
+         * @function toJSON
+         * @memberof proto.TransparencyReport
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TransparencyReport.prototype.toJSON = function() {
+            return TransparencyReport.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TransparencyReport
+         * @function getTypeUrl
+         * @memberof proto.TransparencyReport
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TransparencyReport.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.TransparencyReport";
+        };
+
+        return TransparencyReport;
+    })();
+
+    proto.TrustedNode = (function() {
+
+        /**
+         * Properties of a TrustedNode.
+         * @typedef {Object} proto.TrustedNode.$Properties
+         * @property {string|null} [nodeServiceName] TrustedNode nodeServiceName
+         * @property {proto.NodeIdentity.$Properties|null} [nodeIdentity] TrustedNode nodeIdentity
+         * @property {proto.NodeToken.$Properties|null} [nodeToken] TrustedNode nodeToken
+         * @property {Array.<proto.TrustedNode.$Properties>|null} [trustedNodes] TrustedNode trustedNodes
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TrustedNode.
+         * @memberof proto
+         * @interface ITrustedNode
+         * @augments proto.TrustedNode.$Properties
+         * @deprecated Use proto.TrustedNode.$Properties instead.
+         */
+
+        /**
+         * Shape of a TrustedNode.
+         * @typedef {proto.TrustedNode.$Properties} proto.TrustedNode.$Shape
+         */
+
+        /**
+         * Constructs a new TrustedNode.
+         * @memberof proto
+         * @classdesc Represents a TrustedNode.
+         * @constructor
+         * @param {proto.TrustedNode.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const TrustedNode = function (properties) {
+            this.trustedNodes = [];
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TrustedNode nodeServiceName.
+         * @member {string|null|undefined} nodeServiceName
+         * @memberof proto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.nodeServiceName = null;
+
+        /**
+         * TrustedNode nodeIdentity.
+         * @member {proto.NodeIdentity.$Properties|null|undefined} nodeIdentity
+         * @memberof proto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.nodeIdentity = null;
+
+        /**
+         * TrustedNode nodeToken.
+         * @member {proto.NodeToken.$Properties|null|undefined} nodeToken
+         * @memberof proto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.nodeToken = null;
+
+        /**
+         * TrustedNode trustedNodes.
+         * @member {Array.<proto.TrustedNode.$Properties>} trustedNodes
+         * @memberof proto.TrustedNode
+         * @instance
+         */
+        TrustedNode.prototype.trustedNodes = $util.emptyArray;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNode.prototype, "_nodeServiceName", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeServiceName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNode.prototype, "_nodeIdentity", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeIdentity"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNode.prototype, "_nodeToken", {
+            get: $util.oneOfGetter($oneOfFields = ["nodeToken"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new TrustedNode instance using the specified properties.
+         * @function create
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {proto.TrustedNode.$Properties=} [properties] Properties to set
+         * @returns {proto.TrustedNode} TrustedNode instance
+         * @type {{
+         *   (properties: proto.TrustedNode.$Shape): proto.TrustedNode & proto.TrustedNode.$Shape;
+         *   (properties?: proto.TrustedNode.$Properties): proto.TrustedNode;
+         * }}
+         */
+        TrustedNode.create = function(properties) {
+            return new TrustedNode(properties);
+        };
+
+        /**
+         * Encodes the specified TrustedNode message. Does not implicitly {@link proto.TrustedNode.verify|verify} messages.
+         * @function encode
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {proto.TrustedNode.$Properties} message TrustedNode message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNode.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.nodeServiceName != null && $Object.hasOwnProperty.call(message, "nodeServiceName"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.nodeServiceName);
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                $root.proto.NodeIdentity.encode(message.nodeIdentity, writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                $root.proto.NodeToken.encode(message.nodeToken, writer.uint32(/* id 3, wireType 2 =*/26).fork(), _depth + 1).ldelim();
+            if (message.trustedNodes != null && message.trustedNodes.length)
+                for (let i = 0; i < message.trustedNodes.length; ++i)
+                    $root.proto.TrustedNode.encode(message.trustedNodes[i], writer.uint32(/* id 4, wireType 2 =*/34).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TrustedNode message, length delimited. Does not implicitly {@link proto.TrustedNode.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {proto.TrustedNode.$Properties} message TrustedNode message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNode.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.TrustedNode & proto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNode.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.TrustedNode();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeServiceName = reader.stringVerify();
+                        message._nodeServiceName = "nodeServiceName";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeIdentity = $root.proto.NodeIdentity.decode(reader, reader.size(), $undefined, _depth + 1, message.nodeIdentity);
+                        message._nodeIdentity = "nodeIdentity";
+                        continue;
+                    }
+                case 3: {
+                        if (wireType !== 2)
+                            break;
+                        message.nodeToken = $root.proto.NodeToken.decode(reader, reader.size(), $undefined, _depth + 1, message.nodeToken);
+                        message._nodeToken = "nodeToken";
+                        continue;
+                    }
+                case 4: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.trustedNodes && message.trustedNodes.length))
+                            message.trustedNodes = [];
+                        message.trustedNodes.push($root.proto.TrustedNode.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TrustedNode message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.TrustedNode & proto.TrustedNode.$Shape} TrustedNode
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNode.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TrustedNode message.
+         * @function verify
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TrustedNode.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.nodeServiceName != null && $Object.hasOwnProperty.call(message, "nodeServiceName")) {
+                properties._nodeServiceName = 1;
+                if (!$util.isString(message.nodeServiceName))
+                    return "nodeServiceName: string expected";
+            }
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity")) {
+                properties._nodeIdentity = 1;
+                {
+                    let error = $root.proto.NodeIdentity.verify(message.nodeIdentity, _depth + 1);
+                    if (error)
+                        return "nodeIdentity." + error;
+                }
+            }
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken")) {
+                properties._nodeToken = 1;
+                {
+                    let error = $root.proto.NodeToken.verify(message.nodeToken, _depth + 1);
+                    if (error)
+                        return "nodeToken." + error;
+                }
+            }
+            if (message.trustedNodes != null && $Object.hasOwnProperty.call(message, "trustedNodes")) {
+                if (!$Array.isArray(message.trustedNodes))
+                    return "trustedNodes: array expected";
+                for (let i = 0; i < message.trustedNodes.length; ++i) {
+                    let error = $root.proto.TrustedNode.verify(message.trustedNodes[i], _depth + 1);
+                    if (error)
+                        return "trustedNodes." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TrustedNode message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.TrustedNode} TrustedNode
+         */
+        TrustedNode.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.TrustedNode)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.TrustedNode: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.TrustedNode();
+            if (object.nodeServiceName != null)
+                message.nodeServiceName = $String(object.nodeServiceName);
+            if (object.nodeIdentity != null) {
+                if (!$util.isObject(object.nodeIdentity))
+                    throw $TypeError(".proto.TrustedNode.nodeIdentity: object expected");
+                message.nodeIdentity = $root.proto.NodeIdentity.fromObject(object.nodeIdentity, _depth + 1);
+            }
+            if (object.nodeToken != null) {
+                if (!$util.isObject(object.nodeToken))
+                    throw $TypeError(".proto.TrustedNode.nodeToken: object expected");
+                message.nodeToken = $root.proto.NodeToken.fromObject(object.nodeToken, _depth + 1);
+            }
+            if (object.trustedNodes) {
+                if (!$Array.isArray(object.trustedNodes))
+                    throw $TypeError(".proto.TrustedNode.trustedNodes: array expected");
+                message.trustedNodes = $Array(object.trustedNodes.length);
+                for (let i = 0; i < object.trustedNodes.length; ++i) {
+                    if (!$util.isObject(object.trustedNodes[i]))
+                        throw $TypeError(".proto.TrustedNode.trustedNodes: object expected");
+                    message.trustedNodes[i] = $root.proto.TrustedNode.fromObject(object.trustedNodes[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TrustedNode message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {proto.TrustedNode} message TrustedNode
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TrustedNode.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.trustedNodes = [];
+            if (message.nodeServiceName != null && $Object.hasOwnProperty.call(message, "nodeServiceName"))
+                object.nodeServiceName = message.nodeServiceName;
+            if (message.nodeIdentity != null && $Object.hasOwnProperty.call(message, "nodeIdentity"))
+                object.nodeIdentity = $root.proto.NodeIdentity.toObject(message.nodeIdentity, options, _depth + 1);
+            if (message.nodeToken != null && $Object.hasOwnProperty.call(message, "nodeToken"))
+                object.nodeToken = $root.proto.NodeToken.toObject(message.nodeToken, options, _depth + 1);
+            if (message.trustedNodes && message.trustedNodes.length) {
+                object.trustedNodes = $Array(message.trustedNodes.length);
+                for (let j = 0; j < message.trustedNodes.length; ++j)
+                    object.trustedNodes[j] = $root.proto.TrustedNode.toObject(message.trustedNodes[j], options, _depth + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TrustedNode to JSON.
+         * @function toJSON
+         * @memberof proto.TrustedNode
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TrustedNode.prototype.toJSON = function() {
+            return TrustedNode.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TrustedNode
+         * @function getTypeUrl
+         * @memberof proto.TrustedNode
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TrustedNode.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.TrustedNode";
+        };
+
+        return TrustedNode;
+    })();
+
+    proto.TrustedNodePolicy = (function() {
+
+        /**
+         * Properties of a TrustedNodePolicy.
+         * @typedef {Object} proto.TrustedNodePolicy.$Properties
+         * @property {string|null} [requestName] TrustedNodePolicy requestName
+         * @property {Array.<proto.TrustedNode.$Properties>|null} [trustedNodes] TrustedNodePolicy trustedNodes
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+
+        /**
+         * Properties of a TrustedNodePolicy.
+         * @memberof proto
+         * @interface ITrustedNodePolicy
+         * @augments proto.TrustedNodePolicy.$Properties
+         * @deprecated Use proto.TrustedNodePolicy.$Properties instead.
+         */
+
+        /**
+         * Shape of a TrustedNodePolicy.
+         * @typedef {proto.TrustedNodePolicy.$Properties} proto.TrustedNodePolicy.$Shape
+         */
+
+        /**
+         * Constructs a new TrustedNodePolicy.
+         * @memberof proto
+         * @classdesc Represents a TrustedNodePolicy.
+         * @constructor
+         * @param {proto.TrustedNodePolicy.$Properties=} [properties] Properties to set
+         * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
+         */
+        const TrustedNodePolicy = function (properties) {
+            this.trustedNodes = [];
+            if (properties)
+                for (let keys = $Object.keys(properties), i = 0; i < keys.length; ++i)
+                    if (properties[keys[i]] != null && keys[i] !== "__proto__")
+                        this[keys[i]] = properties[keys[i]];
+        };
+
+        /**
+         * TrustedNodePolicy requestName.
+         * @member {string|null|undefined} requestName
+         * @memberof proto.TrustedNodePolicy
+         * @instance
+         */
+        TrustedNodePolicy.prototype.requestName = null;
+
+        /**
+         * TrustedNodePolicy trustedNodes.
+         * @member {Array.<proto.TrustedNode.$Properties>} trustedNodes
+         * @memberof proto.TrustedNodePolicy
+         * @instance
+         */
+        TrustedNodePolicy.prototype.trustedNodes = $util.emptyArray;
+
+        // OneOf field names bound to virtual getters and setters
+        let $oneOfFields;
+
+        // Virtual OneOf for proto3 optional field
+        $Object.defineProperty(TrustedNodePolicy.prototype, "_requestName", {
+            get: $util.oneOfGetter($oneOfFields = ["requestName"]),
+            set: $util.oneOfSetter($oneOfFields)
+        });
+
+        /**
+         * Creates a new TrustedNodePolicy instance using the specified properties.
+         * @function create
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {proto.TrustedNodePolicy.$Properties=} [properties] Properties to set
+         * @returns {proto.TrustedNodePolicy} TrustedNodePolicy instance
+         * @type {{
+         *   (properties: proto.TrustedNodePolicy.$Shape): proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape;
+         *   (properties?: proto.TrustedNodePolicy.$Properties): proto.TrustedNodePolicy;
+         * }}
+         */
+        TrustedNodePolicy.create = function(properties) {
+            return new TrustedNodePolicy(properties);
+        };
+
+        /**
+         * Encodes the specified TrustedNodePolicy message. Does not implicitly {@link proto.TrustedNodePolicy.verify|verify} messages.
+         * @function encode
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {proto.TrustedNodePolicy.$Properties} message TrustedNodePolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNodePolicy.encode = function (message, writer, _depth) {
+            if (!writer)
+                writer = $Writer.create();
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            if (message.requestName != null && $Object.hasOwnProperty.call(message, "requestName"))
+                writer.uint32(/* id 1, wireType 2 =*/10).string(message.requestName);
+            if (message.trustedNodes != null && message.trustedNodes.length)
+                for (let i = 0; i < message.trustedNodes.length; ++i)
+                    $root.proto.TrustedNode.encode(message.trustedNodes[i], writer.uint32(/* id 2, wireType 2 =*/18).fork(), _depth + 1).ldelim();
+            if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
+                for (let i = 0; i < message.$unknowns.length; ++i)
+                    writer.raw(message.$unknowns[i]);
+            return writer;
+        };
+
+        /**
+         * Encodes the specified TrustedNodePolicy message, length delimited. Does not implicitly {@link proto.TrustedNodePolicy.verify|verify} messages.
+         * @function encodeDelimited
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {proto.TrustedNodePolicy.$Properties} message TrustedNodePolicy message or plain object to encode
+         * @param {$protobuf.Writer} [writer] Writer to encode to
+         * @returns {$protobuf.Writer} Writer
+         */
+        TrustedNodePolicy.encodeDelimited = function(message, writer) {
+            return this.encode(message, (writer || $Writer.create()).fork()).ldelim();
+        };
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer.
+         * @function decode
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @param {number} [length] Message length if known beforehand
+         * @returns {proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNodePolicy.decode = function (reader, length, _end, _depth, _target) {
+            if (!(reader instanceof $Reader))
+                reader = $Reader.create(reader);
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $Reader.recursionLimit)
+                throw $Error("max depth exceeded");
+            let end, message;
+            if (length === $undefined)
+                end = reader.len;
+            else {
+                end = reader.pos + length;
+                if (end > reader.len)
+                    throw $RangeError("index out of range");
+                length = reader.len;
+                reader.len = end;
+            }
+            message = _target || new $root.proto.TrustedNodePolicy();
+            while (reader.pos < end) {
+                let start = reader.pos;
+                let tag = reader.tag();
+                if (tag === _end) {
+                    _end = $undefined;
+                    break;
+                }
+                let wireType = tag & 7;
+                switch (tag >>>= 3) {
+                case 1: {
+                        if (wireType !== 2)
+                            break;
+                        message.requestName = reader.stringVerify();
+                        message._requestName = "requestName";
+                        continue;
+                    }
+                case 2: {
+                        if (wireType !== 2)
+                            break;
+                        if (!(message.trustedNodes && message.trustedNodes.length))
+                            message.trustedNodes = [];
+                        message.trustedNodes.push($root.proto.TrustedNode.decode(reader, reader.size(), $undefined, _depth + 1));
+                        continue;
+                    }
+                }
+                reader.skipType(wireType, _depth, tag);
+                if (!reader.discardUnknown) {
+                    $util.makeProp(message, "$unknowns", false);
+                    (message.$unknowns || (message.$unknowns = [])).push(reader.raw(start, reader.pos));
+                }
+            }
+            if (length !== $undefined) {
+                if (reader.pos !== end)
+                    throw $RangeError("index out of range");
+                reader.len = length;
+            }
+            if (_end !== $undefined)
+                throw $Error("missing end group");
+            return message;
+        };
+
+        /**
+         * Decodes a TrustedNodePolicy message from the specified reader or buffer, length delimited.
+         * @function decodeDelimited
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {$protobuf.Reader|Uint8Array} reader Reader or buffer to decode from
+         * @returns {proto.TrustedNodePolicy & proto.TrustedNodePolicy.$Shape} TrustedNodePolicy
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        TrustedNodePolicy.decodeDelimited = function(reader) {
+            if (!(reader instanceof $Reader))
+                reader = new $Reader(reader);
+            return this.decode(reader, reader.size());
+        };
+
+        /**
+         * Verifies a TrustedNodePolicy message.
+         * @function verify
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {Object.<string,*>} message Plain object to verify
+         * @returns {string|null} `null` if valid, otherwise the reason why it is not
+         */
+        TrustedNodePolicy.verify = function (message, _depth) {
+            if (typeof message !== "object" || message === null)
+                return "object expected";
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                return "max depth exceeded";
+            let properties = {};
+            if (message.requestName != null && $Object.hasOwnProperty.call(message, "requestName")) {
+                properties._requestName = 1;
+                if (!$util.isString(message.requestName))
+                    return "requestName: string expected";
+            }
+            if (message.trustedNodes != null && $Object.hasOwnProperty.call(message, "trustedNodes")) {
+                if (!$Array.isArray(message.trustedNodes))
+                    return "trustedNodes: array expected";
+                for (let i = 0; i < message.trustedNodes.length; ++i) {
+                    let error = $root.proto.TrustedNode.verify(message.trustedNodes[i], _depth + 1);
+                    if (error)
+                        return "trustedNodes." + error;
+                }
+            }
+            return null;
+        };
+
+        /**
+         * Creates a TrustedNodePolicy message from a plain object. Also converts values to their respective internal types.
+         * @function fromObject
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {Object.<string,*>} object Plain object
+         * @returns {proto.TrustedNodePolicy} TrustedNodePolicy
+         */
+        TrustedNodePolicy.fromObject = function (object, _depth) {
+            if (object instanceof $root.proto.TrustedNodePolicy)
+                return object;
+            if (!$util.isObject(object))
+                throw $TypeError(".proto.TrustedNodePolicy: object expected");
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let message = new $root.proto.TrustedNodePolicy();
+            if (object.requestName != null)
+                message.requestName = $String(object.requestName);
+            if (object.trustedNodes) {
+                if (!$Array.isArray(object.trustedNodes))
+                    throw $TypeError(".proto.TrustedNodePolicy.trustedNodes: array expected");
+                message.trustedNodes = $Array(object.trustedNodes.length);
+                for (let i = 0; i < object.trustedNodes.length; ++i) {
+                    if (!$util.isObject(object.trustedNodes[i]))
+                        throw $TypeError(".proto.TrustedNodePolicy.trustedNodes: object expected");
+                    message.trustedNodes[i] = $root.proto.TrustedNode.fromObject(object.trustedNodes[i], _depth + 1);
+                }
+            }
+            return message;
+        };
+
+        /**
+         * Creates a plain object from a TrustedNodePolicy message. Also converts values to other types if specified.
+         * @function toObject
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {proto.TrustedNodePolicy} message TrustedNodePolicy
+         * @param {$protobuf.IConversionOptions} [options] Conversion options
+         * @returns {Object.<string,*>} Plain object
+         */
+        TrustedNodePolicy.toObject = function (message, options, _depth) {
+            if (!options)
+                options = {};
+            if (_depth === $undefined)
+                _depth = 0;
+            if (_depth > $util.recursionLimit)
+                throw $Error("max depth exceeded");
+            let object = {};
+            if (options.arrays || options.defaults)
+                object.trustedNodes = [];
+            if (message.requestName != null && $Object.hasOwnProperty.call(message, "requestName"))
+                object.requestName = message.requestName;
+            if (message.trustedNodes && message.trustedNodes.length) {
+                object.trustedNodes = $Array(message.trustedNodes.length);
+                for (let j = 0; j < message.trustedNodes.length; ++j)
+                    object.trustedNodes[j] = $root.proto.TrustedNode.toObject(message.trustedNodes[j], options, _depth + 1);
+            }
+            return object;
+        };
+
+        /**
+         * Converts this TrustedNodePolicy to JSON.
+         * @function toJSON
+         * @memberof proto.TrustedNodePolicy
+         * @instance
+         * @returns {Object.<string,*>} JSON object
+         */
+        TrustedNodePolicy.prototype.toJSON = function() {
+            return TrustedNodePolicy.toObject(this, $protobuf.util.toJSONOptions);
+        };
+
+        /**
+         * Gets the type url for TrustedNodePolicy
+         * @function getTypeUrl
+         * @memberof proto.TrustedNodePolicy
+         * @static
+         * @param {string} [prefix] Custom type url prefix, defaults to `"type.googleapis.com"`
+         * @returns {string} The type url
+         */
+        TrustedNodePolicy.getTypeUrl = function(prefix) {
+            if (prefix === $undefined)
+                prefix = "type.googleapis.com";
+            return prefix + "/proto.TrustedNodePolicy";
+        };
+
+        return TrustedNodePolicy;
     })();
 
     proto.UnCountedAssociatedMessageList = (function() {
