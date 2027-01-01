@@ -55556,6 +55556,7 @@ export const proto = $root.proto = (() => {
              * @typedef {Object} proto.CertChain.NoiseCertificate.$Properties
              * @property {Uint8Array|null} [details] NoiseCertificate details
              * @property {Uint8Array|null} [signature] NoiseCertificate signature
+             * @property {Uint8Array|null} [altSignature] NoiseCertificate altSignature
              * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
              */
 
@@ -55603,6 +55604,14 @@ export const proto = $root.proto = (() => {
              */
             NoiseCertificate.prototype.signature = null;
 
+            /**
+             * NoiseCertificate altSignature.
+             * @member {Uint8Array|null|undefined} altSignature
+             * @memberof proto.CertChain.NoiseCertificate
+             * @instance
+             */
+            NoiseCertificate.prototype.altSignature = null;
+
             // OneOf field names bound to virtual getters and setters
             let $oneOfFields;
 
@@ -55615,6 +55624,12 @@ export const proto = $root.proto = (() => {
             // Virtual OneOf for proto3 optional field
             $Object.defineProperty(NoiseCertificate.prototype, "_signature", {
                 get: $util.oneOfGetter($oneOfFields = ["signature"]),
+                set: $util.oneOfSetter($oneOfFields)
+            });
+
+            // Virtual OneOf for proto3 optional field
+            $Object.defineProperty(NoiseCertificate.prototype, "_altSignature", {
+                get: $util.oneOfGetter($oneOfFields = ["altSignature"]),
                 set: $util.oneOfSetter($oneOfFields)
             });
 
@@ -55654,6 +55669,8 @@ export const proto = $root.proto = (() => {
                     writer.uint32(/* id 1, wireType 2 =*/10).bytes(message.details);
                 if (message.signature != null && $Object.hasOwnProperty.call(message, "signature"))
                     writer.uint32(/* id 2, wireType 2 =*/18).bytes(message.signature);
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature"))
+                    writer.uint32(/* id 3, wireType 2 =*/26).bytes(message.altSignature);
                 if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                     for (let i = 0; i < message.$unknowns.length; ++i)
                         writer.raw(message.$unknowns[i]);
@@ -55725,6 +55742,13 @@ export const proto = $root.proto = (() => {
                             message._signature = "signature";
                             continue;
                         }
+                    case 3: {
+                            if (wireType !== 2)
+                                break;
+                            message.altSignature = reader.bytes();
+                            message._altSignature = "altSignature";
+                            continue;
+                        }
                     }
                     reader.skipType(wireType, _depth, tag);
                     if (!reader.discardUnknown) {
@@ -55784,6 +55808,11 @@ export const proto = $root.proto = (() => {
                     if (!(message.signature && typeof message.signature.length === "number" || $util.isString(message.signature)))
                         return "signature: buffer expected";
                 }
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature")) {
+                    properties._altSignature = 1;
+                    if (!(message.altSignature && typeof message.altSignature.length === "number" || $util.isString(message.altSignature)))
+                        return "altSignature: buffer expected";
+                }
                 return null;
             };
 
@@ -55815,6 +55844,11 @@ export const proto = $root.proto = (() => {
                         $util.base64.decode(object.signature, message.signature = $util.newBuffer($util.base64.length(object.signature)), 0);
                     else if (object.signature.length >= 0)
                         message.signature = object.signature;
+                if (object.altSignature != null)
+                    if (typeof object.altSignature === "string")
+                        $util.base64.decode(object.altSignature, message.altSignature = $util.newBuffer($util.base64.length(object.altSignature)), 0);
+                    else if (object.altSignature.length >= 0)
+                        message.altSignature = object.altSignature;
                 return message;
             };
 
@@ -55839,6 +55873,8 @@ export const proto = $root.proto = (() => {
                     object.details = options.bytes === $String ? $util.base64.encode(message.details, 0, message.details.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.details) : message.details;
                 if (message.signature != null && $Object.hasOwnProperty.call(message, "signature"))
                     object.signature = options.bytes === $String ? $util.base64.encode(message.signature, 0, message.signature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.signature) : message.signature;
+                if (message.altSignature != null && $Object.hasOwnProperty.call(message, "altSignature"))
+                    object.altSignature = options.bytes === $String ? $util.base64.encode(message.altSignature, 0, message.altSignature.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.altSignature) : message.altSignature;
                 return object;
             };
 
@@ -55877,6 +55913,8 @@ export const proto = $root.proto = (() => {
                  * @property {Uint8Array|null} [key] Details key
                  * @property {number|Long|null} [notBefore] Details notBefore
                  * @property {number|Long|null} [notAfter] Details notAfter
+                 * @property {Uint8Array|null} [altKey] Details altKey
+                 * @property {proto.CertChain.NoiseCertificate.Details.CertificateProfile|null} [certificateProfile] Details certificateProfile
                  * @property {Array.<Uint8Array>} [$unknowns] Unknown fields preserved while decoding when enabled
                  */
 
@@ -55948,6 +55986,22 @@ export const proto = $root.proto = (() => {
                  */
                 Details.prototype.notAfter = null;
 
+                /**
+                 * Details altKey.
+                 * @member {Uint8Array|null|undefined} altKey
+                 * @memberof proto.CertChain.NoiseCertificate.Details
+                 * @instance
+                 */
+                Details.prototype.altKey = null;
+
+                /**
+                 * Details certificateProfile.
+                 * @member {proto.CertChain.NoiseCertificate.Details.CertificateProfile|null|undefined} certificateProfile
+                 * @memberof proto.CertChain.NoiseCertificate.Details
+                 * @instance
+                 */
+                Details.prototype.certificateProfile = null;
+
                 // OneOf field names bound to virtual getters and setters
                 let $oneOfFields;
 
@@ -55978,6 +56032,18 @@ export const proto = $root.proto = (() => {
                 // Virtual OneOf for proto3 optional field
                 $Object.defineProperty(Details.prototype, "_notAfter", {
                     get: $util.oneOfGetter($oneOfFields = ["notAfter"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(Details.prototype, "_altKey", {
+                    get: $util.oneOfGetter($oneOfFields = ["altKey"]),
+                    set: $util.oneOfSetter($oneOfFields)
+                });
+
+                // Virtual OneOf for proto3 optional field
+                $Object.defineProperty(Details.prototype, "_certificateProfile", {
+                    get: $util.oneOfGetter($oneOfFields = ["certificateProfile"]),
                     set: $util.oneOfSetter($oneOfFields)
                 });
 
@@ -56023,6 +56089,10 @@ export const proto = $root.proto = (() => {
                         writer.uint32(/* id 4, wireType 0 =*/32).uint64(message.notBefore);
                     if (message.notAfter != null && $Object.hasOwnProperty.call(message, "notAfter"))
                         writer.uint32(/* id 5, wireType 0 =*/40).uint64(message.notAfter);
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey"))
+                        writer.uint32(/* id 6, wireType 2 =*/50).bytes(message.altKey);
+                    if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile"))
+                        writer.uint32(/* id 8, wireType 0 =*/64).int32(message.certificateProfile);
                     if (message.$unknowns != null && $Object.hasOwnProperty.call(message, "$unknowns"))
                         for (let i = 0; i < message.$unknowns.length; ++i)
                             writer.raw(message.$unknowns[i]);
@@ -56060,7 +56130,7 @@ export const proto = $root.proto = (() => {
                         _depth = 0;
                     if (_depth > $Reader.recursionLimit)
                         throw $Error("max depth exceeded");
-                    let end, message;
+                    let end, message, value;
                     if (length === $undefined)
                         end = reader.len;
                     else {
@@ -56113,6 +56183,20 @@ export const proto = $root.proto = (() => {
                                     break;
                                 message.notAfter = reader.uint64();
                                 message._notAfter = "notAfter";
+                                continue;
+                            }
+                        case 6: {
+                                if (wireType !== 2)
+                                    break;
+                                message.altKey = reader.bytes();
+                                message._altKey = "altKey";
+                                continue;
+                            }
+                        case 8: {
+                                if (wireType !== 0)
+                                    break;
+                                message.certificateProfile = reader.int32();
+                                message._certificateProfile = "certificateProfile";
                                 continue;
                             }
                         }
@@ -56189,6 +56273,16 @@ export const proto = $root.proto = (() => {
                         if (!$util.isInteger(message.notAfter) && !(message.notAfter && $util.isInteger(message.notAfter.low) && $util.isInteger(message.notAfter.high)))
                             return "notAfter: integer|Long expected";
                     }
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey")) {
+                        properties._altKey = 1;
+                        if (!(message.altKey && typeof message.altKey.length === "number" || $util.isString(message.altKey)))
+                            return "altKey: buffer expected";
+                    }
+                    if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile")) {
+                        properties._certificateProfile = 1;
+                        if (typeof message.certificateProfile !== "number" || (message.certificateProfile | 0) !== message.certificateProfile)
+                            return "certificateProfile: enum value expected";
+                    }
                     return null;
                 };
 
@@ -56237,6 +56331,44 @@ export const proto = $root.proto = (() => {
                             message.notAfter = object.notAfter;
                         else if (typeof object.notAfter === "object")
                             message.notAfter = new $util.LongBits(object.notAfter.low >>> 0, object.notAfter.high >>> 0).toNumber(true);
+                    if (object.altKey != null)
+                        if (typeof object.altKey === "string")
+                            $util.base64.decode(object.altKey, message.altKey = $util.newBuffer($util.base64.length(object.altKey)), 0);
+                        else if (object.altKey.length >= 0)
+                            message.altKey = object.altKey;
+                    switch (object.certificateProfile) {
+                    case "CERTIFICATE_PROFILE_UNSPECIFIED":
+                    case 0:
+                        message.certificateProfile = 0;
+                        break;
+                    case "XED25519_X25519":
+                    case 1:
+                        message.certificateProfile = 1;
+                        break;
+                    case "P_384_X25519_ML_KEM_512":
+                    case 2:
+                        message.certificateProfile = 2;
+                        break;
+                    case "RSA_3072_X25519_ML_KEM_512":
+                    case 3:
+                        message.certificateProfile = 3;
+                        break;
+                    case "XED25519_ML_DSA_44_X25519_ML_KEM_512":
+                    case 4:
+                        message.certificateProfile = 4;
+                        break;
+                    case "XED25519_ML_DSA_65_X25519_ML_KEM_512":
+                    case 5:
+                        message.certificateProfile = 5;
+                        break;
+                    case "XED25519_X25519_ML_KEM_512":
+                    case 6:
+                        message.certificateProfile = 6;
+                        break;
+                    default:
+                        if (typeof object.certificateProfile === "number" && (object.certificateProfile | 0) === object.certificateProfile)
+                            message.certificateProfile = object.certificateProfile;
+                    }
                     return message;
                 };
 
@@ -56277,6 +56409,10 @@ export const proto = $root.proto = (() => {
                             object.notAfter = options.longs === $String ? $String(message.notAfter) : message.notAfter;
                         else
                             object.notAfter = options.longs === $String ? $util.Long.prototype.toString.call(message.notAfter) : options.longs === $Number ? new $util.LongBits(message.notAfter.low >>> 0, message.notAfter.high >>> 0).toNumber(true) : message.notAfter;
+                    if (message.altKey != null && $Object.hasOwnProperty.call(message, "altKey"))
+                        object.altKey = options.bytes === $String ? $util.base64.encode(message.altKey, 0, message.altKey.length) : options.bytes === $Array ? $Array.prototype.slice.call(message.altKey) : message.altKey;
+                    if (message.certificateProfile != null && $Object.hasOwnProperty.call(message, "certificateProfile"))
+                        object.certificateProfile = options.enums === $String ? $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] === $undefined ? message.certificateProfile : $root.proto.CertChain.NoiseCertificate.Details.CertificateProfile[message.certificateProfile] : message.certificateProfile;
                     return object;
                 };
 
